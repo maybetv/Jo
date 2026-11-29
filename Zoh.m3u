@@ -12,13 +12,8 @@ http://tv.cloudcdn.me:80/live.ts?channelId=132560&uid=19260&deviceMac=00:1A:79:0
 https://livestream15.sunnxt.com/d719fad367614ee5baad747822767ad8/SuryaTVHDB_IN_index.mpd
 
 
-#EXTINF:-1 tvg-id="443" tvg-name="Asianet HD" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Asianet_HD.png" group-title="Jiotv+ ♨️Malayalam", Asianet HD
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=ce59e82f061f57c5a423d3342ae4cb7d:5218a59b8da17a2b2e4b217802f716f0
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36
-#EXTHTTP:{"cookie":"__hdnea__=st=1795935867~exp=1795957467~acl=/*~hmac=a03f610ea3759e0e7082456a5ffc9e04b5bdcb33e6ef5d5e04f76590115c409c"}
-https://jiostbplus.saregojo99.workers.dev/proxy?url=https%3A%2F%2Fjiotvmblive.cdn.jio.com%2Fbpk-tv%2FAsianet_HD_MOB%2FWDVLive%2Findex.mpd
+#EXTINF:-1 tvg-id="443" tvg-name="Asianet HD" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Asianet_HD.png" group-title="Malayalam Entertainment", Asianet HD
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/playlist.m3u8
 
 
 #EXTINF:-1 tvg-id="22020" tvg-logo="https://img.media.jio.com/tvpimages/97/2/300156_1752854414598_l_medium.jpg" group-title="Malayalam Entertainment",Mazhavil Manorama HD
@@ -42,21 +37,14 @@ https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccda
 
 
 #EXTINF:-1 tvg-id="634" tvg-name="Flower TV" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Flower_TV.png" group-title="Jiotv+ ♨️Malayalam", Flower TV
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=442ef9bd1f175d81ad4ef6e2039621fb:5bae63aec5c404b3f25073bcf1f0ba98
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36
-#EXTHTTP:{"cookie":"__hdnea__=st=1795935867~exp=1795957467~acl=/*~hmac=a03f610ea3759e0e7082456a5ffc9e04b5bdcb33e6ef5d5e04f76590115c409c"}
-https://jiostbplus.saregojo99.workers.dev/proxy?url=https%3A%2F%2Fjiotvmblive.cdn.jio.com%2Fbpk-tv%2FFlower_TV_MOB%2FWDVLive%2Findex.mpd
+
 
 
 #EXTINF:-1 tvg-id="1641" tvg-name="Zee Keralam HD" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/ZeeKeralamHD.png" group-title="Jiotv+ ♨️Malayalam", Zee Keralam HD
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=1f85fea5f617503d9166990f21afc2c2:b2fc26f5b5595606827d4000a9d1b178
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36
-#EXTHTTP:{"cookie":"__hdnea__=st=1795935867~exp=1795957467~acl=/*~hmac=a03f610ea3759e0e7082456a5ffc9e04b5bdcb33e6ef5d5e04f76590115c409c"}
-https://jiostbplus.saregojo99.workers.dev/proxy?url=https%3A%2F%2Fjiotvmblive.cdn.jio.com%2Fbpk-tv%2FZeeKeralamHD_MOB%2FWDVLive%2Findex.mpd
+#EXTINF:-1 tvg-id="9624895" tvg-name="Zee Keralam HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/cb2d529482614186a8ba29d47346902b/version/0" group-title="Entertainment",Zee Keralam HD
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=e4d7c8fb0d0f4271b07eeb78db4e5937:8f7315cd1e7e12dc7276e126a598a727
+https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Keralam_HD/dash/Zee_Keralam_HD.mpd
 
 
 #EXTINF:-1 tvg-id="22389" tvg-logo="https://i.imgur.com/du9iZ0s.png" group-title="Malayalam Entertainment",Asianet Middle East
@@ -66,12 +54,7 @@ https://login.bheem.tv/bpk-tv/22389/output/index.mpd?
 
 
 #EXTINF:-1 tvg-id="459" tvg-name="Asianet Movies HD" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Asianet_Movies_HD.png" group-title="Jiotv+ ♨️Malayalam", Asianet Movies HD
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=24618205971e53fa871bdf9c7b56bffb:751c4311a428fccbd4dda0a74991eb67
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36
-#EXTHTTP:{"cookie":"__hdnea__=st=1795935867~exp=1795957467~acl=/*~hmac=a03f610ea3759e0e7082456a5ffc9e04b5bdcb33e6ef5d5e04f76590115c409c"}
-https://jiostbplus.saregojo99.workers.dev/proxy?url=https%3A%2F%2Fjiotvmblive.cdn.jio.com%2Fbpk-tv%2FAsianet_Movies_HD_MOB%2FWDVLive%2Findex.mpd
+
 
 
 #EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Asianet CINEMA HD" tvg-logo="https://i.postimg.cc/9fGq9ZKz/Asianet-Cinema.png" group-title="Malayalam",Asianet Cinema HD
@@ -87,13 +70,7 @@ https://b-tr1.planetcast.in/asianet/master.m3u8
 
 
 #EXTINF:-1 tvg-id="1139" tvg-name="Asianet Plus" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Asianet_Plus.png" group-title="Jiotv+ ♨️Malayalam", Asianet Plus
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=679f44827ae353b6ae01046247b47a4f:7a401e0b947861c564af4dabf89410fc
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36
-#EXTHTTP:{"cookie":"__hdnea__=st=1795935867~exp=1795957467~acl=/*~hmac=a03f610ea3759e0e7082456a5ffc9e04b5bdcb33e6ef5d5e04f76590115c409c"}
-https://jiostbplus.saregojo99.workers.dev/proxy?url=https%3A%2F%2Fjiotvmblive.cdn.jio.com%2Fbpk-tv%2FAsianet_Plus_MOB%2FWDVLive%2Findex.mpd
-
+http://tv.cloudcdn.me:80/live.ts?channelId=43472&uid=19260&deviceMac=00:1A:79:00:02:27
 
 #EXTINF:-1 tvg-id="" tvg-name="" tvg-logo="https://i.ibb.co/DgfjRPnf/Picsart-25-02-10-14-22-46-534.png" group-title="SunNXT",SURYA Movies
 #KODIPROP:inputstream.adaptive.license_type=clearkey
@@ -324,21 +301,11 @@ https://sonydismthjgdtarsadfsghdjf.higuifytdrseaw.workers.dev/live/bbc-earth.son
 
 
 #EXTINF:-1 tvg-id="1104" tvg-name="Star Movies HD" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Star_Movies_HD.png" group-title="Jiotv+ ♨️English", Star Movies HD
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=5fb29e5825b4554090de8d60674e4bd1:4234d56f45d2dc89f80e6d4d30b765be
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36
-#EXTHTTP:{"cookie":"__hdnea__=st=1795935867~exp=1795957467~acl=/*~hmac=a03f610ea3759e0e7082456a5ffc9e04b5bdcb33e6ef5d5e04f76590115c409c"}
-https://jiostbplus.saregojo99.workers.dev/proxy?url=https%3A%2F%2Fjiotvmblive.cdn.jio.com%2Fbpk-tv%2FStarMoviesHD_MOB%2FWDVLive%2Findex.mpd
+http://tv.cloudcdn.me:80/live.ts?channelId=198&uid=19260&deviceMac=00:1A:79:00:02:27
 
 
 #EXTINF:-1 tvg-id="1110" tvg-name="Star Movies Select HD" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Star_Movies_Select_HD.png" group-title="Jiotv+ ♨️English", Star Movies Select HD
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=ee96dad500c4537390df63f0f2c8de60:f6bee36ddb86f9c24def2a4a8df19e8e
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36
-#EXTHTTP:{"cookie":"__hdnea__=st=1795935867~exp=1795957467~acl=/*~hmac=a03f610ea3759e0e7082456a5ffc9e04b5bdcb33e6ef5d5e04f76590115c409c"}
-https://jiostbplus.saregojo99.workers.dev/proxy?url=https%3A%2F%2Fjiotvmblive.cdn.jio.com%2Fbpk-tv%2FStar_Movies_Select_HD_MOB%2FWDVLive%2Findex.mpd
+http://tv.cloudcdn.me:80/live.ts?channelId=199&uid=19260&deviceMac=00:1A:79:00:02:27
 
 
 #EXTINF:-1 tvg-id="762" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/SonyPIX.png" group-title="English",Sony Pix HD
