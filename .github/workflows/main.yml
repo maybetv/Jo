@@ -35,7 +35,7 @@ jobs:
           import os
 
           FILE_NAME = "Zoh.m3u"
-          SOURCE_URL = "https://jiostbplus.saregojo99.workers.dev/m3u"
+          SOURCE_URL = ""
           HEADERS = {"User-Agent": "Mozilla/5.0"}
 
           def parse_m3u(content):
