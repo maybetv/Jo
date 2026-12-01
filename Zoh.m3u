@@ -180,27 +180,37 @@ _____sports_____
 
 
 #EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Star Sports 1 HD" tvg-logo="https://img.media.jio.com/tvpimages/76/32/301981_1749665664018_l_medium.jpg" group-title="Sports",Star Sports 1 HD
-https://streamhub.dhruvpatil681.workers.dev/290.m3u8
+http://tv.cloudcdn.me:80/live.ts?channelId=293&uid=19260&deviceMac=00:1A:79:00:02:27
 
 
 #EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Star Sports 1 Tamil HD" tvg-logo="https://img.media.jio.com/tvpimages/19/19/302122_1749662923298_l_medium.jpg" group-title="Sports",Star Sports 1 Tamil HD
-https://streamhub.dhruvpatil681.workers.dev/4353.m3u8
+http://tv.cloudcdn.me:80/live.ts?channelId=275&uid=19260&deviceMac=00:1A:79:00:02:27
 
 
 #EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Star Sports 2 HD" tvg-logo="https://img.media.jio.com/tvpimages/41/51/301983_1749666169105_l_medium.jpg" group-title="Sports",Star Sports 2 HD
-https://streamhub.dhruvpatil681.workers.dev/1446.m3u8
+http://tv.cloudcdn.me:80/live.ts?channelId=298&uid=19260&deviceMac=00:1A:79:00:02:27
 
+
+#EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Star Sports 2 HD Tamil" tvg-logo="https://img.media.jio.com/tvpimages/78/2/302117_1749666092192_l_medium.jpg" group-title="Sports",Star Sports 2 HD Tamil
+http://tv.cloudcdn.me:80/live.ts?channelId=132885&uid=19260&deviceMac=00:1A:79:00:02:27
 
 #EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Star Sports 3" tvg-logo="https://img.media.jio.com/tvpimages/78/2/302117_1749666092192_l_medium.jpg" group-title="Sports",Star Sports 3
-https://streamhub.dhruvpatil681.workers.dev/6167.m3u8
+http://tv.cloudcdn.me:80/live.ts?channelId=39098&uid=19260&deviceMac=00:1A:79:00:02:27
+
+
+
+
+
+#EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Star Sports Khel HD" tvg-logo="https://img.media.jio.com/tvpimages/78/2/302117_1749666092192_l_medium.jpg" group-title="Sports", Star Sports Khel HD
+http://tv.cloudcdn.me:80/live.ts?channelId=132884&uid=19260&deviceMac=00:1A:79:00:02:27
 
 
 #EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Star Sports Select 1 HD" tvg-logo="https://img.media.jio.com/tvpimages/96/65/302113_1749664252703_l_medium.jpg" group-title="Sports",Star Sports Select 1 HD
-https://streamhub.dhruvpatil681.workers.dev/1444.m3u8
+http://tv.cloudcdn.me:80/live.ts?channelId=299&uid=19260&deviceMac=00:1A:79:00:02:27
 
 
 #EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Star Sports Select 2 HD" tvg-logo="https://img.media.jio.com/tvpimages/98/79/302114_1749665414817_l_medium.jpg" group-title="Sports",Star Sports Select 2 HD
-https://streamhub.dhruvpatil681.workers.dev/1448.m3u8
+http://tv.cloudcdn.me:80/live.ts?channelId=300&uid=19260&deviceMac=00:1A:79:00:02:27
 
 
 #EXTINF:-1 tvg-id="ten1-hd.sonyliv" tvg-name="Sony Sports Ten 1 HD" tvg-logo="https://dtil.tmsimg.com/assets/s157591_ld_h15_aa.png?lock=720x540" group-title="Sony Dishmt" group-logo="https://i.pinimg.com/736x/51/25/2f/51252f28975fff6ec06e265a54a5d83b.jpg",Sony Sports Ten 1 HD
@@ -251,12 +261,7 @@ https://sonydismthjgdtarsadfsghdjf.higuifytdrseaw.workers.dev/live/ten3-hd.sonyl
 https://sonydismthjgdtarsadfsghdjf.higuifytdrseaw.workers.dev/live/ten3.sonyliv.m3u8
 
 
-#EXTINF:-1 tvg-id="ten4-hd.sonyliv" tvg-name="Sony Sports Ten 4 HD" tvg-logo="https://www.sonypicturesnetworks.com/images/logos/Sony_Sports_Ten_4_Telugu.png" group-title="Sony Dishmt" group-logo="https://i.pinimg.com/736x/51/25/2f/51252f28975fff6ec06e265a54a5d83b.jpg",Sony Sports Ten 4 HD
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://www.sonyliv.com/
-#EXTHTTP:{"User-Agent":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36","Referer":"https://www.sonyliv.com/","Origin":"https://www.sonyliv.com"}
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://sonydismthjgdtarsadfsghdjf.higuifytdrseaw.workers.dev/live/ten4-hd.sonyliv.m3u8
+
 
 
 #EXTINF:-1 tvg-id="ten4.sonyliv" tvg-name="Sony Sports Ten 4" tvg-logo="https://www.sonypicturesnetworks.com/images/logos/Sony_Sports_Ten_4_Tamil.png" group-title="Sony Dishmt" group-logo="https://i.pinimg.com/736x/51/25/2f/51252f28975fff6ec06e265a54a5d83b.jpg",Sony Sports Ten 4
