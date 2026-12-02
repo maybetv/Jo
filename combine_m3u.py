@@ -13,7 +13,7 @@ INCLUDE_OTHER_LIVE_EVENTS = True
 PLAYLISTS = {
     "SonyLiv": "https://raw.githubusercontent.com/srhady/SonyLiv/refs/heads/main/sonyliv_playlist.m3u",
     "Fancode": "https://github.com/kajju027/Fancode-Events-Json/raw/refs/heads/main/fc.m3u",
-    "Hotstar": "https://github.com/Sflex0719/JH4K/raw/refs/heads/main/JHS.m3u",
+    "Hotstar": "",
     "ICC TV": "https://github.com/doctor-8trange/nexphi0/raw/refs/heads/main/data/icc.m3u",
     "Willow": "https://github.com/srhady/willow-event/raw/refs/heads/main/live_sports.m3u",
     "Prime Video": "https://github.com/srhady/willow-event/raw/refs/heads/main/primevideo_sports.m3u",
