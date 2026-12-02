@@ -35,7 +35,7 @@ jobs:
           import re
           import requests
 
-          source_url = "https://raw.githubusercontent.com/maybetv/Jo/refs/heads/main/plex.m3u"
+          source_url = "https://premiumplugx.me/vzy/playlist.php"
           target_file = "Zoh.m3u"
 
           headers = {
