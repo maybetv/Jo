@@ -551,60 +551,39 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/duqbirmk0d/out/v1
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=e03f302ec4dabcccca82cc9f76731ec9:53ea1027d2bf2893a552cf15bc0366de
 https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/wjeweupwyc/out/v1/8197c8e055c94a868623653ac55c10bf/cenc.mpd
+
 # --- LIVE EVENTS ---
 
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030354/1796029107096818_DP-World_27_Nedbank-Golf-Challenge_landscape_thumb.jpg" group-title="Live Sports",Nedbank Golf Challenge - Day 1 - DP World Tour
+https://sonydaimenew.akamaized.net/hls/live/2120301/Golf_Ned0312/ENG/master.m3u8?hdnea=exp=1796352236~acl=*~id=15567844900197867dbaea76dba5fd9c95a32b2cae~hmac=10d8b3472e8cd505a5ba09987b8f18315bd13a74af439576c70c07c1ad5c9b3e
 
-#EXTINF:-1 tvg-id="4250647" tvg-name="Australia Vs England" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/wevb.png" group-title="Cricket",Australia Vs England
-https://in-mc-vod.fancode.com/mumbai/4250647_english_hls_c47bb840c425390_1ta-di_h264/1080p.m3u8
+#EXTINF:-1 tvg-id="4251090" tvg-name="Ias Invincibles Vs Muscat Thunderers" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251090_53163_MFR_IAI_fc-App.jpg" group-title="Cricket",Ias Invincibles Vs Muscat Thunderers
+https://in-mc-vod.fancode.com/mumbai/4251090_english_hls_bd6c2ce29333150_1ta-di_h264/1080p.m3u8
 
+#EXTINF:-1 tvg-id="4249047" tvg-name="Kitchee Sc Vs Kuching City Fc" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4249047_53057_KIT_KFC_fc-web_1789025065654.jpg" group-title="Football",Kitchee Sc Vs Kuching City Fc
+https://in-mc-vod.fancode.com/mumbai/4249047_english_hls_17242df7cd54066_1ta-di_h264/1080p.m3u8
 
-#EXTINF:-1 tvg-id="4251063" tvg-name="Desert Vipers Vs Abu Dhabi Knight Riders" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251063_53162_ADKR_DV_FC-APP.jpg" group-title="Cricket",Desert Vipers Vs Abu Dhabi Knight Riders
-https://in-mc-vod.fancode.com/mumbai/4251063_english_hls_d93f0a5fe437988_1ta-di_h264/1080p.m3u8
+#EXTINF:-1 tvg-id="4249048" tvg-name="Phnom Penh Crown Vs Gangwon Fc" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4249048_53057_PPC_GW_fc-web_1789025066240.jpg" group-title="Football",Phnom Penh Crown Vs Gangwon Fc
+https://in-mc-vod.fancode.com/mumbai/4249048_english_hls_2a6370b75075381_1ta-di_h264/1080p.m3u8
 
-
-#EXTINF:-1 tvg-id="4250916" tvg-name="Wadi Kabir Royals Women Vs Muscat Thunders Women" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/IMG_7278.jpeg" group-title="Cricket",Wadi Kabir Royals Women Vs Muscat Thunders Women
-https://in-mc-vod.fancode.com/mumbai/4250916_english_hls_c2161015b432428_1ta-di_h264/1080p.m3u8
-
-
-#EXTINF:-1 tvg-id="4248774" tvg-name="Jeonbuk Motors Vs Gamba Osaka" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4248774_53053_JNB_OSK_fc-web.jpg" group-title="Football",Jeonbuk Motors Vs Gamba Osaka
-https://in-mc-vod.fancode.com/mumbai/4248774_english_hls_008499c5e251607_1ta-di_h264/1080p.m3u8
-
-
-#EXTINF:-1 tvg-id="4249041" tvg-name="The Cong   Viettel Fc Vs Persib Bandung" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4249041_53057_CV_PER_fc-web_1789025066147.jpg" group-title="Football",The Cong   Viettel Fc Vs Persib Bandung
-https://in-mc-vod.fancode.com/mumbai/4249041_english_hls_ca5f2a2fb134213_1ta-di_h264/1080p.m3u8
-
-
-#EXTINF:-1 tvg-id="4249042" tvg-name="Seoul Vs Melbourne Victory" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4249042_53057_SE_MLV_fc-web_1789025066863.jpg" group-title="Football",Seoul Vs Melbourne Victory
-https://in-mc-vod.fancode.com/mumbai/4249042_english_hls_b9aac4bf7841779_1ta-di_h264/1080p.m3u8
-
-
-#EXTINF:-1 tvg-id="B0HP3ZTL65" tvg-name="England tour of Australia 2026 - 5th T20I - Australia vs England" tvg-logo="https://m.media-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.f4982f4f-76ce-4952-adcc-8c2205fef6d5/3/BOXART-16X9/en-US._UR1920,1080_.jpeg" group-title="Cricket",England tour of Australia 2026 - 5th T20I - Australia vs England
+#EXTINF:-1 tvg-id="B0HHDKGYB3" tvg-name="LIVE: Nedbank Golf Challenge in Honour of Gary Player, Day 1" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.8bedd2de-9bb1-4e11-9ddd-7358dd2ec40f/3/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",LIVE: Nedbank Golf Challenge in Honour of Gary Player, Day 1
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=7406af7fe51021717bae22c10485fbce:6685621bfad84ad9e333d06e5162b7d9
-https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/goovrrv9l7/out/v1/f6d1ec0d4f9a4e348b031ffeaaf76346/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=9590ea43d0f770c24205e23440d8af8c:b127454380d8fffc3acd12575b2b4adb
+https://dash-ott.bia-cf.live.pv-cdn.net/iad-nitro/live/clients/dash/enc/mnxueephr4/out/v1/b0eeb77d4e1f4b02b4e3325fd712267e/cenc.mpd
 
-
-#EXTINF:-1 tvg-id="B0HSBCC3QL" tvg-name="International League T20 2026 - 15th Match - Abu Dhabi Knight Riders vs Desert Vipers" tvg-logo="https://m.media-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.b9269c96-c92b-4e9d-aa89-9897b3df6885/2/BOXART-16X9/en-US._UR1920,1080_.jpeg" group-title="Cricket",International League T20 2026 - 15th Match - Abu Dhabi Knight Riders vs Desert Vipers
+#EXTINF:-1 tvg-id="B0HQNNY2BL" tvg-name="Conah Walker vs Alexis Rocha" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.560a8cfb-82f2-4820-9fa6-aa35e323c42b/7/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",Conah Walker vs Alexis Rocha
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=6bc8a80011521a1fc49d2aa25be34b59:6d333f4a84766ce420e0cc83a5796d47
-https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/cxfcfrnalk/out/v1/666c91957d0d424fb24d08c7770654c5/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=99f2d8b38451875101393cfda6cc5e77:3d32bdfa5fe52cf74567eb20716b5a65
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/qkvxe8ubng/out/v1/dcedefedc735415a9f9d36d3d3016629/cenc.mpd
 
-
-#EXTINF:-1 tvg-id="B0HP3ZTL65" tvg-name="England tour of Australia 2026 - 5th T20I - Australia vs England" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.f4982f4f-76ce-4952-adcc-8c2205fef6d5/3/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/s-z/willowtv/logos/channels-logo-white-stacked.png%7C0,0,1920,1080+0,0,1920,1080+1724,885,117,117_kvebed36e78eaa0330f200bb6045a52aca_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",England tour of Australia 2026 - 5th T20I - Australia vs England
+#EXTINF:-1 tvg-id="B0HT3XKT4Z" tvg-name="LIVE: F3X3 Africa Cup 2026 - Day One" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.f2f4009f-f8ed-43e6-9855-39e0e2ffed8e/4/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",LIVE: F3X3 Africa Cup 2026 - Day One
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=7406af7fe51021717bae22c10485fbce:6685621bfad84ad9e333d06e5162b7d9
-https://otte.cache.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/7iiucbzioi/out/v1/60fd563e983c41928eefdfff6fcfffba/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=5d6c647cd1b56550bd34349b68ec8c82:09f952780ba5b30bc222439aaa3ac09b
+https://dash-ott.bia-cf.live.pv-cdn.net/iad-nitro/live/clients/dash/enc/igtio3ifkx/out/v1/3e305fd8d7eb4c489e80a71513206a7d/cenc.mpd
 
-
-#EXTINF:-1 tvg-id="B0HSBCC3QL" tvg-name="International League T20 2026 - 15th Match - Abu Dhabi Knight Riders vs Desert Vipers" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.b9269c96-c92b-4e9d-aa89-9897b3df6885/2/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/s-z/willowtv/logos/channels-logo-white-stacked.png%7C0,0,1920,1080+0,0,1920,1080+1724,885,117,117_kvebed36e78eaa0330f200bb6045a52aca_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",International League T20 2026 - 15th Match - Abu Dhabi Knight Riders vs Desert Vipers
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=6bc8a80011521a1fc49d2aa25be34b59:6d333f4a84766ce420e0cc83a5796d47
-https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/ju2v3ihrsw/out/v1/146cc3ea614b404f8061ab164606061f/cenc.mpd
