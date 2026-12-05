@@ -551,20 +551,24 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/duqbirmk0d/out/v1
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=e03f302ec4dabcccca82cc9f76731ec9:53ea1027d2bf2893a552cf15bc0366de
 https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/wjeweupwyc/out/v1/8197c8e055c94a868623653ac55c10bf/cenc.mpd
-
 # --- LIVE EVENTS ---
+
 
 #EXTINF:-1 tvg-id="4251176" tvg-name="Jersey Vs United Arab Emirates" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251176_53172_UAE_JSY_FC-App.png" group-title="Cricket",Jersey Vs United Arab Emirates
 https://in-mc-vod.fancode.com/mumbai/4251176_english_hls_6a83c9d69310054_1ta-di_h264/1080p.m3u8
 
+
 #EXTINF:-1 tvg-id="4251177" tvg-name="Canada Vs Kuwait" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251177_53172_KUW_CAN_FC-App.png" group-title="Cricket",Canada Vs Kuwait
 https://in-mc-vod.fancode.com/mumbai/4251177_english_hls_e6cd81359a15764_1ta-di_h264/1080p.m3u8
+
 
 #EXTINF:-1 tvg-id="4251092" tvg-name="Ias Invincibles Vs Mustafa Fragrance House Strikers" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251092_53163_IAI_MFR_fc-App.jpg" group-title="Cricket",Ias Invincibles Vs Mustafa Fragrance House Strikers
 https://in-mc-vod.fancode.com/mumbai/4251092_english_hls_75bc793f759572_1ta-di_h264/1080p.m3u8
 
+
 #EXTINF:-1 tvg-id="4251320" tvg-name="Nepal A Vs Thailand" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251320_53177_NEP-A_THA_fc-app.jpg" group-title="Cricket",Nepal A Vs Thailand
 https://in-mc-vod.fancode.com/mumbai/4251320_english_hls_9e95a5483080687_1ta-di_h264/1080p.m3u8
+
 
 #EXTINF:-1 tvg-id="ae0c7485-6962-478b-a0dd-5377f50c61ae" tvg-logo="https://images.icc-cricket.com/image/upload/t_ratio16_9-size20/prd/axgirlizvq4hrgbmhbfw" tvg-lang="English" group-title="Cricket",English | United Arab Emirates v Jersey (2nd Innings)
 #KODIPROP:inputstream=inputstream.adaptive
@@ -577,6 +581,7 @@ https://in-mc-vod.fancode.com/mumbai/4251320_english_hls_9e95a5483080687_1ta-di_
 #EXTHTTP:{"referer":"https://www.icc-cricket.com/","origin":"https://www.icc-cricket.com"}
 https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Live/channel(vcg-01-ch-hd-06)/hdntl=exp=1796480368~acl=*%2fchannel(vcg-01-ch-hd-06)%2f*~id=2ac03f6e-df86-481e-a05f-ec1015c944ac~data=hdntl,QjtJTg%3d%3d~hmac=433f0d5627e14d819075f406d4cc7a4e229bcf57572f4a5c845177b0d3d5e1d0/manifest.mpd?vcfilter=ae0c7485-6962-478b-a0dd-5377f50c61ae&
 
+
 #EXTINF:-1 tvg-id="62e0e1ae-7f98-4fee-8b07-91089d87e605" tvg-logo="https://images.icc-cricket.com/image/upload/t_ratio16_9-size20/prd/wexbpvpaspma7jvdfudg" tvg-lang="English" group-title="Cricket",English | Kuwait v Canada (2nd Innings)
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
@@ -588,6 +593,7 @@ https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Liv
 #EXTHTTP:{"referer":"https://www.icc-cricket.com/","origin":"https://www.icc-cricket.com"}
 https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Live/channel(vcg-01-ch-hd-07)/hdntl=exp=1796481268~acl=*%2fchannel(vcg-01-ch-hd-07)%2f*~id=2ac03f6e-df86-481e-a05f-ec1015c944ac~data=hdntl,QjtJTg%3d%3d~hmac=2b1b8fe81119dc837be68dfdf205b920ab0d7d5d0a16a77bebfbc540a30a5328/manifest.mpd?vcfilter=62e0e1ae-7f98-4fee-8b07-91089d87e605&
 
+
 #EXTINF:-1 tvg-id="B0HTP4WGML" tvg-name="Womens Big Bash League 2026 - Final - Sydney Sixers Women vs Perth Scorchers Women" tvg-logo="https://m.media-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.1921f270-cd9c-469c-a447-c2463d1e2e28/1/BOXART-16X9/en-US._UR1920,1080_.jpeg" group-title="Cricket",Womens Big Bash League 2026 - Final - Sydney Sixers Women vs Perth Scorchers Women
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
@@ -595,10 +601,10 @@ https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Liv
 #KODIPROP:inputstream.adaptive.license_key=ecae1f7bba739b93c481f5fd984d9fb6:15e45cfe8446d2f559e7213065dc6fc9
 https://ss-ott.bia-cf.live.pv-cdn.net/iad-nitro/live/clients/dash/enc/acho3s7jlg/out/v1/29ee30b7af424bd4b2fca0d3b5382bc3/cenc.mpd
 
+
 #EXTINF:-1 tvg-id="B0HTP4WGML" tvg-name="Womens Big Bash League 2026 - Final - Sydney Sixers Women vs Perth Scorchers Women" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.1921f270-cd9c-469c-a447-c2463d1e2e28/1/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/s-z/willowtv/logos/channels-logo-white-stacked.png%7C0,0,1920,1080+0,0,1920,1080+1724,885,117,117_kvebed36e78eaa0330f200bb6045a52aca_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",Womens Big Bash League 2026 - Final - Sydney Sixers Women vs Perth Scorchers Women
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=ecae1f7bba739b93c481f5fd984d9fb6:15e45cfe8446d2f559e7213065dc6fc9
 https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/kzstjqghf2/out/v1/08ee0eaba3af45acba0315c0ea0ab2fe/cenc.mpd
-
