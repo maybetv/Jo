@@ -20,11 +20,8 @@ https://livestream15.sunnxt.com/d719fad367614ee5baad747822767ad8/SuryaTVHDB_IN_i
 https://premiumplugx.net/stream?id=asianethd
 
 
-# --- ISL SPECIAL EVENTS ---
-
 #EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030263/1795892986628325_ISL_Kerala_Blasters_vs_Churchill_Brothers_live_landscape_thumb.jpg" group-title="Live Sports",Kerala Blasters FC vs Churchill Brothers FC - MG Indian Super League 2026-27
 https://sonydaimenew.akamaized.net/hls/live/2120303/footlive0612/ENG/master.m3u8?hdnea=exp=1796609627~acl=*~id=15567844900197867dbaea76dba5fd9c95a32b2cae~hmac=2a75613734a61bdebcf9bcd85a4095d04c6b4f1d7d1c10b81ea334cc38a27a83
-
 # --- END ISL SPECIAL EVENTS ---
 
 
@@ -563,26 +560,32 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/duqbirmk0d/out/v1
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=e03f302ec4dabcccca82cc9f76731ec9:53ea1027d2bf2893a552cf15bc0366de
 https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/wjeweupwyc/out/v1/8197c8e055c94a868623653ac55c10bf/cenc.mpd
-
 # --- LIVE EVENTS ---
+
 
 #EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030432/179611721532195_DP-World_27_Nedbank-Golf-Challenge_Day4_landscape_thumb.jpg" group-title="Live Sports",Nedbank Golf Challenge - Day 4 - DP World Tour
 https://sonydaimenew.akamaized.net/hls/live/2120308/Golf_Ned0612/ENG/master.m3u8?hdnea=exp=1796609627~acl=*~id=15567844900197867dbaea76dba5fd9c95a32b2cae~hmac=2a75613734a61bdebcf9bcd85a4095d04c6b4f1d7d1c10b81ea334cc38a27a83
 
+
 #EXTINF:-1 tvg-id="4251068" tvg-name="Sharjah Warriorz Vs Mi Emirates" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251068_53162_MIE_SW_FC-APP.jpg" group-title="Cricket",Sharjah Warriorz Vs Mi Emirates
 https://in-mc-vod.fancode.com/mumbai/4251068_english_hls_d697d6477b3740_1ta-di_h264/1080p.m3u8
+
 
 #EXTINF:-1 tvg-id="4251093" tvg-name="Muscat Thunderers Vs Yalla Shabab Giants" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251093_53163_MUT_YSG_fc-App.jpg" group-title="Cricket",Muscat Thunderers Vs Yalla Shabab Giants
 https://in-mc-vod.fancode.com/mumbai/4251093_english_hls_0d7257c7fa32817_1ta-di_h264/1080p.m3u8
 
+
 #EXTINF:-1 tvg-id="4250023" tvg-name="Burnley Vs Preston North End F.c." tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4250023_52993_BUR_PST_fc-web.jpg" group-title="Football",Burnley Vs Preston North End F.c.
 https://in-mc-vod.fancode.com/mumbai/4250023_english_hls_07a9f2b0cb59722_1ta-di_h264/1080p.m3u8
+
 
 #EXTINF:-1 tvg-id="4247717" tvg-name="[DRM] ENG | Ca Osasuna Vs Elche Cf" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4247717_53004_OSN_ELC_FC-App.png" group-title="Football",[DRM] ENG | Ca Osasuna Vs Elche Cf
 https://in-mc-flive.fancode.com/out/v1/ap-south-1/4247717_english_277816/ad-drm-h264/master.mpd
 
+
 #EXTINF:-1 tvg-id="139531" tvg-name="[DRM] ENG | Race" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/F1-ETIHAD-AIRWAYS-ABU-DHABI-GRAND-PRIX-2026-web.png" group-title="Formula 1",[DRM] ENG | Race
 https://in-mc-flive.fancode.com/mumbai/139531_english_dash_95725_1drmta-di_h264/index.mpd
+
 
 #EXTINF:-1 tvg-id="B0HRJH7F28" tvg-name="International League T20 2026 - 20th Match - Mi Emirates vs Sharjah Warriorz" tvg-logo="https://m.media-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.9171619a-177c-4f9f-96f4-d6427f1e9882/2/BOXART-16X9/en-US._UR1920,1080_.jpeg" group-title="Cricket",International League T20 2026 - 20th Match - Mi Emirates vs Sharjah Warriorz
 #KODIPROP:inputstream=inputstream.adaptive
@@ -591,12 +594,14 @@ https://in-mc-flive.fancode.com/mumbai/139531_english_dash_95725_1drmta-di_h264/
 #KODIPROP:inputstream.adaptive.license_key=f6b679fd30a437081cc825d1e6266c4a:796b0f8808bcb8ceb9dae5cbea607953
 https://a96aivottlinear-a.akamaihd.net/OTTB/iad-nitro/live/clients/dash/enc/furr7le93j/out/v1/ce49569673f146f6b75150f258ecef10/cenc.mpd
 
+
 #EXTINF:-1 tvg-id="B0HTJXXBS4" tvg-name="Burnley vs. Preston North End" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.03c291e3-499e-4adb-9b44-2e856f923e2d/4/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",Burnley vs. Preston North End
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=d9623774ac5c8c351aafe97c5fe70267:5164e6d05164a2d65fa8fcc962aa4861
 https://hls-ott.bia-cf.live.pv-cdn.net/pdx-nitro/live/clients/dash/enc/5qz8wmdome/out/v1/b9323e853dce427eac214b77bd48a204/cenc.mpd
+
 
 #EXTINF:-1 tvg-id="B0HR9FST7B" tvg-name="LIVE: Nedbank Golf Challenge in honour of Gary Player Day 4" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.fcf4e01b-db86-4ad2-9e06-7592fb2f686d/3/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",LIVE: Nedbank Golf Challenge in honour of Gary Player Day 4
 #KODIPROP:inputstream=inputstream.adaptive
@@ -605,6 +610,7 @@ https://hls-ott.bia-cf.live.pv-cdn.net/pdx-nitro/live/clients/dash/enc/5qz8wmdom
 #KODIPROP:inputstream.adaptive.license_key=9590ea43d0f770c24205e23440d8af8c:b127454380d8fffc3acd12575b2b4adb
 https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/mnxueephr4/out/v1/b0eeb77d4e1f4b02b4e3325fd712267e/cenc.mpd
 
+
 #EXTINF:-1 tvg-id="B0HRJH7F28" tvg-name="International League T20 2026 - 20th Match - Mi Emirates vs Sharjah Warriorz" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.9171619a-177c-4f9f-96f4-d6427f1e9882/2/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/s-z/willowtv/logos/channels-logo-white-stacked.png%7C0,0,1920,1080+0,0,1920,1080+1724,885,117,117_kvebed36e78eaa0330f200bb6045a52aca_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",International League T20 2026 - 20th Match - Mi Emirates vs Sharjah Warriorz
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
@@ -612,10 +618,10 @@ https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/mnxueephr4/
 #KODIPROP:inputstream.adaptive.license_key=f6b679fd30a437081cc825d1e6266c4a:796b0f8808bcb8ceb9dae5cbea607953
 https://dash-ott.bia-cf.live.pv-cdn.net/iad-nitro/live/clients/dash/enc/furr7le93j/out/v1/ce49569673f146f6b75150f258ecef10/cenc.mpd
 
+
 #EXTINF:-1 tvg-id="B0HRLTL8D1" tvg-name="LIVE: F3X3 Africa Cup 2026 - Day Four" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.f04f8d9e-d182-4c33-9700-ca7ddf11232f/3/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",LIVE: F3X3 Africa Cup 2026 - Day Four
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=5d6c647cd1b56550bd34349b68ec8c82:09f952780ba5b30bc222439aaa3ac09b
 https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/igtio3ifkx/out/v1/3e305fd8d7eb4c489e80a71513206a7d/cenc.mpd
-
