@@ -551,20 +551,24 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/duqbirmk0d/out/v1
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=e03f302ec4dabcccca82cc9f76731ec9:53ea1027d2bf2893a552cf15bc0366de
 https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/wjeweupwyc/out/v1/8197c8e055c94a868623653ac55c10bf/cenc.mpd
-
 # --- LIVE EVENTS ---
+
 
 #EXTINF:-1 tvg-id="4250959" tvg-name="Australia Vs New Zealand" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/Australia-vs-New-Zealand-Test-Series-Web-psd.png" group-title="Cricket",Australia Vs New Zealand
 https://in-mc-vod.fancode.com/mumbai/4250959_english_hls_beed0e211610989_2ta-di_h264/1080p.m3u8
 
+
 #EXTINF:-1 tvg-id="4251327" tvg-name="Maldives Vs Nepal A" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251326_53177_MDV_NEP-A_fc-web.jpg" group-title="Cricket",Maldives Vs Nepal A
 https://in-mc-vod.fancode.com/mumbai/4251327_english_hls_d8184f4ff573669_1ta-di_h264/1080p.m3u8
+
 
 #EXTINF:-1 tvg-id="4251341" tvg-name="Court 1" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/HSBC-BWF-Web.png" group-title="Badminton",Court 1
 https://in-mc-vod.fancode.com/mumbai/4251341_english_hls_4fd7dee48637484_2ta-di_h264/1080p.m3u8
 
+
 #EXTINF:-1 tvg-id="4251342" tvg-name="Court 2" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/HSBC-BWF-Web.png" group-title="Badminton",Court 2
 https://in-mc-vod.fancode.com/mumbai/4251342_english_hls_cf941337dc86052_2ta-di_h264/1080p.m3u8
+
 
 #EXTINF:-1 tvg-id="B0HLPZMRSV" tvg-name="New Zealand tour of Australia 2026-27 - 1st Test - Australia vs New Zealand" tvg-logo="https://m.media-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.3b137f3f-e396-47d0-80e9-de6d99869333/6/BOXART-16X9/en-US._UR1920,1080_.jpeg" group-title="Cricket",New Zealand tour of Australia 2026-27 - 1st Test - Australia vs New Zealand
 #KODIPROP:inputstream=inputstream.adaptive
@@ -573,12 +577,14 @@ https://in-mc-vod.fancode.com/mumbai/4251342_english_hls_cf941337dc86052_2ta-di_
 #KODIPROP:inputstream.adaptive.license_key=c3b159f13e02f418a94b826ab7c1777a:713b7e644cfc2cc25debf2d34363c0bb
 https://ss-ott.bia-cf.live.pv-cdn.net/iad-nitro/live/clients/dash/enc/hgubfaitth/out/v1/2b80cc5e1ae5441b93ac707c0f1e2e8b/cenc.mpd
 
+
 #EXTINF:-1 tvg-id="B0HTB7PT9G" tvg-name="ACC Women's U19 Asia Cup 2026 - 1st Match - Pakistan Women U19 vs Thailand Women U19" tvg-logo="https://m.media-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.f715f62b-c9a8-4e2d-b4e3-3a89e5cd2c6a/2/BOXART-16X9/en-US._UR1920,1080_.jpeg" group-title="Cricket",ACC Women's U19 Asia Cup 2026 - 1st Match - Pakistan Women U19 vs Thailand Women U19
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=0bf02490ade4313d49cabb117908d4ad:0dc17be21d872e4c49c01cf3b3bee958
 https://dash-ott.bia-cf.live.pv-cdn.net/iad-nitro/live/clients/dash/enc/ab2vxqlhjc/out/v1/2f8913d1d52c460b969753ed3783a3d7/cenc.mpd
+
 
 #EXTINF:-1 tvg-id="B0HNPK82QS" tvg-name="CF Cruz Azul vs. CD Guadalajara" tvg-logo="https://images-na.ssl-images-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.940961ee-8dce-45a7-91e6-d3aa162c3270/3/BOXART-16X9/en-US/1920x1080._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMpng_.png" group-title="Prime Video Sports",CF Cruz Azul vs. CD Guadalajara
 #KODIPROP:inputstream=inputstream.adaptive
@@ -587,6 +593,7 @@ https://dash-ott.bia-cf.live.pv-cdn.net/iad-nitro/live/clients/dash/enc/ab2vxqlh
 #KODIPROP:inputstream.adaptive.license_key=d9623774ac5c8c351aafe97c5fe70267:5164e6d05164a2d65fa8fcc962aa4861
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/rbem8rorcw/out/v1/5318821e2c3c44c2a439681b9aa86e9b/cenc.mpd
 
+
 #EXTINF:-1 tvg-id="B0HLPZMRSV" tvg-name="New Zealand tour of Australia 2026-27 - 1st Test - Australia vs New Zealand" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.3b137f3f-e396-47d0-80e9-de6d99869333/6/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/s-z/willowtv/logos/channels-logo-white-stacked.png%7C0,0,1920,1080+0,0,1920,1080+1724,885,117,117_kvebed36e78eaa0330f200bb6045a52aca_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",New Zealand tour of Australia 2026-27 - 1st Test - Australia vs New Zealand
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
@@ -594,10 +601,10 @@ https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/rbem8rorcw/out/v1
 #KODIPROP:inputstream.adaptive.license_key=c3b159f13e02f418a94b826ab7c1777a:713b7e644cfc2cc25debf2d34363c0bb
 https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/hgubfaitth/out/v1/2b80cc5e1ae5441b93ac707c0f1e2e8b/cenc.mpd
 
+
 #EXTINF:-1 tvg-id="B0HTB7PT9G" tvg-name="ACC Women's U19 Asia Cup 2026 - 1st Match - Pakistan Women U19 vs Thailand Women U19" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.f715f62b-c9a8-4e2d-b4e3-3a89e5cd2c6a/2/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/s-z/willowtv/logos/channels-logo-white-stacked.png%7C0,0,1920,1080+0,0,1920,1080+1724,885,117,117_kvebed36e78eaa0330f200bb6045a52aca_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",ACC Women's U19 Asia Cup 2026 - 1st Match - Pakistan Women U19 vs Thailand Women U19
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=0bf02490ade4313d49cabb117908d4ad:0dc17be21d872e4c49c01cf3b3bee958
 https://hls-ott.bia-cf.live.pv-cdn.net/iad-nitro/live/clients/dash/enc/ab2vxqlhjc/out/v1/2f8913d1d52c460b969753ed3783a3d7/cenc.mpd
-
