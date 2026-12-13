@@ -1,9 +1,7 @@
 #EXTM3U
 
 
-#EXTINF:-1 tvg-id="" tvg-name="BBS MALAYALAM" tvg-logo="https://img1.hotstarext.com/image/upload/sources/r1/cms/prod/5711/1789027865711-t" group-title="Bigg Boss",BBS MALAYALAM
-http://starhub.pro:80/live/12121212/13131313/796437.ts
-http://tv.cloudcdn.me:80/live.ts?channelId=132560&uid=19260&deviceMac=00:1A:79:00:02:27
+
 
 
 #EXTINF:-1 tvg-id="Surya HD" tvg-logo="https://sund-images.sunnxt.com/194397/640x360_SuryaTVHD_194397_7b54e231-bbb9-48d2-8aae-35a5886deed3.jpg" group-title="Entertainment",Surya HD
