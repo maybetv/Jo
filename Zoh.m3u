@@ -1,4 +1,4 @@
-a@#EXTM3U
+#EXTM3U
 
 
 #EXTINF:-1 tvg-id="Surya HD" tvg-logo="https://sund-images.sunnxt.com/194397/640x360_SuryaTVHD_194397_7b54e231-bbb9-48d2-8aae-35a5886deed3.jpg" group-title="Entertainment",Surya HD
@@ -187,7 +187,7 @@ _____sports_____
 
 #EXTINF:-1 tvg-id="9624886" tvg-name="Unite8 Sports 1 HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/396cbd0f0e8d492db65b304859af478d/version/0" group-title="Sports",Unite8 Sports 1 HD
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=548c3d2018864ea78881cdb7b6b4abd2:408b8779f7f3a4c84ff232872018de61
+#KODIPROP:inputstream.adaptive.license_key=548c3d2018864ea78881cdb7b6b4abd2:ee65576ff74a3230a4a75b56fe4b4b4b
 https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_1_HD/dash/Unite8_Sports_1_HD.mpd
 
 
