@@ -521,56 +521,20 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/duqbirmk0d/out/v1
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=e03f302ec4dabcccca82cc9f76731ec9:53ea1027d2bf2893a552cf15bc0366de
 https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/wjeweupwyc/out/v1/8197c8e055c94a868623653ac55c10bf/cenc.mpd
+
 # --- LIVE EVENTS ---
 
-
-#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030824/1796797257141479_NZ-W_vs_BAN-W_3rd-T20I_live_landscape_thumb.jpg" group-title="Live Sports",3rd T20I - Bangladesh Women's Tour of New Zealand 2026
-https://sonydaimenew.akamaized.net/hls/live/2120301/criclive1512/ENG/master.m3u8?hdnea=exp=1797354779~acl=*~id=15567844900197867dbaea76dba5fd9c95a32b2cae~hmac=1826058d7dede56d51c33c66a2967563811dc48c5677dfb7234ccbf42f87e326
-
-
-#EXTINF:-1 tvg-id="4249535" tvg-name="Act Meteors Vs New South Wales Breakers" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4249535_53075_AM-W_NSW-W_fc-web.jpg" group-title="Cricket",Act Meteors Vs New South Wales Breakers
-https://in-mc-vod.fancode.com/mumbai/4249535_english_hls_c62d2f681b92878_1ta-di_h264/1080p.m3u8
-
-
-#EXTINF:-1 tvg-id="4251192" tvg-name="Uganda Vs Italy" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251192_53172_UGA_ITA_FC-App.png" group-title="Cricket",Uganda Vs Italy
-https://in-mc-vod.fancode.com/mumbai/4251192_english_hls_650a9bb2eb27810_1ta-di_h264/1080p.m3u8
-
-
-#EXTINF:-1 tvg-id="4251193" tvg-name="United Arab Emirates Vs Kuwait" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251193_53172_UAE_KUW_FC-App.png" group-title="Cricket",United Arab Emirates Vs Kuwait
-https://in-mc-vod.fancode.com/mumbai/4251193_english_hls_7ef16cde5384949_1ta-di_h264/1080p.m3u8
-
-
-#EXTINF:-1 tvg-id="4251665" tvg-name="Bhutan Vs Maldives" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251665_53193_BHU_MDV_fc-app.png" group-title="Cricket",Bhutan Vs Maldives
-https://in-mc-vod.fancode.com/mumbai/4251665_english_hls_841ab72b236883_1ta-di_h264/1080p.m3u8
-
-
-#EXTINF:-1 tvg-id="a8086292-284d-4a72-bac6-01a9175d27bf" tvg-logo="https://images.icc-cricket.com/image/upload/t_ratio16_9-size20/prd/dkwdag4ucrse0xwqn3wm" tvg-lang="English" group-title="Cricket",English | United Arab Emirates v Kuwait (1st Innings)
+#EXTINF:-1 tvg-id="B0HFYX662D" tvg-name="Unknown Match" tvg-logo="https://m.media-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.84a878d3-7578-4bc0-81f4-e1558f23cea4/2/CAROUSEL-BACKGROUND-8X3/en-US/3840x1440._UR3840,1440_SX2160_FMpng_.png" group-title="Prime Video Sports",Unknown Match
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=com.clearkey.alpha
-#KODIPROP:inputstream.adaptive.license_key={"keys":[{"kty":"oct","k":"mGn4BLoY1-UIy_94GCkiHA","kid":"Ob0wLN7tNxCon7AE0jKrZw"}],"type":"temporary"}
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0
-#EXTVLCOPT:http-referrer=https://www.icc-cricket.com/
-#EXTVLCOPT:http-origin=https://www.icc-cricket.com
-#EXTHTTP:{"referer":"https://www.icc-cricket.com/","origin":"https://www.icc-cricket.com"}
-https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Live/channel(vcg-01-ch-hd-07)/hdntl=exp=1797332668~acl=*%2fchannel(vcg-01-ch-hd-07)%2f*~id=2ac03f6e-df86-481e-a05f-ec1015c944ac~data=hdntl,QjtJTg%3d%3d~hmac=4561f6a02cdb8247819b274c4c7c442777c9a986bed90df74ab3b31359a40bc1/manifest.mpd?vcfilter=a8086292-284d-4a72-bac6-01a9175d27bf&
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=7b87c59bba50e62ca4fef8ba2f79b99a:417b7577df2477d1842a4bb9eee852bc
+https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/5sxp9uvyez/out/v1/4484a71af5204219a7881175306e68a9/cenc.mpd
 
-
-#EXTINF:-1 tvg-id="35c16eb8-fa01-4285-b87d-2c8d8bc01791" tvg-logo="https://images.icc-cricket.com/image/upload/t_ratio16_9-size20/prd/pq1bmbiuw7nvogwdegiu" tvg-lang="English" group-title="Cricket",English | Uganda v Italy (1st Innings)
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=com.clearkey.alpha
-#KODIPROP:inputstream.adaptive.license_key={"keys":[{"kty":"oct","k":"mGn4BLoY1-UIy_94GCkiHA","kid":"Ob0wLN7tNxCon7AE0jKrZw"}],"type":"temporary"}
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0
-#EXTVLCOPT:http-referrer=https://www.icc-cricket.com/
-#EXTVLCOPT:http-origin=https://www.icc-cricket.com
-#EXTHTTP:{"referer":"https://www.icc-cricket.com/","origin":"https://www.icc-cricket.com"}
-https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Live/channel(vcg-01-ch-hd-06)/hdntl=exp=1797332671~acl=*%2fchannel(vcg-01-ch-hd-06)%2f*~id=2ac03f6e-df86-481e-a05f-ec1015c944ac~data=hdntl,QjtJTg%3d%3d~hmac=1a0c1b0afc8f17138560b6d2b65b1768c9d64e8b23510e70305aa59543a9616a/manifest.mpd?vcfilter=35c16eb8-fa01-4285-b87d-2c8d8bc01791&
-
-
-#EXTINF:-1 tvg-id="B0HTFNW5CL" tvg-name="WPT Cash Game No Limit Holdem - Part 3" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.505bc495-daf0-48cf-b2d5-29ae83f9ebbe/2/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",WPT Cash Game No Limit Holdem - Part 3
+#EXTINF:-1 tvg-id="B0HLYWMVMJ" tvg-name="WPT Bay 101 Shooting Star Championship Final Table" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.336e2e9c-842b-499d-9ed4-379e9b7480c6/5/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",WPT Bay 101 Shooting Star Championship Final Table
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=72c30ce1b2f3afcb4bda73d25866c54f:d67e3b3dbe99e6693a56295e54d313e0
-https://ABCQ7HDAAAAAAAAMGLURV4ZUZAPDZ.ta-enf.emt-cf.live.pv-cdn.net/$T$2D3RhEOhAQWhBFgkYzQ1OWU1YmItZDgxMS00NGM2LTgwYzQtNTNkZDc3NTIwODk5WIymAWpwcmltZXZpZGVvBBprNDwFBhprIHWFA2pjbG91ZGZyb250AngoZmlkOjAxYTI3NmNiLTEwN2MtNzE3ZS05ZmNmLTJkZmNmZThjYTczNBkBOKEFoQJ4My90cDVtaDNvam53L291dC92MS9jNjZmMjM0NzE1NDE0MzQ0YTA1MmNmMjlmMzkwMTZjZFggd4LmhOvvY_bYW_iiStjekdOvJm9cRQf3Qkn0VP_NLD4/CMH/f6038b88aa69447da4a3e793b671fb13/v1/dash/791992545818/imdb_amagi_amzn1_dv_live_csid_6336badc-8cb2-43b0-8106-8e7dfe05ae41_us-east-1_cmh_dash_h264/startover/clients/dash/manipulated-manifest-iad-prod/enc/tp5mh3ojnw/out/v1/c66f234715414344a052cf29f39016cd/c3609c8b-198a-46de-9ea9-66d499e213a1-cenc.mpd?aws.sessionId=0e993d04-c86e-424e-843e-7d0e191e4075
+https://live-emt-pv-ta-enf.amazon.fastly-edge.com/$T$2D3RhEOhAQWhBFgkOWE2NWFkMDQtYzk4NS00OTZhLWE4NzQtYTkwMzY2M2FiNzFlWIimAWpwcmltZXZpZGVvBBprNY2DBhprIccDA2ZmYXN0bHkCeChmaWQ6MDFhMjdiZjEtNjY5Yy03NGEwLTkyMTAtYmYzYTQ4MmJkNTM2GQE4oQWhAngzL3psaHl2c3UxeGsvb3V0L3YxLzE5Yzg2MGJkMmQ0MjQ5OGQ4ODY5ZjBkMTQwNTlhMTI1WCDxeZO6aRydoFAcVP8IE9H9e3-gWaxhpIFg-3mxA_y0WA/PDX/ed2a58325e9f4caea32716de944a113a/v1/dash/791992545818/imdb_amagi_amzn1_dv_live_csid_6336badc-8cb2-43b0-8106-8e7dfe05ae41_us-west-2_pdx_dash_h264/startover/clients/dash/manipulated-manifest-pdx-prod/enc/zlhyvsu1xk/out/v1/19c860bd2d42498d8869f0d14059a125/8d260e58-a945-4516-b34e-2e3c3e314b99-cenc.mpd?aws.sessionId=e669a776-b1f5-494c-8d98-4803f2865647
+
