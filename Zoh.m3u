@@ -521,26 +521,25 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/duqbirmk0d/out/v1
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=e03f302ec4dabcccca82cc9f76731ec9:53ea1027d2bf2893a552cf15bc0366de
 https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/wjeweupwyc/out/v1/8197c8e055c94a868623653ac55c10bf/cenc.mpd
+
 # --- LIVE EVENTS ---
 
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030824/1796797257141479_NZ-W_vs_BAN-W_3rd-T20I_live_landscape_thumb.jpg" group-title="Live Sports",3rd T20I - Bangladesh Women's Tour of New Zealand 2026
+https://sonydaimenew.akamaized.net/hls/live/2120301/criclive1512/ENG/master.m3u8?hdnea=exp=1797354779~acl=*~id=15567844900197867dbaea76dba5fd9c95a32b2cae~hmac=1826058d7dede56d51c33c66a2967563811dc48c5677dfb7234ccbf42f87e326
 
-#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030982/1796989686460392_AWCU19_14Dec_Sri_Lanka_vs_UAE_live_landscape_thumb.jpg" group-title="Live Sports",Sri Lanka vs UAE - DP World Women's U19 Asia Cup 2026
-https://sonyeventsglobal.akamaized.net/hls/live/2022321/DAI17-ACC/master.m3u8?hdnea=exp=1797281030~acl=*~id=15567844900197867dbaea76dba5fd9c95a32b2cae~hmac=b98310c08c8c8299424aff6473102bbf991d4c94d9cca7dc7f0319d7e5f2c5cf
+#EXTINF:-1 tvg-id="4249535" tvg-name="Act Meteors Vs New South Wales Breakers" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4249535_53075_AM-W_NSW-W_fc-web.jpg" group-title="Cricket",Act Meteors Vs New South Wales Breakers
+https://in-mc-vod.fancode.com/mumbai/4249535_english_hls_c62d2f681b92878_1ta-di_h264/1080p.m3u8
 
+#EXTINF:-1 tvg-id="4251192" tvg-name="Uganda Vs Italy" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251192_53172_UGA_ITA_FC-App.png" group-title="Cricket",Uganda Vs Italy
+https://in-mc-vod.fancode.com/mumbai/4251192_english_hls_650a9bb2eb27810_1ta-di_h264/1080p.m3u8
 
-#EXTINF:-1 tvg-id="4251190" tvg-name="Jersey Vs Namibia" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251190_53172_JSY_NAM_FC-App.png" group-title="Cricket",Jersey Vs Namibia
-https://in-mc-vod.fancode.com/mumbai/4251190_english_hls_56fdf5ad2663639_1ta-di_h264/1080p.m3u8
+#EXTINF:-1 tvg-id="4251193" tvg-name="United Arab Emirates Vs Kuwait" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251193_53172_UAE_KUW_FC-App.png" group-title="Cricket",United Arab Emirates Vs Kuwait
+https://in-mc-vod.fancode.com/mumbai/4251193_english_hls_7ef16cde5384949_1ta-di_h264/1080p.m3u8
 
+#EXTINF:-1 tvg-id="4251665" tvg-name="Bhutan Vs Maldives" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251665_53193_BHU_MDV_fc-app.png" group-title="Cricket",Bhutan Vs Maldives
+https://in-mc-vod.fancode.com/mumbai/4251665_english_hls_841ab72b236883_1ta-di_h264/1080p.m3u8
 
-#EXTINF:-1 tvg-id="4251191" tvg-name="Canada Vs Nepal" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4251191_53172_NEP_CAN_FC-App.png" group-title="Cricket",Canada Vs Nepal
-https://in-mc-vod.fancode.com/mumbai/4251191_english_hls_089ea29b2234382_1ta-di_h264/1080p.m3u8
-
-
-#EXTINF:-1 tvg-id="4251575" tvg-name="Bengaluru Thunders Vs Mumbai Xtreme" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/Super-T10_web.png" group-title="Cricket",Bengaluru Thunders Vs Mumbai Xtreme
-https://in-mc-vod.fancode.com/mumbai/4251575_english_hls_0d860677c252538_1ta-di_h264/1080p.m3u8
-
-
-#EXTINF:-1 tvg-id="c7e717a7-e1dc-4a1f-859c-7045ce8e9928" tvg-logo="https://images.icc-cricket.com/image/upload/t_ratio16_9-size20/prd/rugbyspuicxpgsodii6g" tvg-lang="English" group-title="Cricket",English | Nepal v Canada (2nd Innings)
+#EXTINF:-1 tvg-id="a8086292-284d-4a72-bac6-01a9175d27bf" tvg-logo="https://images.icc-cricket.com/image/upload/t_ratio16_9-size20/prd/dkwdag4ucrse0xwqn3wm" tvg-lang="English" group-title="Cricket",English | United Arab Emirates v Kuwait (1st Innings)
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=com.clearkey.alpha
@@ -549,10 +548,9 @@ https://in-mc-vod.fancode.com/mumbai/4251575_english_hls_0d860677c252538_1ta-di_
 #EXTVLCOPT:http-referrer=https://www.icc-cricket.com/
 #EXTVLCOPT:http-origin=https://www.icc-cricket.com
 #EXTHTTP:{"referer":"https://www.icc-cricket.com/","origin":"https://www.icc-cricket.com"}
-https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Live/channel(vcg-01-ch-hd-06)/hdntl=exp=1797258873~acl=*%2fchannel(vcg-01-ch-hd-06)%2f*~id=2ac03f6e-df86-481e-a05f-ec1015c944ac~data=hdntl,QjtJTixOUA%3d%3d~hmac=a7abfd4f6e56980b7e8f71e7c8d9a45e118843ebeb8073dfeef6307f77dfdfdf/manifest.mpd?vcfilter=c7e717a7-e1dc-4a1f-859c-7045ce8e9928&
+https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Live/channel(vcg-01-ch-hd-07)/hdntl=exp=1797332668~acl=*%2fchannel(vcg-01-ch-hd-07)%2f*~id=2ac03f6e-df86-481e-a05f-ec1015c944ac~data=hdntl,QjtJTg%3d%3d~hmac=4561f6a02cdb8247819b274c4c7c442777c9a986bed90df74ab3b31359a40bc1/manifest.mpd?vcfilter=a8086292-284d-4a72-bac6-01a9175d27bf&
 
-
-#EXTINF:-1 tvg-id="9ade87ab-5d51-4f74-8b23-b4ca3a00c1e9" tvg-logo="https://images.icc-cricket.com/image/upload/t_ratio16_9-size20/prd/ddwdcw2q6ox10vviwovc" tvg-lang="English" group-title="Cricket",English | Nepal v Canada (2nd Innings) (NEPALI)
+#EXTINF:-1 tvg-id="35c16eb8-fa01-4285-b87d-2c8d8bc01791" tvg-logo="https://images.icc-cricket.com/image/upload/t_ratio16_9-size20/prd/pq1bmbiuw7nvogwdegiu" tvg-lang="English" group-title="Cricket",English | Uganda v Italy (1st Innings)
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=com.clearkey.alpha
@@ -561,40 +559,12 @@ https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Liv
 #EXTVLCOPT:http-referrer=https://www.icc-cricket.com/
 #EXTVLCOPT:http-origin=https://www.icc-cricket.com
 #EXTHTTP:{"referer":"https://www.icc-cricket.com/","origin":"https://www.icc-cricket.com"}
-https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Live/channel(vcg-01-ch-hd-09)/hdntl=exp=1797258867~acl=*%2fchannel(vcg-01-ch-hd-09)%2f*~id=2ac03f6e-df86-481e-a05f-ec1015c944ac~data=hdntl,QjtJTixOUA%3d%3d~hmac=77b9b208a40f25620a506e39ca4c9e0c9bc8cca6aee88abaf117ae7baebabd5b/manifest.mpd?vcfilter=9ade87ab-5d51-4f74-8b23-b4ca3a00c1e9&
+https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Live/channel(vcg-01-ch-hd-06)/hdntl=exp=1797332671~acl=*%2fchannel(vcg-01-ch-hd-06)%2f*~id=2ac03f6e-df86-481e-a05f-ec1015c944ac~data=hdntl,QjtJTg%3d%3d~hmac=1a0c1b0afc8f17138560b6d2b65b1768c9d64e8b23510e70305aa59543a9616a/manifest.mpd?vcfilter=35c16eb8-fa01-4285-b87d-2c8d8bc01791&
 
-
-#EXTINF:-1 tvg-id="cbaa940b-6bfb-465d-b9e2-47c85dd54a89" tvg-logo="https://images.icc-cricket.com/image/upload/t_ratio16_9-size20/prd/tr0o5beahe84wlulkphf" tvg-lang="English" group-title="Cricket",English | Jersey v Namibia (2nd Innings)
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=com.clearkey.alpha
-#KODIPROP:inputstream.adaptive.license_key={"keys":[{"kty":"oct","k":"mGn4BLoY1-UIy_94GCkiHA","kid":"Ob0wLN7tNxCon7AE0jKrZw"}],"type":"temporary"}
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0
-#EXTVLCOPT:http-referrer=https://www.icc-cricket.com/
-#EXTVLCOPT:http-origin=https://www.icc-cricket.com
-#EXTHTTP:{"referer":"https://www.icc-cricket.com/","origin":"https://www.icc-cricket.com"}
-https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Live/channel(vcg-01-ch-hd-07)/hdntl=exp=1797258870~acl=*%2fchannel(vcg-01-ch-hd-07)%2f*~id=2ac03f6e-df86-481e-a05f-ec1015c944ac~data=hdntl,QjtJTg%3d%3d~hmac=c7d77bee40a89fc191ca080fe984c96fa384ff8b3643284c545c246e8245d81f/manifest.mpd?vcfilter=cbaa940b-6bfb-465d-b9e2-47c85dd54a89&
-
-
-#EXTINF:-1 tvg-id="B0HSK65YXM" tvg-name="ACC Women's U19 Asia Cup 2026 - 7th Match - Sri Lanka Women U19 vs United Arab Emirates Women U19" tvg-logo="https://m.media-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.6c2ef112-ccde-497b-9135-3ea094908495/1/BOXART-16X9/en-US._UR1920,1080_.jpeg" group-title="Cricket",ACC Women's U19 Asia Cup 2026 - 7th Match - Sri Lanka Women U19 vs United Arab Emirates Women U19
+#EXTINF:-1 tvg-id="B0HTFNW5CL" tvg-name="WPT Cash Game No Limit Holdem - Part 3" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.505bc495-daf0-48cf-b2d5-29ae83f9ebbe/2/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",WPT Cash Game No Limit Holdem - Part 3
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=885f78660110060c866e1e6eb8e431ba:f8857fe9780d80973d5a06ec816bf10a
-https://otte.cache.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/jcjmdnkrqe/out/v1/688e67968dc249d9a492e7cbbd7aa6e5/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=72c30ce1b2f3afcb4bda73d25866c54f:d67e3b3dbe99e6693a56295e54d313e0
+https://ABCQ7HDAAAAAAAAMGLURV4ZUZAPDZ.ta-enf.emt-cf.live.pv-cdn.net/$T$2D3RhEOhAQWhBFgkYzQ1OWU1YmItZDgxMS00NGM2LTgwYzQtNTNkZDc3NTIwODk5WIymAWpwcmltZXZpZGVvBBprNDwFBhprIHWFA2pjbG91ZGZyb250AngoZmlkOjAxYTI3NmNiLTEwN2MtNzE3ZS05ZmNmLTJkZmNmZThjYTczNBkBOKEFoQJ4My90cDVtaDNvam53L291dC92MS9jNjZmMjM0NzE1NDE0MzQ0YTA1MmNmMjlmMzkwMTZjZFggd4LmhOvvY_bYW_iiStjekdOvJm9cRQf3Qkn0VP_NLD4/CMH/f6038b88aa69447da4a3e793b671fb13/v1/dash/791992545818/imdb_amagi_amzn1_dv_live_csid_6336badc-8cb2-43b0-8106-8e7dfe05ae41_us-east-1_cmh_dash_h264/startover/clients/dash/manipulated-manifest-iad-prod/enc/tp5mh3ojnw/out/v1/c66f234715414344a052cf29f39016cd/c3609c8b-198a-46de-9ea9-66d499e213a1-cenc.mpd?aws.sessionId=0e993d04-c86e-424e-843e-7d0e191e4075
 
-
-#EXTINF:-1 tvg-id="B0HRQ3JRC5" tvg-name="Sri Lanka U19 vs. United States U19" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.936f8818-55fc-4b1e-9292-19f6b66eeaee/4/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",Sri Lanka U19 vs. United States U19
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=290e09c837da78d5cd961978d390515c:b748836c71e6a4ca68ef5b5652db6247
-https://hls-ott.bia-cf.live.pv-cdn.net/iad-nitro/live/clients/dash/enc/0bftapixow/out/v1/a435ed7a00f947deb4369b46d8f2fb70/cenc.mpd
-
-
-#EXTINF:-1 tvg-id="B0HSK65YXM" tvg-name="ACC Women's U19 Asia Cup 2026 - 7th Match - Sri Lanka Women U19 vs United Arab Emirates Women U19" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.6c2ef112-ccde-497b-9135-3ea094908495/1/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/s-z/willowtv/logos/channels-logo-white-stacked.png%7C0,0,1920,1080+0,0,1920,1080+1724,885,117,117_kvebed36e78eaa0330f200bb6045a52aca_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",ACC Women's U19 Asia Cup 2026 - 7th Match - Sri Lanka Women U19 vs United Arab Emirates Women U19
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=885f78660110060c866e1e6eb8e431ba:f8857fe9780d80973d5a06ec816bf10a
-https://dash-ott.bia-cf.live.pv-cdn.net/pdx-nitro/live/clients/dash/enc/jcjmdnkrqe/out/v1/688e67968dc249d9a492e7cbbd7aa6e5/cenc.mpd
