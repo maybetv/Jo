@@ -77,7 +77,7 @@ https://b-tr1.planetcast.in/asianet/master.m3u8
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=679f44827ae353b6ae01046247b47a4f:7a401e0b947861c564af4dabf89410fc
+#KODIPROP:inputstream.adaptive.license_key=8aec62d0dea655ca87b45f8bbe7fbf09:3ff174d0c0aba756146d8899427af1af,2b8ab721c93d53b19a035ffd758de4ed:20ec73dac37f63b1461a312016374c00
 https://premiumplugx.net/stream?id=asianetplus
 
 
