@@ -14,7 +14,6 @@ https://livestream15.sunnxt.com/d719fad367614ee5baad747822767ad8/SuryaTVHDB_IN_i
 http://sflex.fun/Sflex-Jio/301975/manifest.mpd
 
 
-
 #EXTINF:-1 tvg-id="22020" tvg-logo="https://img.media.jio.com/tvpimages/97/2/300156_1752854414598_l_medium.jpg" group-title="Malayalam Entertainment",Mazhavil Manorama HD
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=37b4403a66f2565da33ba3b5704bb178:449f87256b3c1d7c2cdcbe04cbfd5530
@@ -522,29 +521,36 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/duqbirmk0d/out/v1
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=e03f302ec4dabcccca82cc9f76731ec9:53ea1027d2bf2893a552cf15bc0366de
 https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/wjeweupwyc/out/v1/8197c8e055c94a868623653ac55c10bf/cenc.mpd
-
 # --- LIVE EVENTS ---
+
 
 #EXTINF:-1 tvg-id="4251265" tvg-name="Pakistan Women Vs West Indies Women" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/WI-vs-PAK_odi_fc-web.png" group-title="Cricket",Pakistan Women Vs West Indies Women
 https://in-mc-vod.fancode.com/mumbai/4251265_english_hls_5b5547c61b37766_7ta-di_h264/1080p.m3u8
 
+
 #EXTINF:-1 tvg-id="4247732" tvg-name="Deportivo De La Coruna Vs Real Madrid" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4247732_53004_COR_RM_FC-App.png" group-title="Football",Deportivo De La Coruna Vs Real Madrid
 https://in-mc-vod.fancode.com/mumbai/4247732_english_hls_f5601f557c85953_1ta-di_h264/1080p.m3u8
+
 
 #EXTINF:-1 tvg-id="4251365" tvg-name="Spain Vs Netherlands" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/FIH_PRO_league_Men_2026_FC-WEB.jpg" group-title="Hockey",Spain Vs Netherlands
 https://in-mc-vod.fancode.com/mumbai/4251365_english_hls_9c642ad66d51676_2ta-di_h264/1080p.m3u8
 
+
 #EXTINF:-1 tvg-id="4251623" tvg-name="Castellón Vs Granada" tvg-logo="https://images.fancode.com/aig/match/v1797164445600/4251623_CASACARDS_SPORTY_APP.png" group-title="Football",Castellón Vs Granada
 https://in-mc-vod.fancode.com/mumbai/4251623_english_hls_0c1c56e39652230_7ta-di_h264/1080p.m3u8
+
 
 #EXTINF:-1 tvg-id="4250622" tvg-name="Ny Vs Atl" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/9_web.png" group-title="Golf",Ny Vs Atl
 https://in-mc-vod.fancode.com/mumbai/4250622_english_hls_a7eb4b2d0d92810_1ta-di_h264/1080p.m3u8
 
+
 #EXTINF:-1 tvg-id="4247734" tvg-name="Getafe Cf Vs Levante" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4247734_53004_GEF_LET_FC-App.png" group-title="Football",Getafe Cf Vs Levante
 https://in-mc-vod.fancode.com/mumbai/4247734_english_hls_2ab0b0743d65657_1ta-di_h264/1080p.m3u8
 
+
 #EXTINF:-1 tvg-id="4247736" tvg-name="Deportivo Alaves Vs Elche Cf" tvg-logo="https://www.fancode.com/skillup-uploads/cms-media/4247736_53004_ALA_ELC_FC-App.png" group-title="Football",Deportivo Alaves Vs Elche Cf
 https://in-mc-vod.fancode.com/mumbai/4247736_english_hls_73d39d881744511_1ta-di_h264/1080p.m3u8
+
 
 #EXTINF:-1 tvg-id="B0HS172JPX" tvg-name="Grand Valley State vs Ashland - Women's Basketball" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.bcdb1a50-3b44-42c0-9015-c87aff24a7b6/2/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",Grand Valley State vs Ashland - Women's Basketball
 #KODIPROP:inputstream=inputstream.adaptive
@@ -553,12 +559,14 @@ https://in-mc-vod.fancode.com/mumbai/4247736_english_hls_73d39d881744511_1ta-di_
 #KODIPROP:inputstream.adaptive.license_key=7b87c59bba50e62ca4fef8ba2f79b99a:417b7577df2477d1842a4bb9eee852bc
 https://hls-ott.bia-cf.live.pv-cdn.net/iad-nitro/live/clients/dash/enc/5sxp9uvyez/out/v1/4484a71af5204219a7881175306e68a9/cenc.mpd
 
+
 #EXTINF:-1 tvg-id="B0HV7SMDLP" tvg-name="Atalanta vs. Napoli" tvg-logo="https://images-na.ssl-images-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.d110ad3c-b8a5-4e14-9874-38734f9f6f42/5/BOXART-16X9/en-US/1920x1080._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMpng_.png" group-title="Prime Video Sports",Atalanta vs. Napoli
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=d9623774ac5c8c351aafe97c5fe70267:5164e6d05164a2d65fa8fcc962aa4861
 https://hls-ott.bia-cf.live.pv-cdn.net/pdx-nitro/live/clients/dash/enc/5qz8wmdome/out/v1/b9323e853dce427eac214b77bd48a204/cenc.mpd
+
 
 #EXTINF:-1 tvg-id="B0HWJJZDR7" tvg-name="Rockstar Energy Open" tvg-logo="https://images-na.ssl-images-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.a6572694-4ce6-40b3-8088-9f59ba188ba5/4/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMpng_.png" group-title="Prime Video Sports",Rockstar Energy Open
 #KODIPROP:inputstream=inputstream.adaptive
@@ -567,10 +575,10 @@ https://hls-ott.bia-cf.live.pv-cdn.net/pdx-nitro/live/clients/dash/enc/5qz8wmdom
 #KODIPROP:inputstream.adaptive.license_key=b53ca5be81c34f510be1995a09a91f4d:21f595066124ffc97e2e29c232243b16
 https://dash-ott.bia-cf.live.pv-cdn.net/pdx-nitro/live/clients/dash/enc/gtmg6uplro/out/v1/6d4b1ce1834f4eb886955044e1c094e7/cenc.mpd
 
+
 #EXTINF:-1 tvg-id="B0HW6Q9BLR" tvg-name="Winter Showcase: Stockton Kings vs. Noblesville Boom" tvg-logo="https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/S/le-target-images-prod/amzn1.dv.gti.d5ab87ab-1c20-452a-b398-edca7dca4498/3/BOXART-16X9/en-US._UR1920,1080_CLs%7C1920,1080%7C/G/bundle/BottomRightCardGradient16x9.png,/G/01/digital/video/merch/subs/benefit-id/a-f/freewithads/logos/channels-logo-white.png%7C0,0,1920,1080+0,0,1920,1080+1578,847,263,156_kv053498f62d21803ffcbf28da234cfe9f_SX624_FMjpg_.jpeg" group-title="Prime Video Sports",Winter Showcase: Stockton Kings vs. Noblesville Boom
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=4ee9b41e5053ef434c13dbb783df9e32:a275236600bfaedf230286f7b71b0a99
 https://ABDJJLFAAAAAAAAMMU55C7NA6QL4B.ta-enf.emt-cf.live.pv-cdn.net/$T$2D3RhEOhAQWhBFgkYzQ1OWU1YmItZDgxMS00NGM2LTgwYzQtNTNkZDc3NTIwODk5WIymAWpwcmltZXZpZGVvBBprO_PQBhprKC1QA2pjbG91ZGZyb250AngoZmlkOjAxYTI5NGYxLTAxNTAtNzIxZS1hZGM5LTY0ZDhjYTk0NTRlYxkBOKEFoQJ4My9kNnExbWNwY3R0L291dC92MS85ZGJkN2U1MTljZjM0ZmUyYTUzYTg1ZWU4NWJjNDA3ZlggyB_cmDnfTE1Eaa3MxIXic-ICRItdVJBc90c2Vt3G-xA/IAD/eca36ed77d48423598032b063e0426c5/v1/dash/487368008139/imdbtv_amzn1_dv_live_csid_e651883d-0750-447f-a030-e1edfc2e264a_us-east-1_iad_dash_h264_none_stereo/startover/clients/dash/manipulated-manifest-iad-prod/enc/d6q1mcpctt/out/v1/9dbd7e519cf34fe2a53a85ee85bc407f/47cb7394-3777-47ec-a225-5129d92cbf32-cenc.mpd?aws.sessionId=5d010d30-d413-4212-9404-3e5705a68f48
-
