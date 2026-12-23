@@ -187,13 +187,13 @@ _____sports_____
 
 #EXTINF:-1 tvg-id="9624886" tvg-name="Unite8 Sports 1 HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/396cbd0f0e8d492db65b304859af478d/version/0" group-title="Sports",Unite8 Sports 1 HD
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=4f60231040b2401a871fe6bc91879783:b6424cc50017dabedc6bda98ef9f00bc
+#KODIPROP:inputstream.adaptive.license_key=1162e34ef9f24bba88341ec811b4358b:6dc9a829c58c8a8d6f8e047f10c78a4c
 https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_1_HD/dash/Unite8_Sports_1_HD.mpd
 
 
 #EXTINF:-1 tvg-id="9624884" tvg-name="Unite8 Sports 2 HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/03fc75c46d9a4b8daff3ef58d77c5bc7/version/0" group-title="Sports",Unite8 Sports 2 HD
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=78083d40a6754f72ab8f91f9e7a7e08c:21773ff0252b2e78cea447cdd95a9ca1
+#KODIPROP:inputstream.adaptive.license_key=cce2e507963843b590399c735b7c41a6:60551b9df08d3f0b67c5b8e379f3a24b
 https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_2_HD/dash/Unite8_Sports_2_HD.mpd
 
 
