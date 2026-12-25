@@ -7,11 +7,13 @@
 https://livestream15.sunnxt.com/d719fad367614ee5baad747822767ad8/SuryaTVHDB_IN_index.mpd
 
 
-#EXTINF:-1 tvg-id="443" tvg-logo="https://img.media.jio.com/tvpimages/42/10/301975_1753198997038_l_medium.jpg" group-title="Entertainment" tvg-language="Malayalam",Asianet HD
+
+#EXTINF:-1 tvg-id="443" tvg-logo="https://img.media.jio.com/tvpimages/42/10/301975_1753198997948_l_medium.jpg" group-title="Entertainment",Asianet HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/301975
-http://sflex.fun/Sflex-Jio/301975/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=62520cd5fa735a2ca53e6390505a8b28:7759789df940360cbbe7cbe60dd3bf83,87cb85bb932e566b9738228401dec703:1a06ea091d1bfb608717853aaaf45f35
+https://stb.premiumplugx.net/stream?id=asianethd
 
 
 #EXTINF:-1 tvg-id="22020" tvg-logo="https://img.media.jio.com/tvpimages/97/2/300156_1752854414598_l_medium.jpg" group-title="Malayalam Entertainment",Mazhavil Manorama HD
