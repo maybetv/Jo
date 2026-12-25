@@ -35,18 +35,21 @@ https://livestream6.sunnxt.com/30612a1b269d4a18aa14657641c47515/SuryaTVB_IN_inde
 https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/mazhavilmanorama_nim_https/050522/mazhavilmanorama/playlist.m3u8
 
 
-#EXTINF:-1 tvg-id="634" tvg-logo="https://img.media.jio.com/imagespublic/10/49/FlowerTV_1574670355976_tv.jpg" group-title="Entertainment" tvg-language="Malayalam",Flower TV
+#EXTINF:-1 tvg-id="634" tvg-logo="https://img.media.jio.com/imagespublic/10/49/FlowerTV_1574670355976_tv.jpg" group-title="Entertainment",Flower TV
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/300068
-http://sflex.fun/Sflex-Jio/300068/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=7b44aa41aab655699d5a2c4895a74330:8408da00e0954c325ac3194aa4ad1b7e,89346fccf901533b81c4b12371eb92ac:03bde04e410c6e642efc605fcc166822
+https://stb.premiumplugx.net/stream?id=flowertv
 
 
-#EXTINF:-1 tvg-id="1641" tvg-logo="https://img.media.jio.com/tvpimages/40/42/304104_1768465442420_l_medium.jpg" group-title="Entertainment" tvg-language="Malayalam",Zee Keralam HD
+#EXTINF:-1 tvg-id="1641" tvg-logo="https://img.media.jio.com/tvpimages/40/42/304104_1768465421709_l_medium.jpg" group-title="Entertainment",Zee Keralam HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/304104
-http://sflex.fun/Sflex-Jio/304104/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=a2c8b5715edd55bc8e36ab716d159140:0ea9f97a39ecdb94d701ddbf56cb6893,d7ef4c20ac365150b4773544faa07587:f8ff141b8e1cd71159b17f58487cf2e5
+https://stb.premiumplugx.net/stream?id=zeekeralamhd
+
 
 
 #EXTINF:-1 tvg-id="22389" tvg-logo="https://i.imgur.com/du9iZ0s.png" group-title="Malayalam Entertainment",Asianet Middle East
@@ -55,11 +58,13 @@ http://sflex.fun/Sflex-Jio/304104/manifest.mpd
 https://login.bheem.tv/bpk-tv/22389/output/index.mpd?
 
 
-#EXTINF:-1 tvg-id="459" tvg-logo="https://img.media.jio.com/tvpimages/34/22/301977_1753187221287_l_medium.jpg" group-title="Movies" tvg-language="Malayalam",Asianet Movies HD
+#EXTINF:-1 tvg-id="459" tvg-logo="https://img.media.jio.com/tvpimages/34/22/301977_1753187222224_l_medium.jpg" group-title="Movies",Asianet Movies HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/301977
-http://sflex.fun/Sflex-Jio/301977/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=c78f9d43399c5b908bab7ee1e3f58928:4463cf82b1e257e5a3930c821a9744d4,45f4b0b4046654dd8331f47d181708d5:e1477f65ad9e2712ab6df67914248cae
+https://stb.premiumplugx.net/stream?id=asianetmovieshd
+
 
 
 #EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Asianet CINEMA HD" tvg-logo="https://i.postimg.cc/9fGq9ZKz/Asianet-Cinema.png" group-title="Malayalam",Asianet Cinema HD
@@ -72,7 +77,6 @@ https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/chunklist_
 
 #EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Asianet CINEMA" tvg-logo="https://i.postimg.cc/9fGq9ZKz/Asianet-Cinema.png" group-title="Malayalam",Asianet Cinema
 https://b-tr1.planetcast.in/asianet/master.m3u8
-
 
 #EXTINF:-1 tvg-id="1139" tvg-logo="https://img.media.jio.com/tvpimages/28/28/302109_1753199068744_l_medium.jpg" group-title="Entertainment",Asianet Plus
 #KODIPROP:inputstream=inputstream.adaptive
