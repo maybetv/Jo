@@ -51,7 +51,6 @@ https://stb.premiumplugx.net/stream?id=flowertv
 https://stb.premiumplugx.net/stream?id=zeekeralamhd
 
 
-
 #EXTINF:-1 tvg-id="22389" tvg-logo="https://i.imgur.com/du9iZ0s.png" group-title="Malayalam Entertainment",Asianet Middle East
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=c0c3d8692a6a574e9a731ff7ed7ca7fe:87eed062e3b13bd639f5cba89b83ea33
@@ -66,7 +65,6 @@ https://login.bheem.tv/bpk-tv/22389/output/index.mpd?
 https://stb.premiumplugx.net/stream?id=asianetmovieshd
 
 
-
 #EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Asianet CINEMA HD" tvg-logo="https://i.postimg.cc/9fGq9ZKz/Asianet-Cinema.png" group-title="Malayalam",Asianet Cinema HD
 https://ev-hw-fast-mpd.starzplayarabia.com/v1/dash/eeb5dfd8be1d42cebda3c08973c15ec684f7ea9b/EV-HW-PreRoll-Live-DASH/Asianet_Cinema/dash/drm/index.mpd
 
@@ -77,6 +75,7 @@ https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/chunklist_
 
 #EXTINF:-1 group-logo="https://i.postimg.cc/YCLy5Bfd/IPTV-logo.png" tvg-id="Asianet CINEMA" tvg-logo="https://i.postimg.cc/9fGq9ZKz/Asianet-Cinema.png" group-title="Malayalam",Asianet Cinema
 https://b-tr1.planetcast.in/asianet/master.m3u8
+
 
 #EXTINF:-1 tvg-id="1139" tvg-logo="https://img.media.jio.com/tvpimages/28/28/302109_1753199068744_l_medium.jpg" group-title="Entertainment",Asianet Plus
 #KODIPROP:inputstream=inputstream.adaptive
