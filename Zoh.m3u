@@ -217,7 +217,6 @@ https://stb.premiumplugx.net/stream?id=starsports1hd
 https://stb.premiumplugx.net/stream?id=starsports1tamilhd
 
 
-
 #EXTINF:-1 tvg-id="1109" tvg-logo="https://img.media.jio.com/tvpimages/41/51/301983_1768757796137_l_medium.jpg" group-title="Sports",Star Sports 2 HD
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
@@ -232,6 +231,7 @@ https://stb.premiumplugx.net/stream?id=starsports2hd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=92cfd893ab8551d59a773afce91fc790:906e0d6c4accf6bdaad9a6167f8ae53a,bd9dfd385dbc56a99a048f88d3828571:eecf613dad0b8250ffaddc7ba86be68b
 https://stb.premiumplugx.net/stream?id=starsports2tamilhd
+
 
 #EXTINF:-1 tvg-id="1998" tvg-logo="https://img.media.jio.com/tvpimages/88/40/301246_1760689454012_l_medium.jpg" group-title="Sports" tvg-language="Hindi",Star Sports Khel
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
@@ -253,6 +253,8 @@ http://sflex.fun/Sflex-Jio/301994/manifest.mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=cc04426ac28359a7b620934ddbbecb7c:0074c460557b1f21a60fa0aada550e3a,8fc8499852ea5182b2a9307bd921cea1:c0ff2fbd59e26d6633f98af470c4d7b6
 https://stb.premiumplugx.net/stream?id=starsportsselect1hd
+
+
 #EXTINF:-1 tvg-id="1123" tvg-logo="https://img.media.jio.com/tvpimages/13/82/301994_1753199406885_l_medium.jpg" group-title="Sports",Star Sports Select 1
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
@@ -260,12 +262,15 @@ https://stb.premiumplugx.net/stream?id=starsportsselect1hd
 #KODIPROP:inputstream.adaptive.license_key=e59df2d0e3545c9aae4889fb2aa2a3c4:e1e9fac754f6c9c772f7a05536aff920,df07fac4675a597f92cbe2edbffb7c23:0d6b8e6559306e043bf26c7c8ffce7ae
 https://stb.premiumplugx.net/stream?id=starsportsselect1
 
+
 #EXTINF:-1 tvg-id="461" tvg-logo="https://img.media.jio.com/tvpimages/98/79/302114_1763719750811_l_medium.jpg" group-title="Sports",Star Sports Select 2 HD
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=25fbb2a932b25e9aacae947b2f873d3c:ac6a6a416b9d26be6819e80c2fe5d39f,2c443dffefb256a5b7a1364cc4af3529:1d78f35200eb5977a95de669788cf128
 https://stb.premiumplugx.net/stream?id=starsportsselect2hd
+
+
 #EXTINF:-1 tvg-id="1114" tvg-logo="https://img.media.jio.com/tvpimages/98/48/301989_1749664475828_l_medium.jpg" group-title="Sports",Star Sports Select 2
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
@@ -320,13 +325,13 @@ https://sonyliv.joker-verse.workers.dev/master.m3u8?id=1000009275&uid=8004188626
 #KODIPROP:inputstream.adaptive.license_key=0a718777cde25d9a8e0fc4a766df3926:e534ca5741431ae715670ee29b2b0253,aad950e256545544b847fe5de5a1b83e:579c6c3d3ed74b82e779103f10c3aff7
 https://stb.premiumplugx.net/stream?id=starmovieshd
 
+
 #EXTINF:-1 tvg-id="1110" tvg-logo="https://img.media.jio.com/tvpimages/79/1/301984_1753202771128_l_medium.jpg" group-title="Movies",Star Movies Select HD
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=70dada9e38915c2a91f711ea6b48ec3e:78f0251180fd09884f53ff0cc023e660,3e0965e7f72a5769a5149ce587a120c4:0555333e829be8de67761bfae78fcb17
 https://stb.premiumplugx.net/stream?id=starmoviesselecthd
-
 
 
 #EXTINF:-1 tvg-id="762" tvg-logo="https://img.media.jio.com/tvpimages/40/55/304243_1787562153974_l_medium.jpg" group-title="Movies",Sony PIX HD
