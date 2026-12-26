@@ -201,33 +201,37 @@ https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_1_HD/dash/Unite8_
 https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_2_HD/dash/Unite8_Sports_2_HD.mpd
 
 
-#EXTINF:-1 tvg-id="1142" tvg-logo="https://img.media.jio.com/tvpimages/56/92/302115_1753188404703_l_medium.jpg" group-title="Sports" tvg-language="English",Star Sports 1
+#EXTINF:-1 tvg-id="1106" tvg-logo="https://img.media.jio.com/tvpimages/76/32/301981_1749665664018_l_medium.jpg" group-title="Sports",Star Sports 1 HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/302115
-http://sflex.fun/Sflex-Jio/302115/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=06dd6287c4b956419d15d6c8e513aeed:a82d6b850b5c281c0054fc6d55e1c6ba,45825561f4ef516691a9e16d1d35dd1d:3951fe7fbf4b0b33e6246fc401f76797
+https://stb.premiumplugx.net/stream?id=starsports1hd
 
 
-#EXTINF:-1 tvg-id="3277" tvg-logo="https://img.media.jio.com/tvpimages/19/19/302122_1753202506698_l_medium.jpg" group-title="Sports" tvg-language="Tamil",Star Sports 1 Tamil HD
+#EXTINF:-1 tvg-id="3277" tvg-logo="https://img.media.jio.com/tvpimages/19/19/302122_1753202507581_l_medium.jpg" group-title="Sports",Star Sports 1 Tamil HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/302122
-http://sflex.fun/Sflex-Jio/302122/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=439d31fa05525a99b856e852d035023b:83728b98188b1fa8bf69509e1796fb27,1e9099af7f025ad6b3fd363bb2db8faf:c45a762695c40f6675b8b56ac50e97a5
+https://stb.premiumplugx.net/stream?id=starsports1tamilhd
 
 
-#EXTINF:-1 tvg-id="1109" tvg-logo="https://img.media.jio.com/tvpimages/41/51/301983_1753189521352_l_medium.jpg" group-title="Sports" tvg-language="English",Star Sports 2 HD
+
+#EXTINF:-1 tvg-id="1109" tvg-logo="https://img.media.jio.com/tvpimages/41/51/301983_1768757796137_l_medium.jpg" group-title="Sports",Star Sports 2 HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/301983
-http://sflex.fun/Sflex-Jio/301983/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=c1ea31b9099b5030b14b67b41dc547d2:db74fb55442bc9cf7e8e9f364b3fe37f,b99144f27b865d6ba1007fead82b2783:b2f10f09a771327b9bc69484d78e4595
+https://stb.premiumplugx.net/stream?id=starsports2hd
 
 
-#EXTINF:-1 tvg-id="3273" tvg-logo="https://img.media.jio.com/tvpimages/50/43/302120_1753202206969_l_medium.jpg" group-title="Sports" tvg-language="Tamil",Star Sports 2 Tamil HD
+#EXTINF:-1 tvg-id="3273" tvg-logo="https://img.media.jio.com/tvpimages/50/43/302120_1753202207980_l_medium.jpg" group-title="Sports",Star Sports 2 Tamil HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/302120
-http://sflex.fun/Sflex-Jio/302120/manifest.mpd
-
+#KODIPROP:inputstream.adaptive.license_key=92cfd893ab8551d59a773afce91fc790:906e0d6c4accf6bdaad9a6167f8ae53a,bd9dfd385dbc56a99a048f88d3828571:eecf613dad0b8250ffaddc7ba86be68b
+https://stb.premiumplugx.net/stream?id=starsports2tamilhd
 
 #EXTINF:-1 tvg-id="1998" tvg-logo="https://img.media.jio.com/tvpimages/88/40/301246_1760689454012_l_medium.jpg" group-title="Sports" tvg-language="Hindi",Star Sports Khel
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
@@ -243,25 +247,39 @@ http://sflex.fun/Sflex-Jio/301246/manifest.mpd
 http://sflex.fun/Sflex-Jio/301994/manifest.mpd
 
 
-#EXTINF:-1 tvg-id="460" tvg-logo="https://img.media.jio.com/tvpimages/96/65/302113_1753203780129_l_medium.jpg" group-title="Sports" tvg-language="English",Star Sports Select 1 HD
+#EXTINF:-1 tvg-id="460" tvg-logo="https://img.media.jio.com/tvpimages/96/65/302113_1753203781039_l_medium.jpg" group-title="Sports",Star Sports Select 1 HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/302113
-http://sflex.fun/Sflex-Jio/302113/manifest.mpd
-
-
-#EXTINF:-1 tvg-id="461" tvg-logo="https://img.media.jio.com/tvpimages/98/79/302114_1763719749756_l_medium.jpg" group-title="Sports" tvg-language="English",Star Sports Select 2 HD
+#KODIPROP:inputstream.adaptive.license_key=cc04426ac28359a7b620934ddbbecb7c:0074c460557b1f21a60fa0aada550e3a,8fc8499852ea5182b2a9307bd921cea1:c0ff2fbd59e26d6633f98af470c4d7b6
+https://stb.premiumplugx.net/stream?id=starsportsselect1hd
+#EXTINF:-1 tvg-id="1123" tvg-logo="https://img.media.jio.com/tvpimages/13/82/301994_1753199406885_l_medium.jpg" group-title="Sports",Star Sports Select 1
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/302114
-http://sflex.fun/Sflex-Jio/302114/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=e59df2d0e3545c9aae4889fb2aa2a3c4:e1e9fac754f6c9c772f7a05536aff920,df07fac4675a597f92cbe2edbffb7c23:0d6b8e6559306e043bf26c7c8ffce7ae
+https://stb.premiumplugx.net/stream?id=starsportsselect1
 
-
-#EXTINF:-1 tvg-id="1114" tvg-logo="https://img.media.jio.com/tvpimages/98/48/301989_1749664474734_p.jpg" group-title="Sports" tvg-language="English",Star Sports Select 2
+#EXTINF:-1 tvg-id="461" tvg-logo="https://img.media.jio.com/tvpimages/98/79/302114_1763719750811_l_medium.jpg" group-title="Sports",Star Sports Select 2 HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/301989
-http://sflex.fun/Sflex-Jio/301989/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=25fbb2a932b25e9aacae947b2f873d3c:ac6a6a416b9d26be6819e80c2fe5d39f,2c443dffefb256a5b7a1364cc4af3529:1d78f35200eb5977a95de669788cf128
+https://stb.premiumplugx.net/stream?id=starsportsselect2hd
+#EXTINF:-1 tvg-id="1114" tvg-logo="https://img.media.jio.com/tvpimages/98/48/301989_1749664475828_l_medium.jpg" group-title="Sports",Star Sports Select 2
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=c18272dca01056fb83d6ef0cfd0a93ad:52b8bf00ebe06d6e7cdcd221faed846a,2b307daa57a75698acfac3e85d4ff8c5:d3c17909d061caa2e0a9c75e195ae3d4
+https://stb.premiumplugx.net/stream?id=starsportsselect2
+
+
+#EXTINF:-1 tvg-id="875" tvg-logo="https://img.media.jio.com/tvpimages/16/0/301591_1764577877332_l_medium.jpg" group-title="Sports",Eurosport HD
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=7fb2893008d556e2be9f8895051f426d:9196d9ed0c4b6106407b23ad798cc6f6,546fc0ccb5f55930a4841bc103973655:8e42b4746f4faecad90cb4575d838480
+https://stb.premiumplugx.net/stream?id=eurosporthd
 
 
 #EXTINF:-1 tvg-name="Sony Sports Ten 1 HD" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Ten_HD.png" tvg-language="English" tvg-type="Sports" group-title="SonyLiv | Sports" group-logo="https://clarity1-tv.vercel.app/IMG/SonyLIV.png", Sony Sports Ten 1 HD SonyLiv
@@ -295,25 +313,28 @@ https://sonyliv.joker-verse.workers.dev/master.m3u8?id=1000009278&uid=8004188626
 https://sonyliv.joker-verse.workers.dev/master.m3u8?id=1000009275&uid=8004188626&pass=61498d15
 
 
-#EXTINF:-1 tvg-id="1104" tvg-logo="https://img.media.jio.com/tvpimages/57/79/301980_1753202723218_l_medium.jpg" group-title="Movies" tvg-language="English",Star Movies HD
+#EXTINF:-1 tvg-id="1104" tvg-logo="https://img.media.jio.com/tvpimages/57/79/301980_1753202724101_l_medium.jpg" group-title="Movies",Star Movies HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/301980
-http://sflex.fun/Sflex-Jio/301980/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=0a718777cde25d9a8e0fc4a766df3926:e534ca5741431ae715670ee29b2b0253,aad950e256545544b847fe5de5a1b83e:579c6c3d3ed74b82e779103f10c3aff7
+https://stb.premiumplugx.net/stream?id=starmovieshd
 
-
-#EXTINF:-1 tvg-id="1110" tvg-logo="https://img.media.jio.com/tvpimages/79/1/301984_1753202770200_l_medium.jpg" group-title="Movies" tvg-language="English",Star Movies Select HD
+#EXTINF:-1 tvg-id="1110" tvg-logo="https://img.media.jio.com/tvpimages/79/1/301984_1753202771128_l_medium.jpg" group-title="Movies",Star Movies Select HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/301984
-http://sflex.fun/Sflex-Jio/301984/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=70dada9e38915c2a91f711ea6b48ec3e:78f0251180fd09884f53ff0cc023e660,3e0965e7f72a5769a5149ce587a120c4:0555333e829be8de67761bfae78fcb17
+https://stb.premiumplugx.net/stream?id=starmoviesselecthd
 
 
-#EXTINF:-1 tvg-id="762" tvg-logo="https://img.media.jio.com/tvpimages/40/55/304243_1787562153071_l_medium.jpg" group-title="Movies" tvg-language="English",Sony PIX HD
+
+#EXTINF:-1 tvg-id="762" tvg-logo="https://img.media.jio.com/tvpimages/40/55/304243_1787562153974_l_medium.jpg" group-title="Movies",Sony PIX HD
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=http://sflex.fun/keylicense/304243
-http://sflex.fun/Sflex-Jio/304243/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=5f7c31a7ea7356eeaeb5524dc7a7de7d:775a924716e5b190a68f948607fa9914,d01a618715035ef6964cc1279521c621:c72c7411c89ef0260cc70bf7927d5fa7
+https://stb.premiumplugx.net/stream?id=sonypixhd
 
 
 #EXTINF:-1 tvg-logo="https://d229kpbsb5jevy.cloudfront.net/timesplay/content/common/logos/channel/logos/wthfwe.jpeg" group-logo="https://upload.wikimedia.org/wikipedia/commons/1/19/DishTV_logo_%282025%29.svg" group-title="Movies",Movies Now HD
