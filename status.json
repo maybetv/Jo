@@ -1,10 +1,10 @@
 {
-  "last_run": "2026-12-27 20:17:40 UTC",
+  "last_run": "2026-12-27 20:31:14 UTC",
   "total_channels": 97,
   "live": 68,
   "updated": 0,
   "recovered": 0,
-  "dead_urls_removed": 0,
+  "dead_urls_removed": 2,
   "epg": "No EPG",
   "gh_search_used": false
 }
