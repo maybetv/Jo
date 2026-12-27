@@ -1,134 +1,684 @@
-name: zoh update
+name: Zoh IPTV Auto-Sync Engine
 
 on:
-  workflow_dispatch:
   schedule:
-    # ഓരോ 30 മിനിറ്റിലും റൺ ചെയ്യാൻ
-    - cron: '*/30 * * * *'
+    # ഓരോ 6 മണിക്കൂർ കൂടുമ്പോഴും റൺ ചെയ്യാൻ (UTC സമയം)
+    - cron: "0 */6 * * *"
+    # മാസത്തിലൊരിക്കൽ 1-ാം തീയതി
+    - cron: "30 2 1 * *"
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: "Force refresh all links even if tokens look valid"
+        required: false
+        type: boolean
+        default: false
+      enable_github_search:
+        description: "Force GitHub Search API fallback scan"
+        required: false
+        type: boolean
+        default: false
+      create_backup:
+        description: "Create a GitHub Release backup snapshot"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: zoh-iptv-sync
+  cancel-in-progress: true
 
 permissions:
   contents: write
+  actions: write
+  pages: write
+  id-token: write
 
 jobs:
-  update-playlist:
+  sync-zoh:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout Repository (Fast Shallow Clone)
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up Python
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
-      - name: Install Dependencies
-        run: pip install requests
+      - name: Cache Python Dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-requests-2.32.3
+          restore-keys: |
+            ${{ runner.os }}-pip-
 
-      - name: Run Sync Script
+      - name: Install Pinned Dependencies
+        run: python -m pip install --upgrade pip && pip install "requests==2.32.3"
+
+      - name: Pre-check Zoh.m3u Integrity
         run: |
-          python << 'EOF'
-          import requests
-          import re
+          if [ ! -f "Zoh.m3u" ]; then
+            echo "::error::Zoh.m3u not found in repository root!"
+            exit 1
+          fi
+          if [ ! -s "Zoh.m3u" ]; then
+            echo "::error::Zoh.m3u is empty (0 bytes)!"
+            exit 1
+          fi
+          echo "Zoh.m3u size: $(wc -c < Zoh.m3u) bytes"
+
+      - name: Run Embedded Zoh Sync Engine
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_1: ${{ vars.SOURCE_1 || 'http://sflex.live/Sflex-Jio/ZioTvPlus.php' }}
+          SOURCE_2: ${{ vars.SOURCE_2 || 'https://premiumplugx.net' }}
+          SOURCE_3: ${{ vars.SOURCE_3 || 'https://stb.premiumplugx.net/' }}
+          BACKUP_EPG_URL: ${{ vars.BACKUP_EPG_URL }}
+          FORCE_REFRESH: ${{ inputs.force_refresh || 'false' }}
+          FORCE_GH_SEARCH: ${{ inputs.enable_github_search || 'false' }}
+        run: |
+          cat << 'EOF' > /tmp/zoh_sync.py
+          import base64
+          import concurrent.futures
+          import gzip
+          import html
+          import json
           import os
+          import re
+          import time
+          from datetime import datetime, timezone
+          from urllib.parse import unquote
 
-          FILE_NAME = "Zoh.m3u"
-          SOURCE_URL = "http://sflex.live/Sflex-Jio/ZioTvPlus.php"
-          HEADERS = {"User-Agent": "Mozilla/5.0"}
+          import requests
+          from requests.adapters import HTTPAdapter
 
-          def parse_m3u(content):
-              header_lines = []
+          # ---------- CONFIG ----------
+          PLAYLIST_FILE = "Zoh.m3u"
+          TMP_PLAYLIST_FILE = "Zoh.tmp.m3u"
+          STATE_FILE = "state.json"
+          STATUS_FILE = "status.json"
+          HTML_STATUS_FILE = "docs/index.html"
+          REPORT_FILE = "/tmp/zoh_run_report.txt"
+
+          FORCE_REFRESH = os.getenv("FORCE_REFRESH", "false").lower() == "true"
+          FORCE_GH_SEARCH = os.getenv("FORCE_GH_SEARCH", "false").lower() == "true"
+          GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
+          BACKUP_EPG_URL = os.getenv("BACKUP_EPG_URL", "").strip()
+          SUMMARY_PATH = os.getenv("GITHUB_STEP_SUMMARY", "")
+
+          # Exact user-defined order preserved
+          RAW_SOURCES = [
+              os.getenv("SOURCE_1", "http://sflex.live/Sflex-Jio/ZioTvPlus.php").strip(),
+              os.getenv("SOURCE_2", "https://premiumplugx.net").strip(),
+              os.getenv("SOURCE_3", "https://stb.premiumplugx.net/").strip(),
+          ]
+          SOURCES = [s for s in RAW_SOURCES if s]
+
+          USER_AGENTS = [
+              "TiviMate/5.1.0 (Linux; Android 13)",
+              "OTTNavigator/1.7.2 (Android)",
+              "okhttp/4.12.0",
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
+          ]
+
+          DEAD_STRIKE_LIMIT = 3
+          REQUEST_TIMEOUT = 3
+          MAX_WORKERS = 30
+          MAX_REDIRECTS = 5
+
+          def make_session():
+              s = requests.Session()
+              s.max_redirects = MAX_REDIRECTS
+              adapter = HTTPAdapter(pool_connections=30, pool_maxsize=30, max_retries=0)
+              s.mount("http://", adapter)
+              s.mount("https://", adapter)
+              return s
+
+          SESSION = make_session()
+
+          # ---------- ATOMIC IO ----------
+          def atomic_write(path: str, content: str):
+              parent = os.path.dirname(path)
+              if parent:
+                  os.makedirs(parent, exist_ok=True)
+              tmp = f"{path}.tmp"
+              with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+                  f.write(content)
+              os.replace(tmp, path)
+
+          def load_state() -> dict:
+              if not os.path.exists(STATE_FILE):
+                  return {"channels": {}, "sources": {}, "last_run": None}
+              try:
+                  with open(STATE_FILE, "r", encoding="utf-8") as f:
+                      data = json.load(f)
+                  data.setdefault("channels", {})
+                  data.setdefault("sources", {})
+                  return data
+              except Exception:
+                  return {"channels": {}, "sources": {}, "last_run": None}
+
+          # ---------- HTTP WITH BACKOFF & UA RETRY ----------
+          def fetch_with_retry(url: str, headers=None, timeout=REQUEST_TIMEOUT, attempts=2):
+              hdrs = dict(headers or {})
+              if "User-Agent" not in hdrs:
+                  hdrs["User-Agent"] = USER_AGENTS[0]
+              last_err = None
+              for i in range(attempts):
+                  try:
+                      resp = SESSION.get(url, headers=hdrs, timeout=timeout, allow_redirects=True)
+                      if resp.status_code in (403, 406) and i == 0:
+                          hdrs["User-Agent"] = USER_AGENTS[min(i + 1, len(USER_AGENTS) - 1)]
+                          time.sleep(1.5)
+                          continue
+                      return resp
+                  except Exception as e:
+                      last_err = e
+                      if i == 0:
+                          time.sleep(2.0)
+              raise last_err if last_err else RuntimeError("Request failed")
+
+          # ---------- SANITIZE & UNIVERSAL SOURCE PARSER ----------
+          def clean_text(raw_bytes: bytes) -> str:
+              if raw_bytes[:2] == b"\x1f\x8b":
+                  try:
+                      raw_bytes = gzip.decompress(raw_bytes)
+                  except Exception:
+                      pass
+              text = raw_bytes.decode("utf-8-sig", errors="replace")
+              text = text.replace("\r\n", "\n").replace("\r", "\n")
+              stripped = text.strip()
+              if not stripped.startswith("#") and not stripped.startswith("{") and not stripped.startswith("["):
+                  if len(stripped) > 64 and re.fullmatch(r"[A-Za-z0-9+/=\s]+", stripped):
+                      try:
+                          dec = base64.b64decode(stripped).decode("utf-8-sig", errors="replace")
+                          if "#EXTM3U" in dec or "#EXTINF" in dec:
+                              text = dec.replace("\r\n", "\n").replace("\r", "\n")
+                      except Exception:
+                          pass
+              return text
+
+          def normalize_clearkey(raw_key: str) -> str:
+              if not raw_key:
+                  return ""
+              raw_key = raw_key.strip()
+              m = re.search(r"([0-9a-fA-F]{32})\s*:\s*([0-9a-fA-F]{32})", raw_key)
+              if m:
+                  return f"{m.group(1).lower()}:{m.group(2).lower()}"
+              return raw_key
+
+          def parse_exthttp_headers(line: str) -> dict:
+              hdrs = {}
+              m = re.search(r"#EXTHTTP:\s*(\{.*\})", line)
+              if m:
+                  try:
+                      obj = json.loads(m.group(1))
+                      for k, v in obj.items():
+                          if str(k).lower() in ("user-agent", "cookie", "referer", "origin"):
+                              hdrs[str(k).lower()] = str(v)
+                  except Exception:
+                      pass
+              return hdrs
+
+          def parse_m3u_entries(text: str) -> dict:
+              entries = {}
+              lines = text.splitlines()
+              cur_meta = None
+              cur_props = []
+              for raw in lines:
+                  line = raw.strip()
+                  if not line:
+                      continue
+                  if line.startswith("<script") or line.startswith("</script") or line.startswith("<html"):
+                      continue
+                  if line.startswith("#EXTINF"):
+                      tvg_m = re.search(r'tvg-id="([^"]*)"', line)
+                      tvg_id = tvg_m.group(1).strip() if tvg_m else ""
+                      cur_meta = {"extinf": line, "tvg_id": tvg_id}
+                      cur_props = []
+                  elif cur_meta is not None and (
+                      line.startswith("#KODIPROP:")
+                      or line.startswith("#EXTVLCOPT:")
+                      or line.startswith("#EXTHTTP:")
+                  ):
+                      cur_props.append(line)
+                  elif cur_meta is not None and not line.startswith("#"):
+                      url_part = line
+                      inline_hdrs = {}
+                      if "|" in line:
+                          parts = line.split("|", 1)
+                          url_part = parts[0].strip()
+                          for kv in parts[1].split("&"):
+                              if "=" in kv:
+                                  k, v = kv.split("=", 1)
+                                  inline_hdrs[k.strip().lower()] = unquote(v.strip())
+                      tvg_id = cur_meta["tvg_id"]
+                      if tvg_id and url_part.startswith(("http://", "https://")):
+                          entries[tvg_id] = {
+                              "url": url_part,
+                              "props": cur_props,
+                              "inline_headers": inline_hdrs,
+                          }
+                      cur_meta = None
+                      cur_props = []
+              return entries
+
+          def parse_json_entries(text: str) -> dict:
+              entries = {}
+              try:
+                  data = json.loads(text)
+              except Exception:
+                  return entries
+              items = data if isinstance(data, list) else (data.get("channels") or data.get("data") or [])
+              if not isinstance(items, list):
+                  return entries
+              for item in items:
+                  if not isinstance(item, dict):
+                      continue
+                  tvg_id = str(item.get("tvg_id") or item.get("id") or item.get("channel_id") or "").strip()
+                  url = str(item.get("url") or item.get("stream_url") or item.get("link") or "").strip()
+                  if not (tvg_id and url.startswith(("http://", "https://"))):
+                      continue
+                  props = []
+                  key = str(item.get("license_key") or item.get("clearkey") or item.get("key") or "").strip()
+                  if key:
+                      props.append("#KODIPROP:inputstream.adaptive.license_type=clearkey")
+                      props.append(f"#KODIPROP:inputstream.adaptive.license_key={normalize_clearkey(key)}")
+                  entries[tvg_id] = {"url": url, "props": props, "inline_headers": {}}
+              return entries
+
+          def parse_universal_source(url: str) -> tuple[dict, bool]:
+              try:
+                  resp = fetch_with_retry(url, timeout=6, attempts=2)
+                  if resp.status_code != 200:
+                      return {}, False
+                  text = clean_text(resp.content)
+                  if "<pre" in text.lower() or "<code" in text.lower():
+                      m = re.search(r"<(?:pre|code)[^>]*>(.*?)</(?:pre|code)>", text, re.S | re.I)
+                      if m:
+                          text = html.unescape(m.group(1))
+                  stripped = text.strip()
+                  if stripped.startswith("{") or stripped.startswith("["):
+                      parsed = parse_json_entries(stripped)
+                      if parsed:
+                          return parsed, True
+                  parsed = parse_m3u_entries(text)
+                  return parsed, bool(parsed)
+              except Exception:
+                  return {}, False
+
+          # ---------- GITHUB SEARCH FALLBACK ----------
+          def discover_github_sources() -> list[str]:
+              if not GITHUB_TOKEN:
+                  return []
+              headers = {
+                  "Authorization": f"Bearer {GITHUB_TOKEN}",
+                  "Accept": "application/vnd.github+json",
+              }
+              urls = []
+              queries = [
+                  "jiotv+m3u8+in:file+extension:m3u",
+                  "__hdnea__+in:file+extension:m3u",
+              ]
+              for q in queries:
+                  try:
+                      api = f"https://api.github.com/search/code?q={q}&per_page=5"
+                      r = SESSION.get(api, headers=headers, timeout=5)
+                      if r.status_code != 200:
+                          continue
+                      for item in r.json().get("items", []):
+                          html_url = item.get("html_url", "")
+                          raw = html_url.replace("https://github.com/", "https://raw.githubusercontent.com/").replace("/blob/", "/")
+                          if raw and raw not in urls:
+                              urls.append(raw)
+                  except Exception:
+                      continue
+              return urls[:6]
+
+          # ---------- HEALTH & DEEP MANIFEST CHECK ----------
+          def check_stream_health(url: str) -> dict:
+              t0 = time.monotonic()
+              try:
+                  with SESSION.get(
+                      url,
+                      headers={"User-Agent": USER_AGENTS[0], "Range": "bytes=0-1024"},
+                      timeout=REQUEST_TIMEOUT,
+                      allow_redirects=True,
+                      stream=True,
+                  ) as r:
+                      latency = round((time.monotonic() - t0) * 1000)
+                      code = r.status_code
+                      if code == 403:
+                          return {"alive": True, "geo_blocked": True, "status": 403, "latency": latency}
+                      if code in (404, 410):
+                          return {"alive": False, "geo_blocked": False, "status": code, "latency": latency}
+                      if 200 <= code < 400:
+                          chunk = next(r.iter_content(chunk_size=1024), b"")
+                          sample = chunk.decode("utf-8", errors="ignore").strip()
+                          if ".m3u8" in url.lower():
+                              valid = ("#EXTM3U" in sample or "#EXT-X-" in sample) if sample else True
+                          elif ".mpd" in url.lower():
+                              valid = ("<MPD" in sample or "<?xml" in sample) if sample else True
+                          else:
+                              valid = True
+                          return {"alive": valid, "geo_blocked": False, "status": code, "latency": latency}
+                      return {"alive": False, "geo_blocked": False, "status": code, "latency": latency}
+              except Exception:
+                  return {"alive": False, "geo_blocked": False, "status": 0, "latency": 9999}
+
+          # ---------- PLAYER COMPATIBILITY FORMATTER ----------
+          def format_player_block(extinf: str, entry: dict) -> list[str]:
+              url = entry["url"]
+              is_mpd = ".mpd" in url.lower()
+              is_m3u8 = ".m3u8" in url.lower()
+              ua = ""
+              cookie = ""
+              referer = ""
+              clearkey = ""
+
+              for p in entry.get("props", []):
+                  if p.startswith("#EXTHTTP:"):
+                      h = parse_exthttp_headers(p)
+                      ua = h.get("user-agent", ua)
+                      cookie = h.get("cookie", cookie)
+                      referer = h.get("referer", referer)
+                  elif p.startswith("#EXTVLCOPT:http-user-agent="):
+                      ua = p.split("=", 1)[1].strip()
+                  elif p.startswith("#EXTVLCOPT:http-referrer="):
+                      referer = p.split("=", 1)[1].strip()
+                  elif p.startswith("#KODIPROP:inputstream.adaptive.license_key="):
+                      clearkey = normalize_clearkey(p.split("=", 1)[1].strip())
+
+              ih = entry.get("inline_headers", {})
+              ua = ih.get("user-agent", ua)
+              cookie = ih.get("cookie", cookie)
+              referer = ih.get("referer", referer)
+
+              out = [extinf]
+              if is_mpd and clearkey:
+                  out.append("#KODIPROP:inputstream.adaptive.license_type=clearkey")
+                  out.append(f"#KODIPROP:inputstream.adaptive.license_key={clearkey}")
+              if ua:
+                  out.append(f"#EXTVLCOPT:http-user-agent={ua}")
+              if referer:
+                  out.append(f"#EXTVLCOPT:http-referrer={referer}")
+
+              if cookie and not is_m3u8:
+                  out.append(f"{url}|Cookie={cookie}" + (f"&User-Agent={ua}" if ua else ""))
+              else:
+                  out.append(url)
+              return out
+
+          def sanitize_extinf(line: str) -> str:
+              for attr in ("tvg-id", "tvg-logo", "group-title"):
+                  line = re.sub(rf'{attr}=([^"\s,]+)', rf'{attr}="\1"', line)
+              return line.strip()
+
+          def parse_local_playlist(text: str):
+              lines = text.replace("\r\n", "\n").splitlines()
+              header = "#EXTM3U"
               blocks = []
-              current_block = []
-              
-              for line in content.splitlines():
-                  stripped = line.strip()
-                  if not stripped:
+              cur_extinf = None
+              cur_props = []
+              cur_url = None
+              for raw in lines:
+                  line = raw.strip()
+                  if not line:
                       continue
-                  if stripped.startswith("#EXTM3U"):
-                      header_lines.append(stripped)
+                  if line.startswith("#EXTM3U"):
+                      header = line
                       continue
-                  if stripped.startswith("#EXTINF"):
-                      if current_block:
-                          blocks.append("\n".join(current_block))
-                          current_block = []
-                  if not blocks and not current_block and not stripped.startswith("#EXTINF"):
-                      header_lines.append(stripped)
-                      continue
-                  current_block.append(stripped)
-
-              if current_block:
-                  blocks.append("\n".join(current_block))
-
-              header = "\n".join(header_lines) if header_lines else "#EXTM3U"
+                  if line.startswith("#EXTINF"):
+                      if cur_extinf is not None:
+                          blocks.append({"extinf": cur_extinf, "props": cur_props, "url": cur_url})
+                      cur_extinf = sanitize_extinf(line)
+                      cur_props = []
+                      cur_url = None
+                  elif cur_extinf is not None and line.startswith("#"):
+                      cur_props.append(line)
+                  elif cur_extinf is not None and not line.startswith("#"):
+                      cur_url = line
+                      blocks.append({"extinf": cur_extinf, "props": cur_props, "url": cur_url})
+                      cur_extinf = None
+                      cur_props = []
+                      cur_url = None
+              if cur_extinf is not None:
+                  blocks.append({"extinf": cur_extinf, "props": cur_props, "url": cur_url})
               return header, blocks
 
-          def get_channel_id(block):
-              match = re.search(r'tvg-id="([^"]+)"', block)
-              return match.group(1) if match else None
+          def main():
+              now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+              state = load_state()
 
-          try:
-              print("Fetching source playlist...")
-              response = requests.get(SOURCE_URL, headers=HEADERS, timeout=30)
-              response.raise_for_status()
+              with open(PLAYLIST_FILE, "r", encoding="utf-8-sig") as f:
+                  original_text = f.read()
 
-              _, source_blocks = parse_m3u(response.text)
-              source_dict = {
-                  get_channel_id(b): b
-                  for b in source_blocks
-                  if get_channel_id(b)
-              }
+              header, blocks = parse_local_playlist(original_text)
 
-              if not os.path.exists(FILE_NAME):
-                  print(f"Error: {FILE_NAME} not found!")
-                  exit(1)
+              # EPG check & fallback
+              epg_status = "No EPG"
+              m_epg = re.search(r'url-tvg="([^"]+)"', header)
+              if m_epg:
+                  epg_url = m_epg.group(1)
+                  try:
+                      er = SESSION.head(epg_url, timeout=3, allow_redirects=True)
+                      epg_status = f"OK ({er.status_code})" if er.status_code < 400 else f"Down ({er.status_code})"
+                      if er.status_code >= 400 and BACKUP_EPG_URL:
+                          header = re.sub(r'url-tvg="[^"]+"', f'url-tvg="{BACKUP_EPG_URL}"', header)
+                          epg_status += " -> Switched to Backup"
+                  except Exception:
+                      epg_status = "Unreachable"
 
-              with open(FILE_NAME, "r", encoding="utf-8") as f:
-                  current_content = f.read()
-
-              header, my_blocks = parse_m3u(current_content)
-              updated_blocks = []
-              updated_count = 0
-
-              for mb in my_blocks:
-                  # JioTV ചാനലുകൾ tvg-id പ്രകാരം മാത്രം റീപ്ലേസ് ചെയ്യുന്നു
-                  if "jiotv" in mb.lower():
-                      cid = get_channel_id(mb)
-                      if cid and cid in source_dict:
-                          updated_blocks.append(source_dict[cid])
-                          updated_count += 1
-                      else:
-                          updated_blocks.append(mb)
+              # Fetch primary sources strictly in the order provided
+              source_maps = []
+              any_primary_ok = False
+              for src in SOURCES:
+                  data, ok = parse_universal_source(src)
+                  st = state["sources"].setdefault(src, {"score": 0, "ok": 0, "fail": 0})
+                  if ok:
+                      any_primary_ok = True
+                      st["ok"] += 1
+                      st["score"] += 1
+                      source_maps.append((src, data))
                   else:
-                      # EPG ലിങ്കുകളും മറ്റ് ചാനലുകളും യാതൊരു മാറ്റവുമില്ലാതെ നിലനിർത്തുന്നു
-                      updated_blocks.append(mb)
+                      st["fail"] += 1
+                      st["score"] -= 1
 
-              # ചാനൽ ബ്ലോക്കുകൾക്കിടയിൽ കൃത്യമായി 2 ലൈൻ ഗ്യാപ്പ് നൽകി പുതിയ പ്ലേലിസ്റ്റ് തയ്യാറാക്കുന്നു
-              new_playlist = header + "\n\n\n" + "\n\n\n".join(updated_blocks) + "\n"
+              used_gh_search = False
+              if (not any_primary_ok) or FORCE_GH_SEARCH:
+                  used_gh_search = True
+                  for gurl in discover_github_sources():
+                      data, ok = parse_universal_source(gurl)
+                      if ok:
+                          source_maps.append((f"GH:{gurl}", data))
 
-              with open(FILE_NAME, "w", encoding="utf-8") as f:
-                  f.write(new_playlist)
+              # Parallel health check of existing URLs
+              existing_urls = {i: b["url"] for i, b in enumerate(blocks) if b.get("url")}
+              health_results = {}
+              with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+                  futs = {ex.submit(check_stream_health, u.split("|", 1)[0]): idx for idx, u in existing_urls.items()}
+                  for fut in concurrent.futures.as_completed(futs):
+                      idx = futs[fut]
+                      health_results[idx] = fut.result()
 
-              print(f"Successfully processed. Channels updated: {updated_count}")
+              updated_count = 0
+              live_count = 0
+              dead_removed_count = 0
+              recovered_count = 0
+              report_lines = [f"Zoh Sync Report - {now_iso}", f"EPG: {epg_status}", f"GH Search Used: {used_gh_search}", ""]
 
-          except Exception as e:
-              print(f"Sync failed: {e}")
-              exit(1)
+              out_blocks = []
+              for idx, b in enumerate(blocks):
+                  extinf = b["extinf"]
+                  tvg_m = re.search(r'tvg-id="([^"]*)"', extinf)
+                  tvg_id = tvg_m.group(1).strip() if tvg_m else ""
+                  ch_state = state["channels"].setdefault(tvg_id or f"idx_{idx}", {"dead_strikes": 0, "last_ok": None})
+
+                  cur_url = b.get("url")
+                  hr = health_results.get(idx, {"alive": False, "status": 0, "latency": 9999})
+                  need_replace = FORCE_REFRESH or (not cur_url) or (not hr.get("alive", False))
+
+                  new_entry = None
+                  if need_replace and tvg_id:
+                      candidates = []
+                      for src_name, smap in source_maps:
+                          if tvg_id in smap:
+                              candidates.append((src_name, smap[tvg_id]))
+                      best_lat = 99999
+                      for src_name, cand in candidates:
+                          ch = check_stream_health(cand["url"])
+                          if ch["alive"] and ch["latency"] < best_lat:
+                              best_lat = ch["latency"]
+                              new_entry = cand
+
+                  if new_entry:
+                      if not cur_url:
+                          recovered_count += 1
+                      else:
+                          updated_count += 1
+                      ch_state["dead_strikes"] = 0
+                      ch_state["last_ok"] = now_iso
+                      live_count += 1
+                      out_blocks.append("\n".join(format_player_block(extinf, new_entry)))
+                      report_lines.append(f"[UPDATED] {tvg_id}")
+                  elif cur_url and hr.get("alive", False):
+                      ch_state["dead_strikes"] = 0
+                      ch_state["last_ok"] = now_iso
+                      live_count += 1
+                      lines = [extinf] + b["props"] + [cur_url]
+                      out_blocks.append("\n".join(lines))
+                  else:
+                      ch_state["dead_strikes"] = ch_state.get("dead_strikes", 0) + 1
+                      if cur_url and tvg_id and ch_state["dead_strikes"] >= DEAD_STRIKE_LIMIT:
+                          dead_removed_count += 1
+                          out_blocks.append(extinf)
+                          report_lines.append(f"[DEAD URL REMOVED - METADATA KEPT] {tvg_id}")
+                      else:
+                          lines = [extinf] + b["props"] + ([cur_url] if cur_url else [])
+                          out_blocks.append("\n".join(lines))
+
+              final_content = header + "\n\n\n" + "\n\n\n".join(out_blocks) + "\n"
+
+              atomic_write(TMP_PLAYLIST_FILE, final_content)
+              if os.path.getsize(TMP_PLAYLIST_FILE) > 10 and "#EXTM3U" in final_content:
+                  os.replace(TMP_PLAYLIST_FILE, PLAYLIST_FILE)
+              else:
+                  if os.path.exists(TMP_PLAYLIST_FILE):
+                      os.remove(TMP_PLAYLIST_FILE)
+                  raise RuntimeError("Staging validation failed; kept original Zoh.m3u")
+
+              state["last_run"] = now_iso
+              atomic_write(STATE_FILE, json.dumps(state, indent=2))
+
+              status_data = {
+                  "last_run": now_iso,
+                  "total_channels": len(blocks),
+                  "live": live_count,
+                  "updated": updated_count,
+                  "recovered": recovered_count,
+                  "dead_urls_removed": dead_removed_count,
+                  "epg": epg_status,
+                  "gh_search_used": used_gh_search,
+              }
+              atomic_write(STATUS_FILE, json.dumps(status_data, indent=2))
+              atomic_write(REPORT_FILE, "\n".join(report_lines) + "\n")
+
+              html_page = (
+                  "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+                  "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+                  "<title>Zoh IPTV Status</title>"
+                  "<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;padding:24px}"
+                  ".card{background:#1e293b;border-radius:12px;padding:18px;max-width:480px;margin:auto}"
+                  ".row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #334155}</style>"
+                  "</head><body><div class='card'><h2>Zoh IPTV Status</h2>"
+                  f"<div class='row'><span>Last Run</span><b>{now_iso}</b></div>"
+                  f"<div class='row'><span>Total Channels</span><b>{len(blocks)}</b></div>"
+                  f"<div class='row'><span>Live</span><b>{live_count}</b></div>"
+                  f"<div class='row'><span>Updated</span><b>{updated_count}</b></div>"
+                  f"<div class='row'><span>Recovered</span><b>{recovered_count}</b></div>"
+                  f"<div class='row'><span>Dead URLs Removed</span><b>{dead_removed_count}</b></div>"
+                  f"<div class='row'><span>EPG</span><b>{epg_status}</b></div>"
+                  "</div></body></html>"
+              )
+              atomic_write(HTML_STATUS_FILE, html_page)
+
+              if SUMMARY_PATH:
+                  with open(SUMMARY_PATH, "a", encoding="utf-8") as sf:
+                      sf.write("## Zoh.m3u Sync Summary\n\n")
+                      sf.write("| Metric | Value |\n|---|---|\n")
+                      for k, v in status_data.items():
+                          sf.write(f"| **{k}** | `{v}` |\n")
+
+              print(json.dumps(status_data))
+
+          if __name__ == "__main__":
+              main()
           EOF
+          python -m py_compile /tmp/zoh_sync.py
+          python /tmp/zoh_sync.py
 
-      - name: Commit and Push Changes
+      - name: Upload Run Report Artifact (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zoh-sync-report
+          path: /tmp/zoh_run_report.txt
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Smart Commit & Push with 3x Rebase Retry
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add Zoh.m3u
-          if git status --porcelain | grep -q 'Zoh.m3u'; then
-            git commit -m "Auto-update JioTV links in Zoh.m3u [skip ci]"
-            # മറ്റ് ആക്ഷൻ വഴി മാറ്റങ്ങൾ വന്നിട്ടുണ്ടെങ്കിൽ അത് ആദ്യം വലിച്ചെടുത്ത് ലയിപ്പിക്കുന്നു
-            git pull --rebase origin main
-            git push origin main
-            echo "Successfully committed and pushed updates."
-          else
-            echo "No changes found in JioTV links."
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain Zoh.m3u state.json status.json docs/index.html)" ]; then
+            echo "No meaningful changes detected. Skipping commit."
+            exit 0
           fi
+          LIVE=$(python -c "import json; print(json.load(open('status.json'))['live'])")
+          UPD=$(python -c "import json; print(json.load(open('status.json'))['updated'])")
+          REM=$(python -c "import json; print(json.load(open('status.json'))['dead_urls_removed'])")
+          git add Zoh.m3u state.json status.json docs/index.html
+          git commit -m "chore(zoh): Live ${LIVE} | Updated ${UPD} | DeadURLRemoved ${REM}"
+          for i in 1 2 3; do
+            git fetch origin main
+            git rebase --autostash origin/main || true
+            if git push origin main; then
+              echo "Pushed successfully on attempt $i"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::Failed to push after 3 retries"
+          exit 1
+
+      - name: Optional Release Backup Snapshot
+        if: inputs.create_backup == true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="backup-$(date -u +%Y%m%d-%H%M%S)"
+          gh release create "$TAG" Zoh.m3u status.json --title "Zoh Backup $TAG" --notes "Automated snapshot"
+
+      - name: Clean Old Workflow Runs (30+ days)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CUTOFF=$(date -u -d "30 days ago" +%Y-%m-%dT%H:%M:%SZ)
+          gh api "repos/${{ github.repository }}/actions/runs?per_page=30" \
+            --jq ".workflow_runs[] | select(.created_at < \"$CUTOFF\") | .id" | \
+          while read -r id; do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/runs/$id" || true
+          done
+
+      - name: Cleanup Temporary Files
+        if: always()
+        run: |
+          rm -f *.tmp /tmp/zoh_sync.py /tmp/zoh_run_report.txt
