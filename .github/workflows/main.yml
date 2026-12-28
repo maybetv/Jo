@@ -77,9 +77,9 @@ jobs:
       - name: Run Embedded Zoh Sync Engine
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SOURCE_1: ${{ vars.SOURCE_1 || 'http://sflex.live/Sflex-Jio/ZioTvPlus.php' }}
-          SOURCE_2: ${{ vars.SOURCE_2 || 'https://premiumplugx.net' }}
-          SOURCE_3: ${{ vars.SOURCE_3 || 'https://stb.premiumplugx.net/' }}
+          SOURCE_1: ${{ vars.SOURCE_1 || 'https://premiumplugx.net' }}
+          SOURCE_2: ${{ vars.SOURCE_2 || 'https://stb.premiumplugx.net/' }}
+          SOURCE_3: ${{ vars.SOURCE_3 || '' }}
           BACKUP_EPG_URL: ${{ vars.BACKUP_EPG_URL }}
           FORCE_REFRESH: ${{ inputs.force_refresh || 'false' }}
           FORCE_GH_SEARCH: ${{ inputs.enable_github_search || 'false' }}
