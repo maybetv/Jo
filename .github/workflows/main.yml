@@ -94,7 +94,7 @@ jobs:
           import re
           import time
           from datetime import datetime, timezone
-          from urllib.parse import unquote
+          from urllib.parse import unquote, urlparse
 
           import requests
           from requests.adapters import HTTPAdapter
@@ -121,12 +121,15 @@ jobs:
           ]
           SOURCES = [s for s in RAW_SOURCES if s]
 
-          USER_AGENTS = [
-              "TiviMate/5.1.0 (Linux; Android 13)",
-              "OTTNavigator/1.7.2 (Android)",
-              "okhttp/4.12.0",
-              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
+          HEADER_PROFILES = [
+              {"User-Agent": "TiviMate/5.1.0 (Linux; Android 13)", "Accept": "*/*", "Connection": "keep-alive"},
+              {"User-Agent": "OTTNavigator/1.7.2 (Android)", "Accept": "*/*", "Connection": "keep-alive"},
+              {"User-Agent": "okhttp/4.12.0", "Accept": "*/*", "Connection": "keep-alive"},
+              {"User-Agent": "SparkleTV/1.9.5 (Android TV)", "Accept": "*/*", "Connection": "keep-alive"},
           ]
+
+          BLOCKED_REDIRECT_HOSTS = ("google.com", "www.google.com", "youtube.com", "facebook.com")
+          PROTECTED_HTTP_CODES = (401, 403, 405)
 
           DEAD_STRIKE_LIMIT = 3
           REQUEST_TIMEOUT = 3
@@ -165,25 +168,43 @@ jobs:
               except Exception:
                   return {"channels": {}, "sources": {}, "last_run": None}
 
-          # ---------- HTTP WITH BACKOFF & UA RETRY ----------
-          def fetch_with_retry(url: str, headers=None, timeout=REQUEST_TIMEOUT, attempts=2):
-              hdrs = dict(headers or {})
-              if "User-Agent" not in hdrs:
-                  hdrs["User-Agent"] = USER_AGENTS[0]
-              last_err = None
-              for i in range(attempts):
+          # ---------- PRO-LEVEL HTTP FETCH ----------
+          def is_blocked_redirect(final_url: str) -> bool:
+              try:
+                  host = urlparse(final_url).netloc.lower()
+                  return any(b in host for b in BLOCKED_REDIRECT_HOSTS)
+              except Exception:
+                  return False
+
+          def is_pure_html(text: str) -> bool:
+              sample = text.lstrip()[:300].lower()
+              return sample.startswith("<!doctype html") or sample.startswith("<html") or "<title>google</title>" in sample
+
+          def fetch_source_smart(url: str, timeout=6):
+              for profile in HEADER_PROFILES:
                   try:
-                      resp = SESSION.get(url, headers=hdrs, timeout=timeout, allow_redirects=True)
-                      if resp.status_code in (403, 406) and i == 0:
-                          hdrs["User-Agent"] = USER_AGENTS[min(i + 1, len(USER_AGENTS) - 1)]
-                          time.sleep(1.5)
-                          continue
-                      return resp
-                  except Exception as e:
-                      last_err = e
-                      if i == 0:
-                          time.sleep(2.0)
-              raise last_err if last_err else RuntimeError("Request failed")
+                      with SESSION.get(url, headers=profile, timeout=timeout, allow_redirects=True) as resp:
+                          if resp.status_code != 200:
+                              continue
+                          if is_blocked_redirect(resp.url):
+                              return None, f"Redirected to blocked host: {resp.url}"
+                          raw = resp.content
+                          if not raw:
+                              continue
+                          text = clean_text(raw)
+                          if is_pure_html(text):
+                              m = re.search(r"<(?:pre|code)[^>]*>(.*?)</(?:pre|code)>", text, re.S | re.I)
+                              if m and ("#EXTM3U" in m.group(1) or "#EXTINF" in m.group(1)):
+                                  return html.unescape(m.group(1)), f"OK (Embedded HTML via {profile['User-Agent'].split('/')[0]})"
+                              # Deep scan HTML/JS for embedded stream links
+                              if re.search(r"https?://[^\s'\"<>]+\.(?:m3u8|mpd|php)", text, re.I):
+                                  return text, f"OK (Deep HTML/JS via {profile['User-Agent'].split('/')[0]})"
+                              continue
+                          return text, f"OK ({profile['User-Agent'].split('/')[0]})"
+                  except Exception:
+                      time.sleep(0.5)
+                      continue
+              return None, "Blocked / Unreachable"
 
           # ---------- SANITIZE & UNIVERSAL SOURCE PARSER ----------
           def clean_text(raw_bytes: bytes) -> str:
@@ -199,7 +220,7 @@ jobs:
                   if len(stripped) > 64 and re.fullmatch(r"[A-Za-z0-9+/=\s]+", stripped):
                       try:
                           dec = base64.b64decode(stripped).decode("utf-8-sig", errors="replace")
-                          if "#EXTM3U" in dec or "#EXTINF" in dec:
+                          if "#EXTM3U" in dec or "#EXTINF" in dec or dec.strip().startswith(("{", "[")):
                               text = dec.replace("\r\n", "\n").replace("\r", "\n")
                       except Exception:
                           pass
@@ -236,7 +257,7 @@ jobs:
                   line = raw.strip()
                   if not line:
                       continue
-                  if line.startswith("<script") or line.startswith("</script") or line.startswith("<html"):
+                  if line.startswith(("<script", "</script", "<html", "<!doctype")):
                       continue
                   if line.startswith("#EXTINF"):
                       tvg_m = re.search(r'tvg-id="([^"]*)"', line)
@@ -294,25 +315,36 @@ jobs:
                   entries[tvg_id] = {"url": url, "props": props, "inline_headers": {}}
               return entries
 
-          def parse_universal_source(url: str) -> tuple[dict, bool]:
-              try:
-                  resp = fetch_with_retry(url, timeout=6, attempts=2)
-                  if resp.status_code != 200:
-                      return {}, False
-                  text = clean_text(resp.content)
-                  if "<pre" in text.lower() or "<code" in text.lower():
-                      m = re.search(r"<(?:pre|code)[^>]*>(.*?)</(?:pre|code)>", text, re.S | re.I)
-                      if m:
-                          text = html.unescape(m.group(1))
-                  stripped = text.strip()
-                  if stripped.startswith("{") or stripped.startswith("["):
-                      parsed = parse_json_entries(stripped)
-                      if parsed:
-                          return parsed, True
-                  parsed = parse_m3u_entries(text)
-                  return parsed, bool(parsed)
-              except Exception:
-                  return {}, False
+          def parse_deep_regex_entries(text: str) -> dict:
+              """Extracts tvg-id paired stream URLs embedded inside HTML/JS text."""
+              entries = {}
+              pattern = re.compile(
+                  r'(?:tvg-id["\']?\s*[:=]\s*["\']?)([A-Za-z0-9_.\-]+)[\s\S]{0,400}?(https?://[^\s\'"<>]+\.(?:m3u8|mpd)[^\s\'"<>]*)',
+                  re.I,
+              )
+              for m in pattern.finditer(text):
+                  tid = m.group(1).strip()
+                  u = html.unescape(m.group(2).strip())
+                  if tid and u.startswith(("http://", "https://")) and tid not in entries:
+                      entries[tid] = {"url": u, "props": [], "inline_headers": {}}
+              return entries
+
+          def parse_universal_source(url: str) -> tuple[dict, bool, str]:
+              text, reason = fetch_source_smart(url, timeout=6)
+              if not text:
+                  return {}, False, reason
+              stripped = text.strip()
+              if stripped.startswith("{") or stripped.startswith("["):
+                  parsed = parse_json_entries(stripped)
+                  if parsed:
+                      return parsed, True, f"{reason} [JSON:{len(parsed)}]"
+              parsed = parse_m3u_entries(text)
+              if parsed:
+                  return parsed, True, f"{reason} [M3U:{len(parsed)}]"
+              deep = parse_deep_regex_entries(text)
+              if deep:
+                  return deep, True, f"{reason} [DeepRegex:{len(deep)}]"
+              return {}, False, f"{reason} [No valid M3U/JSON/tvg-id entries]"
 
           # ---------- GITHUB SEARCH FALLBACK ----------
           def discover_github_sources() -> list[str]:
@@ -342,36 +374,43 @@ jobs:
                       continue
               return urls[:6]
 
-          # ---------- HEALTH & DEEP MANIFEST CHECK ----------
+          # ---------- HEALTH & DEEP MANIFEST CHECK WITH UA ROTATION ----------
           def check_stream_health(url: str) -> dict:
               t0 = time.monotonic()
-              try:
-                  with SESSION.get(
-                      url,
-                      headers={"User-Agent": USER_AGENTS[0], "Range": "bytes=0-1024"},
-                      timeout=REQUEST_TIMEOUT,
-                      allow_redirects=True,
-                      stream=True,
-                  ) as r:
-                      latency = round((time.monotonic() - t0) * 1000)
-                      code = r.status_code
-                      if code == 403:
-                          return {"alive": True, "geo_blocked": True, "status": 403, "latency": latency}
-                      if code in (404, 410):
-                          return {"alive": False, "geo_blocked": False, "status": code, "latency": latency}
-                      if 200 <= code < 400:
-                          chunk = next(r.iter_content(chunk_size=1024), b"")
-                          sample = chunk.decode("utf-8", errors="ignore").strip()
-                          if ".m3u8" in url.lower():
-                              valid = ("#EXTM3U" in sample or "#EXT-X-" in sample) if sample else True
-                          elif ".mpd" in url.lower():
-                              valid = ("<MPD" in sample or "<?xml" in sample) if sample else True
-                          else:
-                              valid = True
-                          return {"alive": valid, "geo_blocked": False, "status": code, "latency": latency}
-                      return {"alive": False, "geo_blocked": False, "status": code, "latency": latency}
-              except Exception:
-                  return {"alive": False, "geo_blocked": False, "status": 0, "latency": 9999}
+              last_code = 0
+              for profile in HEADER_PROFILES[:3]:
+                  try:
+                      with SESSION.get(
+                          url,
+                          headers=profile | {"Range": "bytes=0-1024"},
+                          timeout=REQUEST_TIMEOUT,
+                          allow_redirects=True,
+                          stream=True,
+                      ) as r:
+                          latency = round((time.monotonic() - t0) * 1000)
+                          code = r.status_code
+                          last_code = code
+                          if is_blocked_redirect(r.url):
+                              return {"alive": False, "geo_blocked": False, "status": 302, "latency": latency}
+                          if code in PROTECTED_HTTP_CODES:
+                              return {"alive": True, "geo_blocked": True, "status": code, "latency": latency}
+                          if code in (404, 410):
+                              return {"alive": False, "geo_blocked": False, "status": code, "latency": latency}
+                          if 200 <= code < 400:
+                              chunk = next(r.iter_content(chunk_size=1024), b"")
+                              sample = chunk.decode("utf-8", errors="ignore").strip()
+                              if is_pure_html(sample):
+                                  return {"alive": False, "geo_blocked": False, "status": code, "latency": latency}
+                              if ".m3u8" in url.lower():
+                                  valid = ("#EXTM3U" in sample or "#EXT-X-" in sample) if sample else True
+                              elif ".mpd" in url.lower():
+                                  valid = ("<MPD" in sample or "<?xml" in sample) if sample else True
+                              else:
+                                  valid = True
+                              return {"alive": valid, "geo_blocked": False, "status": code, "latency": latency}
+                  except Exception:
+                      continue
+              return {"alive": False, "geo_blocked": False, "status": last_code, "latency": 9999}
 
           # ---------- PLAYER COMPATIBILITY FORMATTER ----------
           def format_player_block(extinf: str, entry: dict) -> list[str]:
@@ -478,10 +517,12 @@ jobs:
 
               # Fetch primary sources strictly in the order provided
               source_maps = []
+              source_logs = []
               any_primary_ok = False
               for src in SOURCES:
-                  data, ok = parse_universal_source(src)
+                  data, ok, reason = parse_universal_source(src)
                   st = state["sources"].setdefault(src, {"score": 0, "ok": 0, "fail": 0})
+                  source_logs.append(f"- `{src}` → {reason}")
                   if ok:
                       any_primary_ok = True
                       st["ok"] += 1
@@ -495,7 +536,8 @@ jobs:
               if (not any_primary_ok) or FORCE_GH_SEARCH:
                   used_gh_search = True
                   for gurl in discover_github_sources():
-                      data, ok = parse_universal_source(gurl)
+                      data, ok, reason = parse_universal_source(gurl)
+                      source_logs.append(f"- `GH:{gurl}` → {reason}")
                       if ok:
                           source_maps.append((f"GH:{gurl}", data))
 
@@ -512,7 +554,7 @@ jobs:
               live_count = 0
               dead_removed_count = 0
               recovered_count = 0
-              report_lines = [f"Zoh Sync Report - {now_iso}", f"EPG: {epg_status}", f"GH Search Used: {used_gh_search}", ""]
+              report_lines = [f"Zoh Sync Report - {now_iso}", f"EPG: {epg_status}", f"GH Search Used: {used_gh_search}", ""] + source_logs + [""]
 
               out_blocks = []
               for idx, b in enumerate(blocks):
@@ -615,6 +657,9 @@ jobs:
                       sf.write("| Metric | Value |\n|---|---|\n")
                       for k, v in status_data.items():
                           sf.write(f"| **{k}** | `{v}` |\n")
+                      sf.write("\n### Source Diagnostics\n")
+                      for sl in source_logs:
+                          sf.write(f"{sl}\n")
 
               print(json.dumps(status_data))
 
