@@ -2,405 +2,405 @@
   "channels": {
     "Surya HD": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "443": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "22020": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "Asianet": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "Surya": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "MazhavilManorama": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "634": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "1641": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "22389": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "459": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "Asianet CINEMA HD": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "AsianetMovies": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "Asianet CINEMA": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "1139": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "idx_14": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "193251": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "idx_16": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "KairaliWe": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "22391": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "10582": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "Kaumudy TV": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "Jeevan TV": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "Kairali Arabia": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "SafariTV": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "KappaTV": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "282": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "ManoramaNews": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "MathrubhumiNews": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "TwentyFourNews": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "ReporterTV": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "MediaOne": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "JaihindTV": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "BigTV": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "News18Kerala": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "ZeeMalayalamNews": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "KairaliNews": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "RealNewsKerala": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "News Malayalam 24x7": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "9624886": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "9624884": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "1106": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "3277": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "1109": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "3273": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "1998": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "1123": {
-      "dead_strikes": 32,
+      "dead_strikes": 34,
       "last_ok": null
     },
     "460": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "461": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "1114": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "875": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "idx_51": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "idx_52": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "ten3-hd.sonyliv": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "ten4.sonyliv": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "idx_55": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "1104": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "1110": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "762": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "idx_59": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "HBO.sg": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "idx_61": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "idx_62": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "idx_63": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "Sony Movies": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "idx_65": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "AXN Movies": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "Sony One Action Hits": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "idx_68": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "ts174": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "Warner.sg": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "Showcase": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "AstroShowtime": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "AstroFAMTime": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "AXN": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "Astro30": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "HITS": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "HITSMovies": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "ROCKEntertainment.sg": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "ROCKACtion": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "ROCKXStream": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "DiscoveryAsia": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "DiscoveryChannel": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "AnimalPlanet.sg": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "BBCEarth": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "sony-bbc-earth-hd": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "sony-ten-4-hd": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "Cricbuzz": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "Willow.us": {
-      "dead_strikes": 16,
+      "dead_strikes": 17,
       "last_ok": null
     },
     "Willow2.us": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "WillowSports.us": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "beIN SPORTS XTRA": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "idx_92": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "UFC1.UFC": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "F1Channel.us": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "motogp_event1.p13": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     },
     "e8a2a594-095b-4d70-abb3-08f7b26a0fb4": {
       "dead_strikes": 0,
-      "last_ok": "2026-12-28 03:31:27 UTC"
+      "last_ok": "2026-12-28 04:01:23 UTC"
     }
   },
   "sources": {
     "http://sflex.live/Sflex-Jio/ZioTvPlus.php": {
-      "score": 16,
-      "ok": 16,
+      "score": 17,
+      "ok": 17,
       "fail": 0
     },
     "https://premiumplugx.net": {
-      "score": 16,
-      "ok": 16,
+      "score": 17,
+      "ok": 17,
       "fail": 0
     },
     "https://stb.premiumplugx.net/": {
-      "score": 16,
-      "ok": 16,
+      "score": 17,
+      "ok": 17,
       "fail": 0
     }
   },
-  "last_run": "2026-12-28 03:31:27 UTC"
+  "last_run": "2026-12-28 04:01:23 UTC"
 }
