@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       force_refresh:
-        description: "Force refresh all links even if tokens look valid"
+        description: "Force refresh all JioTV links even if tokens look valid"
         required: false
         type: boolean
         default: false
@@ -77,9 +77,9 @@ jobs:
       - name: Run Embedded Zoh Sync Engine
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SOURCE_1: ${{ vars.SOURCE_1 || 'https://premiumplugx.net' }}
-          SOURCE_2: ${{ vars.SOURCE_2 || 'https://stb.premiumplugx.net/' }}
-          SOURCE_3: ${{ vars.SOURCE_3 || '' }}
+          SOURCE_1: ${{ vars.SOURCE_1 || 'http://sflex.live/Sflex-Jio/ZioTvPlus.php' }}
+          SOURCE_2: ${{ vars.SOURCE_2 || 'https://premiumplugx.net' }}
+          SOURCE_3: ${{ vars.SOURCE_3 || 'https://stb.premiumplugx.net/' }}
           BACKUP_EPG_URL: ${{ vars.BACKUP_EPG_URL }}
           FORCE_REFRESH: ${{ inputs.force_refresh || 'false' }}
           FORCE_GH_SEARCH: ${{ inputs.enable_github_search || 'false' }}
@@ -131,8 +131,18 @@ jobs:
           BLOCKED_REDIRECT_HOSTS = ("google.com", "www.google.com", "youtube.com", "facebook.com")
           PROTECTED_HTTP_CODES = (401, 403, 405)
 
+          # Non-JioTV domains to protect from accidental modification
+          NON_JIO_DOMAINS = (
+              "sunnxt.com",
+              "bheem.tv",
+              "tangotv.in",
+              "yupptv",
+              "starzplayarabia.com",
+              "wavespb.com",
+          )
+
           DEAD_STRIKE_LIMIT = 3
-          REQUEST_TIMEOUT = 3
+          REQUEST_TIMEOUT = 4
           MAX_WORKERS = 30
           MAX_REDIRECTS = 5
 
@@ -145,6 +155,28 @@ jobs:
               return s
 
           SESSION = make_session()
+
+          # ---------- STRICT JIOTV DETECTOR ----------
+          def is_jiotv_channel(extinf: str, cur_url: str | None) -> bool:
+              """Returns True ONLY if the channel is explicitly tagged as a JioTV channel."""
+              low_ext = extinf.lower()
+              low_url = (cur_url or "").lower()
+
+              # Never touch known non-JioTV providers
+              if any(d in low_url for d in NON_JIO_DOMAINS):
+                  return False
+
+              # Explicit JioTV markers in EXTINF (logo / group / tag)
+              if (
+                  "media.jio.com" in low_ext
+                  or "jiotv.catchup.cdn.jio.com" in low_ext
+                  or "jiotv" in low_ext
+              ):
+                  tvg_m = re.search(r'tvg-id="([^"]*)"', extinf)
+                  if tvg_m and tvg_m.group(1).strip():
+                      return True
+
+              return False
 
           # ---------- ATOMIC IO ----------
           def atomic_write(path: str, content: str):
@@ -180,7 +212,7 @@ jobs:
               sample = text.lstrip()[:300].lower()
               return sample.startswith("<!doctype html") or sample.startswith("<html") or "<title>google</title>" in sample
 
-          def fetch_source_smart(url: str, timeout=6):
+          def fetch_source_smart(url: str, timeout=8):
               for profile in HEADER_PROFILES:
                   try:
                       with SESSION.get(url, headers=profile, timeout=timeout, allow_redirects=True) as resp:
@@ -196,7 +228,6 @@ jobs:
                               m = re.search(r"<(?:pre|code)[^>]*>(.*?)</(?:pre|code)>", text, re.S | re.I)
                               if m and ("#EXTM3U" in m.group(1) or "#EXTINF" in m.group(1)):
                                   return html.unescape(m.group(1)), f"OK (Embedded HTML via {profile['User-Agent'].split('/')[0]})"
-                              # Deep scan HTML/JS for embedded stream links
                               if re.search(r"https?://[^\s'\"<>]+\.(?:m3u8|mpd|php)", text, re.I):
                                   return text, f"OK (Deep HTML/JS via {profile['User-Agent'].split('/')[0]})"
                               continue
@@ -230,9 +261,9 @@ jobs:
               if not raw_key:
                   return ""
               raw_key = raw_key.strip()
-              m = re.search(r"([0-9a-fA-F]{32})\s*:\s*([0-9a-fA-F]{32})", raw_key)
-              if m:
-                  return f"{m.group(1).lower()}:{m.group(2).lower()}"
+              pairs = re.findall(r"([0-9a-fA-F]{32})\s*:\s*([0-9a-fA-F]{32})", raw_key)
+              if pairs:
+                  return ",".join(f"{k.lower()}:{v.lower()}" for k, v in pairs)
               return raw_key
 
           def parse_exthttp_headers(line: str) -> dict:
@@ -310,16 +341,17 @@ jobs:
                   props = []
                   key = str(item.get("license_key") or item.get("clearkey") or item.get("key") or "").strip()
                   if key:
+                      props.append("#KODIPROP:inputstream=inputstream.adaptive")
+                      props.append("#KODIPROP:inputstream.adaptive.manifest_type=mpd")
                       props.append("#KODIPROP:inputstream.adaptive.license_type=clearkey")
                       props.append(f"#KODIPROP:inputstream.adaptive.license_key={normalize_clearkey(key)}")
                   entries[tvg_id] = {"url": url, "props": props, "inline_headers": {}}
               return entries
 
           def parse_deep_regex_entries(text: str) -> dict:
-              """Extracts tvg-id paired stream URLs embedded inside HTML/JS text."""
               entries = {}
               pattern = re.compile(
-                  r'(?:tvg-id["\']?\s*[:=]\s*["\']?)([A-Za-z0-9_.\-]+)[\s\S]{0,400}?(https?://[^\s\'"<>]+\.(?:m3u8|mpd)[^\s\'"<>]*)',
+                  r'(?:tvg-id["\']?\s*[:=]\s*["\']?)([A-Za-z0-9_.\-]+)[\s\S]{0,400}?(https?://[^\s\'"<>]+)',
                   re.I,
               )
               for m in pattern.finditer(text):
@@ -330,7 +362,7 @@ jobs:
               return entries
 
           def parse_universal_source(url: str) -> tuple[dict, bool, str]:
-              text, reason = fetch_source_smart(url, timeout=6)
+              text, reason = fetch_source_smart(url, timeout=8)
               if not text:
                   return {}, False, reason
               stripped = text.strip()
@@ -374,7 +406,7 @@ jobs:
                       continue
               return urls[:6]
 
-          # ---------- HEALTH & DEEP MANIFEST CHECK WITH UA ROTATION ----------
+          # ---------- HEALTH CHECK (JIOTV ONLY) ----------
           def check_stream_health(url: str) -> dict:
               t0 = time.monotonic()
               last_code = 0
@@ -401,13 +433,7 @@ jobs:
                               sample = chunk.decode("utf-8", errors="ignore").strip()
                               if is_pure_html(sample):
                                   return {"alive": False, "geo_blocked": False, "status": code, "latency": latency}
-                              if ".m3u8" in url.lower():
-                                  valid = ("#EXTM3U" in sample or "#EXT-X-" in sample) if sample else True
-                              elif ".mpd" in url.lower():
-                                  valid = ("<MPD" in sample or "<?xml" in sample) if sample else True
-                              else:
-                                  valid = True
-                              return {"alive": valid, "geo_blocked": False, "status": code, "latency": latency}
+                              return {"alive": True, "geo_blocked": False, "status": code, "latency": latency}
                   except Exception:
                       continue
               return {"alive": False, "geo_blocked": False, "status": last_code, "latency": 9999}
@@ -415,14 +441,17 @@ jobs:
           # ---------- PLAYER COMPATIBILITY FORMATTER ----------
           def format_player_block(extinf: str, entry: dict) -> list[str]:
               url = entry["url"]
-              is_mpd = ".mpd" in url.lower()
-              is_m3u8 = ".m3u8" in url.lower()
+              props = entry.get("props", [])
+              has_mpd_prop = any("manifest_type=mpd" in p.lower() or "license_key=" in p.lower() for p in props)
+              is_mpd = ".mpd" in url.lower() or has_mpd_prop
+              is_m3u8 = ".m3u8" in url.lower() and not has_mpd_prop
               ua = ""
               cookie = ""
               referer = ""
               clearkey = ""
+              has_adaptive = False
 
-              for p in entry.get("props", []):
+              for p in props:
                   if p.startswith("#EXTHTTP:"):
                       h = parse_exthttp_headers(p)
                       ua = h.get("user-agent", ua)
@@ -434,6 +463,8 @@ jobs:
                       referer = p.split("=", 1)[1].strip()
                   elif p.startswith("#KODIPROP:inputstream.adaptive.license_key="):
                       clearkey = normalize_clearkey(p.split("=", 1)[1].strip())
+                  elif p.startswith("#KODIPROP:inputstream=inputstream.adaptive"):
+                      has_adaptive = True
 
               ih = entry.get("inline_headers", {})
               ua = ih.get("user-agent", ua)
@@ -442,6 +473,9 @@ jobs:
 
               out = [extinf]
               if is_mpd and clearkey:
+                  if has_adaptive or "stream?id=" in url.lower():
+                      out.append("#KODIPROP:inputstream=inputstream.adaptive")
+                      out.append("#KODIPROP:inputstream.adaptive.manifest_type=mpd")
                   out.append("#KODIPROP:inputstream.adaptive.license_type=clearkey")
                   out.append(f"#KODIPROP:inputstream.adaptive.license_key={clearkey}")
               if ua:
@@ -541,11 +575,15 @@ jobs:
                       if ok:
                           source_maps.append((f"GH:{gurl}", data))
 
-              # Parallel health check of existing URLs
-              existing_urls = {i: b["url"] for i, b in enumerate(blocks) if b.get("url")}
+              # Parallel health check ONLY for JioTV-tagged channels
+              jio_urls = {
+                  i: b["url"]
+                  for i, b in enumerate(blocks)
+                  if b.get("url") and is_jiotv_channel(b["extinf"], b["url"])
+              }
               health_results = {}
               with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-                  futs = {ex.submit(check_stream_health, u.split("|", 1)[0]): idx for idx, u in existing_urls.items()}
+                  futs = {ex.submit(check_stream_health, u.split("|", 1)[0]): idx for idx, u in jio_urls.items()}
                   for fut in concurrent.futures.as_completed(futs):
                       idx = futs[fut]
                       health_results[idx] = fut.result()
@@ -554,31 +592,36 @@ jobs:
               live_count = 0
               dead_removed_count = 0
               recovered_count = 0
+              protected_non_jio = 0
               report_lines = [f"Zoh Sync Report - {now_iso}", f"EPG: {epg_status}", f"GH Search Used: {used_gh_search}", ""] + source_logs + [""]
 
               out_blocks = []
               for idx, b in enumerate(blocks):
                   extinf = b["extinf"]
+                  cur_url = b.get("url")
+
+                  # Strictly preserve ALL non-JioTV channels untouched!
+                  if not is_jiotv_channel(extinf, cur_url):
+                      protected_non_jio += 1
+                      lines = [extinf] + b["props"] + ([cur_url] if cur_url else [])
+                      out_blocks.append("\n".join(lines))
+                      if cur_url:
+                          live_count += 1
+                      continue
+
                   tvg_m = re.search(r'tvg-id="([^"]*)"', extinf)
                   tvg_id = tvg_m.group(1).strip() if tvg_m else ""
                   ch_state = state["channels"].setdefault(tvg_id or f"idx_{idx}", {"dead_strikes": 0, "last_ok": None})
 
-                  cur_url = b.get("url")
                   hr = health_results.get(idx, {"alive": False, "status": 0, "latency": 9999})
                   need_replace = FORCE_REFRESH or (not cur_url) or (not hr.get("alive", False))
 
                   new_entry = None
                   if need_replace and tvg_id:
-                      candidates = []
                       for src_name, smap in source_maps:
                           if tvg_id in smap:
-                              candidates.append((src_name, smap[tvg_id]))
-                      best_lat = 99999
-                      for src_name, cand in candidates:
-                          ch = check_stream_health(cand["url"])
-                          if ch["alive"] and ch["latency"] < best_lat:
-                              best_lat = ch["latency"]
-                              new_entry = cand
+                              new_entry = smap[tvg_id]
+                              break
 
                   if new_entry:
                       if not cur_url:
@@ -589,7 +632,7 @@ jobs:
                       ch_state["last_ok"] = now_iso
                       live_count += 1
                       out_blocks.append("\n".join(format_player_block(extinf, new_entry)))
-                      report_lines.append(f"[UPDATED] {tvg_id}")
+                      report_lines.append(f"[JIOTV UPDATED] {tvg_id}")
                   elif cur_url and hr.get("alive", False):
                       ch_state["dead_strikes"] = 0
                       ch_state["last_ok"] = now_iso
@@ -601,7 +644,7 @@ jobs:
                       if cur_url and tvg_id and ch_state["dead_strikes"] >= DEAD_STRIKE_LIMIT:
                           dead_removed_count += 1
                           out_blocks.append(extinf)
-                          report_lines.append(f"[DEAD URL REMOVED - METADATA KEPT] {tvg_id}")
+                          report_lines.append(f"[JIOTV DEAD URL REMOVED - METADATA KEPT] {tvg_id}")
                       else:
                           lines = [extinf] + b["props"] + ([cur_url] if cur_url else [])
                           out_blocks.append("\n".join(lines))
@@ -622,6 +665,7 @@ jobs:
               status_data = {
                   "last_run": now_iso,
                   "total_channels": len(blocks),
+                  "protected_non_jio": protected_non_jio,
                   "live": live_count,
                   "updated": updated_count,
                   "recovered": recovered_count,
@@ -642,6 +686,7 @@ jobs:
                   "</head><body><div class='card'><h2>Zoh IPTV Status</h2>"
                   f"<div class='row'><span>Last Run</span><b>{now_iso}</b></div>"
                   f"<div class='row'><span>Total Channels</span><b>{len(blocks)}</b></div>"
+                  f"<div class='row'><span>Non-Jio Protected</span><b>{protected_non_jio}</b></div>"
                   f"<div class='row'><span>Live</span><b>{live_count}</b></div>"
                   f"<div class='row'><span>Updated</span><b>{updated_count}</b></div>"
                   f"<div class='row'><span>Recovered</span><b>{recovered_count}</b></div>"
