@@ -1,16 +1,16 @@
-name: Update Live Events Playlist
+name: Zoh Ultimate Auto-Update (Pro + Smart Schedule)
 
 on:
   workflow_dispatch:
-
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/10 9-18 * * *"
+    - cron: "0 19-23,0-8 * * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: live-events-playlist
+  group: zoh-main-update
   cancel-in-progress: true
 
 jobs:
@@ -33,30 +33,428 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests
 
-      - name: Generate Combined Playlist
+      - name: Update Zoh.m3u
+        id: sync_step
         run: |
-          if [ -f "scripts/combine_m3u.py" ]; then
-            python scripts/combine_m3u.py
-          else
-            python combine_m3u.py
-          fi
+          python - << 'EOF'
+          import os
+          import re
+          import requests
+          from datetime import datetime, timedelta, timezone
+          from concurrent.futures import ThreadPoolExecutor
+
+          OUTPUT = "Zoh.m3u"
+          MARKER = "# --- LIVE EVENTS ---"
+          ISL_START_MARKER = "# --- ISL SPECIAL EVENTS ---"
+          ISL_END_MARKER = "# --- END ISL SPECIAL EVENTS ---"
+
+          INCLUDE_OTHER_LIVE_EVENTS = True
+          ENABLE_HEALTH_CHECK = True
+
+          PLAYLISTS = {
+              "SonyLiv": "https://raw.githubusercontent.com/srhady/SonyLiv/refs/heads/main/sonyliv_playlist.m3u",
+              "Fancode": "https://github.com/kajju027/Fancode-Events-Json/raw/refs/heads/main/fc.m3u",
+              "ICC TV": "https://github.com/doctor-8trange/nexphi0/raw/refs/heads/main/data/icc.m3u",
+              "Willow": "https://github.com/srhady/willow-event/raw/refs/heads/main/live_sports.m3u",
+              "Prime Video": "https://github.com/srhady/willow-event/raw/refs/heads/main/primevideo_sports.m3u",
+              "AxSports": "https://github.com/srhady/axsports/raw/refs/heads/main/playlist.m3u",
+          }
+
+          HEADERS = {"User-Agent": "Mozilla/5.0"}
+
+          PRIORITY_GROUPS = [
+              "kerala blasters", "kbfc", "isl", "indian super league",
+              "india", "ind vs", "ipl", "rcb", "royal challengers",
+              "mumbai indians", "mi vs", "csk", "chennai super kings"
+          ]
+
+          IGNORE_KEYWORDS = [
+              "highlights", "replay", "promo", "teaser", "preview", "press conference"
+          ]
+
+          UPCOMING_KEYWORDS = [
+              "upcoming", "starting soon", "test stream", "offline", "not started"
+          ]
+
+          TEAM_LOGOS = {
+              "kerala blasters": "https://upload.wikimedia.org/wikipedia/en/thumb/0/0a/Kerala_Blasters_FC_logo.svg/512px-Kerala_Blasters_FC_logo.svg.png",
+              "kbfc": "https://upload.wikimedia.org/wikipedia/en/thumb/0/0a/Kerala_Blasters_FC_logo.svg/512px-Kerala_Blasters_FC_logo.svg.png",
+              "isl": "https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Indian_Super_League_logo.svg/512px-Indian_Super_League_logo.svg.png",
+              "indian super league": "https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Indian_Super_League_logo.svg/512px-Indian_Super_League_logo.svg.png",
+              "ipl": "https://upload.wikimedia.org/wikipedia/en/thumb/8/84/Indian_Premier_League_Official_Logo.svg/512px-Indian_Premier_League_Official_Logo.svg.png",
+              "india": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8d/Cricket_India_Crest.svg/512px-Cricket_India_Crest.svg.png",
+              "sonyliv": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/SonyLIV_2020_logo.svg/512px-SonyLIV_2020_logo.svg.png",
+              "fancode": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/FanCode_logo.svg/512px-FanCode_logo.svg.png",
+          }
+
+          def get_ist_time():
+              ist = timezone(timedelta(hours=5, minutes=30))
+              return datetime.now(ist).strftime("%d %b, %I:%M %p IST")
+
+          def check_stream_alive(url):
+              if not ENABLE_HEALTH_CHECK:
+                  return True
+              if not url or not url.startswith(("http://", "https://")):
+                  return False
+              try:
+                  r = requests.get(url, headers=HEADERS, timeout=4, stream=True, allow_redirects=True)
+                  r.close()
+                  return r.status_code in (200, 206, 301, 302, 403)
+              except Exception:
+                  return False
+
+          def get_quality_score(block_lines):
+              text = " ".join(block_lines).lower()
+              if any(q in text for q in ["1080p", "fhd", "full hd", "4k", "uhd"]):
+                  return 3
+              if any(q in text for q in ["720p", "hd"]):
+                  return 2
+              if any(q in text for q in ["480p", "360p", "sd"]):
+                  return 1
+              return 0
+
+          def clean_title(title):
+              title = re.sub(r'(?i)\[(?:720p|1080p|480p|hd|fhd|sd|h264|h265|hevc|live|raw)\]', '', title)
+              title = re.sub(r'(?i)\((?:720p|1080p|480p|hd|fhd|sd|h264|h265|hevc|live|raw)\)', '', title)
+              title = re.sub(r'\s+', ' ', title).strip(" -|:")
+              return title
+
+          def set_group_title(extinf_line, new_group):
+              if re.search(r'group-title="[^"]*"', extinf_line, re.IGNORECASE):
+                  return re.sub(r'group-title="[^"]*"', f'group-title="{new_group}"', extinf_line, flags=re.IGNORECASE)
+              elif extinf_line.startswith("#EXTINF:") and "," in extinf_line:
+                  return extinf_line.replace("#EXTINF:", f'#EXTINF:-1 group-title="{new_group}" ', 1)
+              return extinf_line
+
+          def inject_logo_if_missing(extinf_line, title, provider):
+              has_logo = re.search(r'tvg-logo="([^"]+)"', extinf_line, re.IGNORECASE)
+              if has_logo and has_logo.group(1).strip():
+                  return extinf_line
+
+              check_text = f"{title} {provider}".lower()
+              chosen_logo = None
+              for kw, logo_url in TEAM_LOGOS.items():
+                  if kw in check_text:
+                      chosen_logo = logo_url
+                      break
+
+              if not chosen_logo:
+                  return extinf_line
+
+              if re.search(r'tvg-logo="[^"]*"', extinf_line, re.IGNORECASE):
+                  return re.sub(r'tvg-logo="[^"]*"', f'tvg-logo="{chosen_logo}"', extinf_line, flags=re.IGNORECASE)
+              elif extinf_line.startswith("#EXTINF:") and "," in extinf_line:
+                  return extinf_line.replace("#EXTINF:", f'#EXTINF:-1 tvg-logo="{chosen_logo}" ', 1)
+              return extinf_line
+
+          def should_ignore(block_lines):
+              text_lower = " ".join(block_lines).lower()
+              return any(kw in text_lower for kw in IGNORE_KEYWORDS)
+
+          def is_upcoming_or_offline(block_lines):
+              text_lower = " ".join(block_lines).lower()
+              return any(kw in text_lower for kw in UPCOMING_KEYWORDS)
+
+          def get_isl_mal_eng_type(block_lines, provider):
+              full_lower = " ".join(block_lines).lower()
+              is_sony = (provider.lower() == "sonyliv") or ("sony" in full_lower)
+              if not is_sony:
+                  return None
+              if "sonyeventsglobal" in full_lower or 'group-title="cricket"' in full_lower:
+                  return None
+              if not re.search(r'(_isl\d*|\bisl\b|/isl/|indian super league|\bfootlive\b|kerala blasters|\bkbfc\b)', full_lower):
+                  return None
+              other_langs = r'(?i)(\bhin\b|\[hin\]|_hin|/hin/|\bhindi\b|\btam\b|\[tam\]|_tam|\btamil\b|\btel\b|\[tel\]|_tel|\btelugu\b|\bben\b|\[ben\]|_ben|\bbengali\b|\bkan\b|\[kan\]|_kan|\bkannada\b)'
+              if re.search(other_langs, full_lower):
+                  return None
+              if re.search(r'(?i)(\bmal\b|\[mal\]|_mal|/mal/|\bmalayalam\b)', full_lower):
+                  return 'Malayalam'
+              if re.search(r'(?i)(\beng\b|\[eng\]|_eng|/eng/|\benglish\b)', full_lower):
+                  return 'English'
+              return None
+
+          def extract_old_live_blocks(content, provider):
+              kept = []
+              if MARKER in content:
+                  live_part = content.split(MARKER, 1)[1]
+                  lines = live_part.splitlines()
+                  i = 0
+                  while i < len(lines):
+                      if lines[i].startswith("#EXTINF") and f"LIVE - {provider}" in lines[i]:
+                          block = [lines[i]]
+                          i += 1
+                          while i < len(lines) and not lines[i].startswith("#EXTINF"):
+                              if lines[i].strip():
+                                  block.append(lines[i])
+                              i += 1
+                          kept.append("\n".join(block))
+                      else:
+                          i += 1
+              return kept
+
+          def extract_old_top_blocks(content):
+              kept_isl_mal, kept_isl_eng, kept_top = [], [], []
+              if ISL_START_MARKER in content and ISL_END_MARKER in content:
+                  start_idx = content.find(ISL_START_MARKER) + len(ISL_START_MARKER)
+                  end_idx = content.find(ISL_END_MARKER)
+                  section = content[start_idx:end_idx]
+                  lines = section.splitlines()
+                  i = 0
+                  while i < len(lines):
+                      if lines[i].startswith("#EXTINF"):
+                          block = [lines[i]]
+                          i += 1
+                          while i < len(lines) and not lines[i].startswith("#EXTINF"):
+                              if lines[i].strip():
+                                  block.append(lines[i])
+                              i += 1
+                          b_lower = " ".join(block).lower()
+                          if "isl live" in b_lower:
+                              if "mal" in b_lower:
+                                  kept_isl_mal.append(block)
+                              else:
+                                  kept_isl_eng.append(block)
+                          else:
+                              kept_top.append(block)
+                      else:
+                          i += 1
+              return kept_isl_mal, kept_isl_eng, kept_top
+
+          def clean_file_content(content):
+              if MARKER in content:
+                  content = content.split(MARKER)[0]
+              while ISL_START_MARKER in content and ISL_END_MARKER in content:
+                  start_idx = content.find(ISL_START_MARKER)
+                  end_idx = content.find(ISL_END_MARKER) + len(ISL_END_MARKER)
+                  if start_idx < end_idx:
+                      content = content[:start_idx] + content[end_idx:]
+                  else:
+                      break
+              content = content.replace(ISL_START_MARKER, "").replace(ISL_END_MARKER, "")
+              content = re.sub(r'\n{3,}', '\n\n', content)
+              return content.strip()
+
+          def insert_below_asianet(content, mal_list, other_top_list):
+              if not mal_list and not other_top_list:
+                  return content
+              ordered_items = ["\n".join(b) for b in mal_list] + ["\n".join(b) for b in other_top_list]
+              isl_section = f"{ISL_START_MARKER}\n\n" + "\n\n".join(ordered_items) + f"\n\n{ISL_END_MARKER}"
+
+              lines = content.splitlines(keepends=True)
+              insert_idx = -1
+              found_asianet = False
+
+              for i, line in enumerate(lines):
+                  if line.startswith("#EXTINF") and re.search(r'asianet.*hd', line, re.IGNORECASE):
+                      found_asianet = True
+                      continue
+                  if found_asianet and line.strip().startswith(("http://", "https://")):
+                      insert_idx = i + 1
+                      break
+
+              if insert_idx == -1:
+                  found_asianet = False
+                  for i, line in enumerate(lines):
+                      if line.startswith("#EXTINF") and re.search(r'asianet', line, re.IGNORECASE):
+                          found_asianet = True
+                          continue
+                      if found_asianet and line.strip().startswith(("http://", "https://")):
+                          insert_idx = i + 1
+                          break
+
+              if insert_idx != -1:
+                  before = "".join(lines[:insert_idx]).rstrip("\r\n")
+                  after = "".join(lines[insert_idx:]).lstrip("\r\n")
+                  return f"{before}\n\n{isl_section}\n\n{after}"
+              return f"{content.rstrip()}\n\n{isl_section}\n"
+
+          def strip_timestamp_line(text):
+              return re.sub(r'#EXTINF:-1 group-title="LIVE EVENTS",Last Updated:.*?\nhttp://0\.0\.0\.0/updated\.m3u8\n*', '', text)
+
+          def main():
+              all_candidates = []
+              seen_titles = set()
+              seen_base_urls = set()
+              failed_providers = []
+              fallback_live_blocks = []
+
+              base_content = "#EXTM3U\n\n"
+              old_content = ""
+              if os.path.exists(OUTPUT):
+                  with open(OUTPUT, "r", encoding="utf-8", errors="ignore") as f:
+                      old_content = f.read()
+                  base_content = clean_file_content(old_content)
+
+              for provider, url in PLAYLISTS.items():
+                  if not url:
+                      continue
+                  print(f"Fetching {provider}...")
+                  try:
+                      response = requests.get(url, headers=HEADERS, timeout=25)
+                      response.raise_for_status()
+                      lines = response.text.splitlines()
+                      if lines and lines[0].startswith("#EXTM3U"):
+                          lines = lines[1:]
+
+                      i = 0
+                      while i < len(lines):
+                          if not lines[i].startswith("#EXTINF"):
+                              i += 1
+                              continue
+                          extinf_line = lines[i]
+                          block = [extinf_line]
+                          i += 1
+                          stream = None
+                          while i < len(lines):
+                              line = lines[i]
+                              if line.startswith("#EXTINF"):
+                                  i -= 1
+                                  break
+                              if line.strip():
+                                  block.append(line)
+                              if line.strip().startswith(("http://", "https://")):
+                                  stream = line.strip()
+                                  break
+                              i += 1
+
+                          if not stream or should_ignore(block):
+                              i += 1
+                              continue
+
+                          title_match = re.search(r',(.+)$', extinf_line)
+                          raw_title = title_match.group(1).strip() if title_match else ""
+                          nice_title = clean_title(raw_title) if raw_title else ""
+                          if nice_title and raw_title:
+                              block[0] = block[0].replace(f",{raw_title}", f",{nice_title}")
+
+                          base_url = stream.split('?')[0].strip().lower()
+                          title_key = f"{provider}:{nice_title.lower()}" if nice_title else base_url
+
+                          if title_key not in seen_titles and base_url not in seen_base_urls:
+                              seen_titles.add(title_key)
+                              seen_base_urls.add(base_url)
+                              all_candidates.append((provider, block, stream, nice_title))
+                          i += 1
+                  except Exception as e:
+                      print(f"[FAILED] {provider}: {e}")
+                      failed_providers.append(provider)
+                      fallback_live_blocks.extend(extract_old_live_blocks(old_content, provider))
+
+              print(f"Checking health of {len(all_candidates)} streams...")
+              with ThreadPoolExecutor(max_workers=10) as executor:
+                  results = list(executor.map(lambda item: check_stream_alive(item[2]), all_candidates))
+
+              malayalam_isl = []
+              english_isl = []
+              priority_below_asianet = []
+              regular_live = []
+              dead_count = 0
+
+              for (provider, block, stream, title), is_alive in zip(all_candidates, results):
+                  if not is_alive:
+                      dead_count += 1
+                      continue
+
+                  block[0] = inject_logo_if_missing(block[0], title, provider)
+                  text_lower = " ".join(block).lower()
+                  is_upcoming = is_upcoming_or_offline(block)
+                  lang_type = get_isl_mal_eng_type(block, provider)
+
+                  if not is_upcoming and lang_type == 'Malayalam':
+                      block[0] = set_group_title(block[0], "ISL LIVE")
+                      malayalam_isl.append(block)
+                  elif not is_upcoming and lang_type == 'English':
+                      block[0] = set_group_title(block[0], "ISL LIVE")
+                      english_isl.append(block)
+                  elif not is_upcoming and any(kw in text_lower for kw in PRIORITY_GROUPS):
+                      block[0] = set_group_title(block[0], "TOP LIVE EVENTS")
+                      priority_below_asianet.append(block)
+                  else:
+                      block[0] = set_group_title(block[0], f"LIVE - {provider}")
+                      regular_live.append(block)
+
+              if "SonyLiv" in failed_providers and not malayalam_isl and not english_isl:
+                  old_mal, old_eng, old_top = extract_old_top_blocks(old_content)
+                  malayalam_isl.extend(old_mal)
+                  english_isl.extend(old_eng)
+                  if not priority_below_asianet:
+                      priority_below_asianet.extend(old_top)
+
+              malayalam_isl.sort(key=get_quality_score, reverse=True)
+              english_isl.sort(key=get_quality_score, reverse=True)
+              priority_below_asianet.sort(key=get_quality_score, reverse=True)
+              regular_live.sort(key=get_quality_score, reverse=True)
+
+              live_strings = ["\n".join(b) for b in regular_live] + fallback_live_blocks
+              updated_base = insert_below_asianet(base_content, malayalam_isl, english_isl + priority_below_asianet)
+              ist_now = get_ist_time()
+
+              new_content = updated_base.rstrip() + "\n\n"
+              if INCLUDE_OTHER_LIVE_EVENTS and live_strings:
+                  new_content += f"{MARKER}\n\n"
+                  new_content += f'#EXTINF:-1 group-title="LIVE EVENTS",Last Updated: {ist_now}\n'
+                  new_content += "http://0.0.0.0/updated.m3u8\n\n"
+                  new_content += "\n\n".join(live_strings) + "\n"
+
+              if not new_content.strip().startswith("#EXTM3U") or len(new_content.strip()) < 20:
+                  raise RuntimeError("Safety Guard triggered: Generated Zoh.m3u is invalid or empty.")
+
+              has_real_changes = strip_timestamp_line(old_content).strip() != strip_timestamp_line(new_content).strip()
+
+              if has_real_changes:
+                  with open(OUTPUT, "w", encoding="utf-8") as out:
+                      out.write(new_content)
+                  commit_msg = f"Auto-update: {len(malayalam_isl) + len(english_isl)} ISL, {len(priority_below_asianet)} Top, {len(live_strings)} Events [skip ci]"
+              else:
+                  print("No real channel changes detected.")
+                  commit_msg = ""
+
+              summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as sf:
+                      sf.write(f"### Zoh.m3u Sync Report ({ist_now})\n\n")
+                      sf.write("| Metric | Count |\n| :--- | :--- |\n")
+                      sf.write(f"| ISL Malayalam | {len(malayalam_isl)} |\n")
+                      sf.write(f"| ISL English | {len(english_isl)} |\n")
+                      sf.write(f"| Top Priority Live | {len(priority_below_asianet)} |\n")
+                      sf.write(f"| Other Live Events | {len(live_strings)} |\n")
+                      sf.write(f"| Fallback Kept | {len(fallback_live_blocks)} |\n")
+                      sf.write(f"| Dead Links Removed | {dead_count} |\n")
+                      sf.write(f"| Failed Sources | {', '.join(failed_providers) if failed_providers else 'None'} |\n")
+                      sf.write(f"| Real Changes Committed | {'Yes' if has_real_changes else 'No'} |\n")
+
+              gh_out = os.environ.get("GITHUB_OUTPUT")
+              if gh_out:
+                  with open(gh_out, "a", encoding="utf-8") as gf:
+                      gf.write(f"has_changes={'true' if has_real_changes else 'false'}\n")
+                      gf.write(f"commit_msg={commit_msg}\n")
+
+              print("\n========== SYNC REPORT ==========")
+              print(f"Updated Time   : {ist_now}")
+              print(f"ISL Malayalam  : {len(malayalam_isl)}")
+              print(f"ISL English    : {len(english_isl)}")
+              print(f"Top Priority   : {len(priority_below_asianet)}")
+              print(f"Other Live     : {len(live_strings)}")
+              print(f"Fallback Kept  : {len(fallback_live_blocks)}")
+              print(f"Dead Removed   : {dead_count}")
+              print(f"Failed Sources : {', '.join(failed_providers) if failed_providers else 'None'}")
+              print(f"Real Changes   : {has_real_changes}")
+              print("=================================")
+
+          if __name__ == "__main__":
+              main()
+          EOF
 
       - name: Commit and Push Changes
+        if: steps.sync_step.outputs.has_changes == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          # മാറ്റങ്ങൾ പുൾ ചെയ്യുന്നതിന് മുൻപ് Zoh.m3u സുരക്ഷിതമായി സ്റ്റേജ് ചെയ്യുന്നു
           git add Zoh.m3u
-
           if git diff --cached --quiet; then
             echo "No changes detected."
             exit 0
           fi
-
-          git commit -m "Update live events playlist [skip ci]"
-
-          # റിമോട്ടിലെ മാറ്റങ്ങൾ നിലവിലെ ഫയലുകളെ കേടുവരുത്താതെ സിങ്ക് ചെയ്യുന്നു
+          git commit -m "${{ steps.sync_step.outputs.commit_msg }}"
           git pull --rebase origin ${{ github.ref_name }}
-
           git push origin ${{ github.ref_name }}
