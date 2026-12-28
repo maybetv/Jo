@@ -74,9 +74,10 @@ jobs:
           fi
           echo "Zoh.m3u size: $(wc -c < Zoh.m3u) bytes"
 
-      - name: Run Embedded Zoh Sync Engine
+      - name: Run Embedded Zoh Sync Engine & Custom EPG Builder
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           SOURCE_1: ${{ vars.SOURCE_1 || 'http://sflex.live/Sflex-Jio/ZioTvPlus.php' }}
           SOURCE_2: ${{ vars.SOURCE_2 || 'https://premiumplugx.net' }}
           SOURCE_3: ${{ vars.SOURCE_3 || 'https://stb.premiumplugx.net/' }}
@@ -93,6 +94,7 @@ jobs:
           import os
           import re
           import time
+          import xml.etree.ElementTree as ET
           from datetime import datetime, timezone
           from urllib.parse import unquote, urlparse
 
@@ -102,6 +104,7 @@ jobs:
           # ---------- CONFIG ----------
           PLAYLIST_FILE = "Zoh.m3u"
           TMP_PLAYLIST_FILE = "Zoh.tmp.m3u"
+          CUSTOM_EPG_FILE = "custom_epg.xml"
           STATE_FILE = "state.json"
           STATUS_FILE = "status.json"
           HTML_STATUS_FILE = "docs/index.html"
@@ -110,8 +113,18 @@ jobs:
           FORCE_REFRESH = os.getenv("FORCE_REFRESH", "false").lower() == "true"
           FORCE_GH_SEARCH = os.getenv("FORCE_GH_SEARCH", "false").lower() == "true"
           GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
+          GITHUB_REPO = os.getenv("GITHUB_REPOSITORY", "maybetv/Jo")
           BACKUP_EPG_URL = os.getenv("BACKUP_EPG_URL", "").strip()
           SUMMARY_PATH = os.getenv("GITHUB_STEP_SUMMARY", "")
+
+          RAW_EPG_URL = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/{CUSTOM_EPG_FILE}"
+
+          EPG_SOURCES = [
+              "https://sflex.fun/content-jiotvplus.media.jio/metadata/v2/livechannels/epg.xml.gz",
+              "https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz",
+          ]
+          if BACKUP_EPG_URL and BACKUP_EPG_URL not in EPG_SOURCES:
+              EPG_SOURCES.append(BACKUP_EPG_URL)
 
           # Exact user-defined order preserved
           RAW_SOURCES = [
@@ -131,7 +144,6 @@ jobs:
           BLOCKED_REDIRECT_HOSTS = ("google.com", "www.google.com", "youtube.com", "facebook.com")
           PROTECTED_HTTP_CODES = (401, 403, 405)
 
-          # Non-JioTV domains to protect from accidental modification
           NON_JIO_DOMAINS = (
               "sunnxt.com",
               "bheem.tv",
@@ -158,15 +170,10 @@ jobs:
 
           # ---------- STRICT JIOTV DETECTOR ----------
           def is_jiotv_channel(extinf: str, cur_url: str | None) -> bool:
-              """Returns True ONLY if the channel is explicitly tagged as a JioTV channel."""
               low_ext = extinf.lower()
               low_url = (cur_url or "").lower()
-
-              # Never touch known non-JioTV providers
               if any(d in low_url for d in NON_JIO_DOMAINS):
                   return False
-
-              # Explicit JioTV markers in EXTINF (logo / group / tag)
               if (
                   "media.jio.com" in low_ext
                   or "jiotv.catchup.cdn.jio.com" in low_ext
@@ -175,7 +182,6 @@ jobs:
                   tvg_m = re.search(r'tvg-id="([^"]*)"', extinf)
                   if tvg_m and tvg_m.group(1).strip():
                       return True
-
               return False
 
           # ---------- ATOMIC IO ----------
@@ -199,6 +205,51 @@ jobs:
                   return data
               except Exception:
                   return {"channels": {}, "sources": {}, "last_run": None}
+
+          # ---------- CUSTOM EPG BUILDER ----------
+          def build_custom_epg(blocks: list) -> tuple[bool, str]:
+              needed_ids = set()
+              for b in blocks:
+                  m = re.search(r'tvg-id="([^"]+)"', b["extinf"])
+                  if m and m.group(1).strip():
+                      needed_ids.add(m.group(1).strip())
+              if not needed_ids:
+                  return False, "No tvg-id found"
+
+              tv_root = ET.Element("tv")
+              added_channels = set()
+              matched_programmes = 0
+
+              for url in EPG_SOURCES:
+                  try:
+                      with SESSION.get(url, headers=HEADER_PROFILES[0], timeout=12) as r:
+                          if r.status_code != 200 or not r.content:
+                              continue
+                          raw_xml = (
+                              gzip.decompress(r.content)
+                              if url.endswith(".gz") or r.content[:2] == b"\x1f\x8b"
+                              else r.content
+                          )
+                          src_root = ET.fromstring(raw_xml)
+                          for ch in src_root.findall("channel"):
+                              cid = ch.attrib.get("id", "")
+                              if cid in needed_ids and cid not in added_channels:
+                                  tv_root.append(ch)
+                                  added_channels.add(cid)
+                          for prog in src_root.findall("programme"):
+                              cid = prog.attrib.get("channel", "")
+                              if cid in needed_ids:
+                                  tv_root.append(prog)
+                                  matched_programmes += 1
+                  except Exception:
+                      continue
+
+              if added_channels:
+                  tmp_epg = f"{CUSTOM_EPG_FILE}.tmp"
+                  ET.ElementTree(tv_root).write(tmp_epg, encoding="utf-8", xml_declaration=True)
+                  os.replace(tmp_epg, CUSTOM_EPG_FILE)
+                  return True, f"OK ({len(added_channels)} ch / {matched_programmes} prog)"
+              return False, "No matching EPG data"
 
           # ---------- PRO-LEVEL HTTP FETCH ----------
           def is_blocked_redirect(final_url: str) -> bool:
@@ -535,19 +586,13 @@ jobs:
 
               header, blocks = parse_local_playlist(original_text)
 
-              # EPG check & fallback
-              epg_status = "No EPG"
-              m_epg = re.search(r'url-tvg="([^"]+)"', header)
-              if m_epg:
-                  epg_url = m_epg.group(1)
-                  try:
-                      er = SESSION.head(epg_url, timeout=3, allow_redirects=True)
-                      epg_status = f"OK ({er.status_code})" if er.status_code < 400 else f"Down ({er.status_code})"
-                      if er.status_code >= 400 and BACKUP_EPG_URL:
-                          header = re.sub(r'url-tvg="[^"]+"', f'url-tvg="{BACKUP_EPG_URL}"', header)
-                          epg_status += " -> Switched to Backup"
-                  except Exception:
-                      epg_status = "Unreachable"
+              # Build Custom Filtered EPG for Zoh.m3u channels only
+              epg_ok, epg_status = build_custom_epg(blocks)
+              if epg_ok:
+                  if 'url-tvg="' in header:
+                      header = re.sub(r'url-tvg="[^"]*"', f'url-tvg="{RAW_EPG_URL}"', header)
+                  else:
+                      header = f'{header} url-tvg="{RAW_EPG_URL}"'
 
               # Fetch primary sources strictly in the order provided
               source_maps = []
@@ -727,14 +772,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -z "$(git status --porcelain Zoh.m3u state.json status.json docs/index.html)" ]; then
+          if [ -z "$(git status --porcelain Zoh.m3u custom_epg.xml state.json status.json docs/index.html)" ]; then
             echo "No meaningful changes detected. Skipping commit."
             exit 0
           fi
           LIVE=$(python -c "import json; print(json.load(open('status.json'))['live'])")
           UPD=$(python -c "import json; print(json.load(open('status.json'))['updated'])")
           REM=$(python -c "import json; print(json.load(open('status.json'))['dead_urls_removed'])")
-          git add Zoh.m3u state.json status.json docs/index.html
+          git add Zoh.m3u custom_epg.xml state.json status.json docs/index.html 2>/dev/null || git add Zoh.m3u state.json status.json docs/index.html
           git commit -m "chore(zoh): Live ${LIVE} | Updated ${UPD} | DeadURLRemoved ${REM}"
           for i in 1 2 3; do
             git fetch origin main
