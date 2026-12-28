@@ -62,6 +62,14 @@ jobs:
 
           HEADERS = {"User-Agent": "Mozilla/5.0"}
 
+          TEMP_SOURCE_PATTERNS = [
+              r"live-d-01-icc-we\.akamaized\.net",
+              r"e8a2a594-095b-4d70-abb3-08f7b26a0fb4",
+              r"sonyliv_playlist",
+              r"sonyeventsglobal",
+              r"fancode",
+          ]
+
           PRIORITY_GROUPS = [
               "kerala blasters", "kbfc", "isl", "indian super league",
               "india", "ind vs", "ipl", "rcb", "royal challengers",
@@ -90,6 +98,9 @@ jobs:
           def get_ist_time():
               ist = timezone(timedelta(hours=5, minutes=30))
               return datetime.now(ist).strftime("%d %b, %I:%M %p IST")
+
+          def get_base_url(url):
+              return url.split('?')[0].strip().lower()
 
           def check_stream_alive(url):
               if not ENABLE_HEALTH_CHECK:
@@ -154,6 +165,10 @@ jobs:
           def is_upcoming_or_offline(block_lines):
               text_lower = " ".join(block_lines).lower()
               return any(kw in text_lower for kw in UPCOMING_KEYWORDS)
+
+          def is_temp_source_block(block_text):
+              text_lower = block_text.lower()
+              return any(re.search(pat, text_lower) for pat in TEMP_SOURCE_PATTERNS)
 
           def get_isl_mal_eng_type(block_lines, provider):
               full_lower = " ".join(block_lines).lower()
@@ -234,6 +249,44 @@ jobs:
               content = re.sub(r'\n{3,}', '\n\n', content)
               return content.strip()
 
+          def deduplicate_base_content(content):
+              lines = content.splitlines()
+              header_lines = []
+              result_blocks = []
+              seen_urls = set()
+              i = 0
+
+              while i < len(lines) and not lines[i].startswith("#EXTINF"):
+                  if lines[i].strip():
+                      header_lines.append(lines[i])
+                  i += 1
+
+              while i < len(lines):
+                  if not lines[i].startswith("#EXTINF"):
+                      i += 1
+                      continue
+                  block = [lines[i]]
+                  i += 1
+                  stream_url = None
+                  while i < len(lines) and not lines[i].startswith("#EXTINF"):
+                      if lines[i].strip():
+                          block.append(lines[i])
+                          if lines[i].strip().startswith(("http://", "https://")):
+                              stream_url = lines[i].strip()
+                      i += 1
+
+                  block_text = "\n".join(block)
+                  if stream_url:
+                      b_url = get_base_url(stream_url)
+                      if is_temp_source_block(block_text) and b_url in seen_urls:
+                          continue
+                      seen_urls.add(b_url)
+                  result_blocks.append(block_text)
+
+              header = "\n".join(header_lines) if header_lines else "#EXTM3U"
+              body = "\n\n".join(result_blocks)
+              return f"{header}\n\n{body}".strip(), seen_urls
+
           def insert_below_asianet(content, mal_list, other_top_list):
               if not mal_list and not other_top_list:
                   return content
@@ -283,7 +336,9 @@ jobs:
               if os.path.exists(OUTPUT):
                   with open(OUTPUT, "r", encoding="utf-8", errors="ignore") as f:
                       old_content = f.read()
-                  base_content = clean_file_content(old_content)
+                  cleaned_base = clean_file_content(old_content)
+                  base_content, existing_base_urls = deduplicate_base_content(cleaned_base)
+                  seen_base_urls.update(existing_base_urls)
 
               for provider, url in PLAYLISTS.items():
                   if not url:
@@ -327,7 +382,7 @@ jobs:
                           if nice_title and raw_title:
                               block[0] = block[0].replace(f",{raw_title}", f",{nice_title}")
 
-                          base_url = stream.split('?')[0].strip().lower()
+                          base_url = get_base_url(stream)
                           title_key = f"{provider}:{nice_title.lower()}" if nice_title else base_url
 
                           if title_key not in seen_titles and base_url not in seen_base_urls:
