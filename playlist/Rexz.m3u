@@ -9,14 +9,20 @@ https://d1iwj24qiokrul.cloudfront.net/live/media/9X_Jhakaas/hls_fta/9X_Jhakaas.m
 https://d1iwj24qiokrul.cloudfront.net/live/media/9X_Tashan/hls_fta/9X_Tashan.m3u8
 #EXTINF:-1 tvg-id="9487071" tvg-name="9XM" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/18981b21fabf41f9832523ad441963f8/version/0" group-title="Music",9XM
 https://d1iwj24qiokrul.cloudfront.net/live/media/9XM/hls_fta/9XM.m3u8
+#EXTINF:-1 tvg-id="9883896" tvg-name="Adithya TV" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/a494e2312fb443b893e5b7d8b05ccbc1/version/0" group-title="Entertainment",Adithya TV
 #EXTINF:-1 tvg-id="9624885" tvg-name="Anmol Cinema 2" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/74146d693d6640009a5ed2db2e0c9643/version/0" group-title="Movies",Anmol Cinema 2
 #EXTINF:-1 tvg-id="9624883" tvg-name="Big Magic" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/a4225f7d32c549638e3c8926a78079e6/version/0" group-title="Music",Big Magic
+#EXTINF:-1 tvg-id="9883893" tvg-name="Chintu TV" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/d84295ecd22a432a80198bc06755ba03/version/0" group-title="Entertainment",Chintu TV
+#EXTINF:-1 tvg-id="9883912" tvg-name="Chutti TV" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/a915f003d2434267a94cc017414d89c8/version/0" group-title="Entertainment",Chutti TV
 #EXTINF:-1 tvg-id="9487060" tvg-name="DD Bharti" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/9ac9516189654175bffc220b723e928d/version/0" group-title="Entertainment",DD Bharti
 https://d1iwj24qiokrul.cloudfront.net/live/media/DD_Bharti/hls_fta/DD_Bharti.m3u8
 #EXTINF:-1 tvg-id="9487068" tvg-name="DD National" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/28b8bef7e39548d0ab6ab86d4bbb5e88/version/0" group-title="Entertainment",DD National
 https://d1iwj24qiokrul.cloudfront.net/live/media/DD_National/hls_fta/DD_National.m3u8
 #EXTINF:-1 tvg-id="9487064" tvg-name="Fakt Marathi" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/ae070314dd2c4cf7bba1fdc37bcfcebc/version/0" group-title="Entertainment",Fakt Marathi
 https://d1iwj24qiokrul.cloudfront.net/live/media/Fakt_Marathi/hls_fta/Fakt_Marathi.m3u8
+#EXTINF:-1 tvg-id="9883903" tvg-name="Kochu TV" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/49ac1c0369af41c8aa58f5804d9f63f7/version/0" group-title="Entertainment",Kochu TV
+#EXTINF:-1 tvg-id="9883910" tvg-name="KTV HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/b620ba026b2c4535bc1b685ee983aecc/version/0" group-title="Entertainment",KTV HD
+#EXTINF:-1 tvg-id="9883898" tvg-name="Kushi TV" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/90a6aba31ec9471fb7669d23c0b3abd7/version/0" group-title="Entertainment",Kushi TV
 #EXTINF:-1 tvg-id="9487063" tvg-name="Music India" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/9bc111a3d6f04e5bad9483462ed48e28/version/0" group-title="Music",Music India
 https://d1iwj24qiokrul.cloudfront.net/live/media/Music_India/hls_fta/Music_India.m3u8
 #EXTINF:-1 tvg-id="9487062" tvg-name="News Nation" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/9c50bb3d0a9341a1a631f1423591afef/version/0" group-title="News",News Nation
@@ -29,6 +35,26 @@ https://d1iwj24qiokrul.cloudfront.net/live/media/Sangeet_Bhojpuri/hls_fta/Sangee
 https://d1iwj24qiokrul.cloudfront.net/live/media/Sansad_TV_HD/hls_fta/Sansad_TV_HD.m3u8
 #EXTINF:-1 tvg-id="9487058" tvg-name="Sansad TV 2" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/f6ace40e05bd435184b232ca5d67fc62/version/0" group-title="Entertainment",Sansad TV 2
 https://d1iwj24qiokrul.cloudfront.net/live/media/Sansad_TV_2_HD/hls_fta/Sansad_TV_2_HD.m3u8
+#EXTINF:-1 tvg-id="9883901" tvg-name="Sun Gemini Comedy" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/4c8c26d7fa704da09c38184aeb4f1648/version/0" group-title="Entertainment",Sun Gemini Comedy
+#EXTINF:-1 tvg-id="9883909" tvg-name="Sun Gemini Life" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/11875928fc804f4fb63f3d6c6f34a6ca/version/0" group-title="Entertainment",Sun Gemini Life
+#EXTINF:-1 tvg-id="9883904" tvg-name="Sun Gemini Movies HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/c7bc948452134a83b51420993ccbfcf0/version/0" group-title="Movies",Sun Gemini Movies HD
+#EXTINF:-1 tvg-id="9883908" tvg-name="Sun Gemini Music HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/38be55a1314347eda3bf2df9c3c5a357/version/0" group-title="Music",Sun Gemini Music HD
+#EXTINF:-1 tvg-id="9883907" tvg-name="Sun Gemini TV HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/9bfd66cfffcb409d8a4c82ec411bed6a/version/0" group-title="Entertainment",Sun Gemini TV HD
+#EXTINF:-1 tvg-id="9883891" tvg-name="Sun Life" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/72e85a0756044758b574610ae6bcebfe/version/0" group-title="Entertainment",Sun Life
+#EXTINF:-1 tvg-id="9883916" tvg-name="Sun Marathi HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/82627305b77d4582b253fe71332d71f0/version/0" group-title="Entertainment",Sun Marathi HD
+#EXTINF:-1 tvg-id="9883899" tvg-name="Sun Music HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/4cfe3aa0c6b24ae0ba9eef0a04947c47/version/0" group-title="Music",Sun Music HD
+#EXTINF:-1 tvg-id="9883895" tvg-name="Sun Neo HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/1df8103e7bec445d8f14602a7a44dd45/version/0" group-title="Entertainment",Sun Neo HD
+https://d1iwj24qiokrul.cloudfront.net/live/media/Sun_Neo_HD/hls_fta/Sun_Neo_HD.m3u8
+#EXTINF:-1 tvg-id="9883900" tvg-name="Sun News" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/8c0134df6ce54a5d84b4e8a513f5dd8b/version/0" group-title="News",Sun News
+#EXTINF:-1 tvg-id="9883894" tvg-name="Sun Surya Comedy" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/517ef047278d417abfdac144445d5d35/version/0" group-title="Entertainment",Sun Surya Comedy
+#EXTINF:-1 tvg-id="9883902" tvg-name="Sun Surya Movies" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/e53763b42f7845e7bf2ec16ea2bcf5fc/version/0" group-title="Movies",Sun Surya Movies
+#EXTINF:-1 tvg-id="9883897" tvg-name="Sun Surya Music" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/1c2ebbcdbbea4293b8c1481691a5e94a/version/0" group-title="Music",Sun Surya Music
+#EXTINF:-1 tvg-id="9883914" tvg-name="Sun Surya TV HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/ff41ee6d570b4023be88bd90344db286/version/0" group-title="Entertainment",Sun Surya TV HD
+#EXTINF:-1 tvg-id="9883915" tvg-name="Sun TV HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/d1bb031bfe40495f95da45d70e2ce115/version/0" group-title="Entertainment",Sun TV HD
+#EXTINF:-1 tvg-id="9883892" tvg-name="Sun Udaya Comedy" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/ffcc10b51a2f4d358605d33344e76e5c/version/0" group-title="Entertainment",Sun Udaya Comedy
+#EXTINF:-1 tvg-id="9883905" tvg-name="Sun Udaya Movies" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/eb46372b15d74cdd8fc3025cada7a8a5/version/0" group-title="Movies",Sun Udaya Movies
+#EXTINF:-1 tvg-id="9883913" tvg-name="Sun Udaya TV HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/9a8588fc063e489b95b0b8bbc0f1757c/version/0" group-title="Entertainment",Sun Udaya TV HD
+#EXTINF:-1 tvg-id="9883906" tvg-name="Udaya Music" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/432f3e78ae49486f9fd64b02aba6bf37/version/0" group-title="Music",Udaya Music
 #EXTINF:-1 tvg-id="9624886" tvg-name="Unite8 Sports 1 HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/396cbd0f0e8d492db65b304859af478d/version/0" group-title="Sports",Unite8 Sports 1 HD
 #EXTINF:-1 tvg-id="9624884" tvg-name="Unite8 Sports 2 HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/03fc75c46d9a4b8daff3ef58d77c5bc7/version/0" group-title="Sports",Unite8 Sports 2 HD
 #EXTINF:-1 tvg-id="9487082" tvg-name="Wion" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/938610751fea47dbbaa97beae47fdc12/version/0" group-title="News",Wion
