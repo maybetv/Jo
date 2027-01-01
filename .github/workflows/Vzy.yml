@@ -18,60 +18,46 @@ jobs:
         run: |
           python3 - << 'EOF'
           import os, re, urllib.request
-
-          SOURCE_URL = "https://premiumplugx.me/vzy/playlist.php"
-          TARGET_FILE = "Zoh.m3u"
-
-          TARGETS = {
-              "sports1": "unite8sports1",
-              "sports2": "unite8sports2",
-              "zeezest": "zeezest"
-          }
-
-          headers = {
-              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-              "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-              "Accept-Language": "en-US,en;q=0.5"
-          }
-
-          req = urllib.request.Request(SOURCE_URL, headers=headers)
-          source_text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
-
-          def parse_blocks(text):
-              blocks, curr = [], []
-              for line in text.splitlines():
-                  s = line.strip()
-                  if not s or s.startswith("#EXTM3U"):
-                      continue
+          URL = "https://premiumplugx.me/vzy/playlist.php"
+          FILE = "Zoh.m3u"
+          TARGETS = {"sports1": "unite8sports1", "sports2": "unite8sports2", "zeezest": "zeezest"}
+          req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0 Safari/537.36"})
+          src = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+          def parse(t):
+              b, c = [], []
+              for l in t.splitlines():
+                  s = l.strip()
+                  if not s or s.startswith("#EXTM3U"): continue
                   if s.startswith("#EXTINF:"):
-                      if curr: blocks.append(curr)
-                      curr = [line]
-                  elif curr:
-                      curr.append(line)
-              if curr: blocks.append(curr)
-              return blocks
-
-          def clean(text):
-              return re.sub(r'[^a-z0-9]', '', text.lower())
-
+                      if c: b.append(c)
+                      c = [l]
+                  elif c: c.append(l)
+              return b + ([c] if c else [])
+          cln = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
           found = {}
-          for block in parse_blocks(source_text):
-              c = clean(" ".join(block))
-              for key, keyword in TARGETS.items():
-                  if key not in found and keyword in c:
-                      found[key] = block
+          for blk in parse(src):
+              c = cln(" ".join(blk))
+              for k, kw in TARGETS.items():
+                  if k not in found and kw in c: found[k] = blk
+          if not found: exit(1)
+          old = parse(open(FILE, encoding="utf-8").read()) if os.path.exists(FILE) else []
+          new, done = [], set()
+          for blk in old:
+              c = cln(" ".join(blk))
+              mk = next((k for k, kw in TARGETS.items() if kw in c), None)
+              if mk:
+                  if mk not in done and mk in found: new.append(found[mk]); done.add(mk)
+                  elif mk not in found: new.append(blk)
+              else: new.append(blk)
+          for k, blk in found.items():
+              if k not in done: new.append(blk)
+          open(FILE, "w", encoding="utf-8").write("#EXTM3U\n\n\n" + "\n\n\n".join("\n".join(b) for b in new) + "\n")
+          print("Updated:", list(found.keys()))
+          EOF
 
-          if not found:
-              print("സോഴ്സിൽ ചാനലുകളൊന്നും കണ്ടെത്താനായില്ല.")
-              exit(1)
-
-          target_blocks = parse_blocks(open(TARGET_FILE, encoding="utf-8").read()) if os.path.exists(TARGET_FILE) else []
-          new_blocks = []
-          inserted = set()
-
-          for block in target_blocks:
-              c = clean(" ".join(block))
-              matched_key = next((k for k, kw in TARGETS.items() if kw in c), None)
-              if matched_key:
-                  if matched_key not in inserted and matched_key in found:
-                      new_blocks.
+      - name: Commit and Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Zoh.m3u
+          git diff --staged --quiet || (git commit -m "Update Zoh.m3u [skip ci]" && git push)
