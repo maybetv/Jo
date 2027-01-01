@@ -22,14 +22,20 @@ jobs:
           SOURCE_URL = "https://premiumplugx.me/vzy/playlist.php"
           TARGET_FILE = "Zoh.m3u"
 
-          # ഇവിടെ ചാനലിന്റെ പേരും അതിനെ തിരിച്ചറിയാനുള്ള സിമ്പിൾ കീവേഡുകളും (lowercase) നൽകാം
+          # ചാനലിന്റെ പേരും അതിനെ തിരിച്ചറിയാനുള്ള സിമ്പിൾ കീവേഡുകളും (lowercase)
           TARGETS = {
               "sports1": "unite8sports1",
               "sports2": "unite8sports2",
               "zeezest": "zeezest"
           }
 
-          req = urllib.request.Request(SOURCE_URL, headers={"User-Agent": "Mozilla/5.0"})
+          headers = {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+              "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+              "Accept-Language": "en-US,en;q=0.5"
+          }
+
+          req = urllib.request.Request(SOURCE_URL, headers=headers)
           source_text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
 
           def parse_blocks(text):
@@ -72,26 +78,4 @@ jobs:
               if matched_key:
                   if matched_key not in inserted and matched_key in found:
                       new_blocks.append(found[matched_key])
-                      inserted.add(matched_key)
-                  elif matched_key not in found:
-                      new_blocks.append(block) # സോഴ്സിൽ കിട്ടിയില്ലെങ്കിൽ പഴയത് നിലനിർത്തും
-              else:
-                  new_blocks.append(block)
-
-          # ഫയലിൽ മുൻപ് ഇല്ലാത്ത ചാനലുകൾ അവസാനം ചേർക്കുന്നു
-          for key, block in found.items():
-              if key not in inserted:
-                  new_blocks.append(block)
-
-          with open(TARGET_FILE, "w", encoding="utf-8") as f:
-              f.write("#EXTM3U\n\n\n" + "\n\n\n".join("\n".join(b) for b in new_blocks) + "\n")
-
-          print(f"അപ്ഡേറ്റ് ചെയ്തവ: {list(found.keys())}")
-          EOF
-
-      - name: Commit and Push
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Zoh.m3u
-          git diff --staged --quiet || (git commit -m "Update Zoh.m3u [skip ci]" && git push)
+                      inserted.add(matched_
