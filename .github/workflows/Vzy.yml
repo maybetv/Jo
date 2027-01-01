@@ -22,7 +22,6 @@ jobs:
           SOURCE_URL = "https://premiumplugx.me/vzy/playlist.php"
           TARGET_FILE = "Zoh.m3u"
 
-          # ചാനലിന്റെ പേരും അതിനെ തിരിച്ചറിയാനുള്ള സിമ്പിൾ കീവേഡുകളും (lowercase)
           TARGETS = {
               "sports1": "unite8sports1",
               "sports2": "unite8sports2",
@@ -55,7 +54,6 @@ jobs:
           def clean(text):
               return re.sub(r'[^a-z0-9]', '', text.lower())
 
-          # സോഴ്സിൽ നിന്ന് ആവശ്യമുള്ള ചാനലുകൾ മാത്രം എടുക്കുന്നു
           found = {}
           for block in parse_blocks(source_text):
               c = clean(" ".join(block))
@@ -67,7 +65,6 @@ jobs:
               print("സോഴ്സിൽ ചാനലുകളൊന്നും കണ്ടെത്താനായില്ല.")
               exit(1)
 
-          # നിലവിലുള്ള Zoh.m3u വായിച്ച് പഴയ ബ്ലോക്കുകൾ മാറ്റി പുതിയത് വയ്ക്കുന്നു
           target_blocks = parse_blocks(open(TARGET_FILE, encoding="utf-8").read()) if os.path.exists(TARGET_FILE) else []
           new_blocks = []
           inserted = set()
@@ -77,5 +74,4 @@ jobs:
               matched_key = next((k for k, kw in TARGETS.items() if kw in c), None)
               if matched_key:
                   if matched_key not in inserted and matched_key in found:
-                      new_blocks.append(found[matched_key])
-                      inserted.add(matched_
+                      new_blocks.
