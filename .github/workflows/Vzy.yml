@@ -1,8 +1,7 @@
-name: Safely Update VZY United Sports Exact Match
+name: Update Zoh.m3u Channels
 
 on:
   schedule:
-    # ഓരോ മണിക്കൂറിലും 23-ാം മിനിറ്റിൽ റൺ ആകുന്നു
     - cron: '23 * * * *'
   workflow_dispatch:
 
@@ -10,165 +9,89 @@ permissions:
   contents: write
 
 jobs:
-  update-vzy-sports:
+  update:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-
-      - name: Install Dependencies
+      - name: Update Playlist
         run: |
-          pip install requests
+          python3 - << 'EOF'
+          import os, re, urllib.request
 
-      - name: Exact Match Update United Sports
-        run: |
-          python - << 'EOF'
-          import os
-          import re
-          import requests
+          SOURCE_URL = "https://premiumplugx.me/vzy/playlist.php"
+          TARGET_FILE = "Zoh.m3u"
 
-          source_url = "https://premiumplugx.me/vzy/playlist.php"
-          target_file = "Zoh.m3u"
-
-          headers = {
-              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+          # ഇവിടെ ചാനലിന്റെ പേരും അതിനെ തിരിച്ചറിയാനുള്ള സിമ്പിൾ കീവേഡുകളും (lowercase) നൽകാം
+          TARGETS = {
+              "sports1": "unite8sports1",
+              "sports2": "unite8sports2",
+              "zeezest": "zeezest"
           }
 
-          try:
-              print(f"Fetching playlist from: {source_url}")
-              res = requests.get(source_url, headers=headers, timeout=40)
-              res.raise_for_status()
-              source_text = res.text
-          except Exception as e:
-              print(f"Error downloading source: {e}")
-              exit(1)
+          req = urllib.request.Request(SOURCE_URL, headers={"User-Agent": "Mozilla/5.0"})
+          source_text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
 
-          def parse_m3u_blocks(content):
-              blocks = []
-              curr = []
-              for line in content.splitlines():
-                  l = line.strip()
-                  if not l:
+          def parse_blocks(text):
+              blocks, curr = [], []
+              for line in text.splitlines():
+                  s = line.strip()
+                  if not s or s.startswith("#EXTM3U"):
                       continue
-                  # #EXTM3U ഹെഡർ ഒഴിവാക്കി ബ്ലോക്കുകൾ മാത്രമായി തിരിക്കുന്നു
-                  if l.startswith("#EXTM3U"):
-                      continue
-                  if l.startswith("#EXTINF:"):
-                      if curr:
-                          blocks.append(curr)
+                  if s.startswith("#EXTINF:"):
+                      if curr: blocks.append(curr)
                       curr = [line]
                   elif curr:
                       curr.append(line)
-              if curr:
-                  blocks.append(curr)
+              if curr: blocks.append(curr)
               return blocks
 
-          source_blocks = parse_m3u_blocks(source_text)
-          print(f"സോഴ്സിൽ ആകെ കണ്ടെത്തിയ ചാനലുകൾ: {len(source_blocks)}")
+          def clean(text):
+              return re.sub(r'[^a-z0-9]', '', text.lower())
 
-          us1_block = None
-          us2_block = None
+          # സോഴ്സിൽ നിന്ന് ആവശ്യമുള്ള ചാനലുകൾ മാത്രം എടുക്കുന്നു
+          found = {}
+          for block in parse_blocks(source_text):
+              c = clean(" ".join(block))
+              for key, keyword in TARGETS.items():
+                  if key not in found and keyword in c:
+                      found[key] = block
 
-          def normalize(text):
-              return re.sub(r'[^A-Z0-9]', '', text.upper())
-
-          # സോഴ്സിൽ നിന്ന് Sports 1, Sports 2 ബ്ലോക്കുകൾ വേർതിരിക്കുന്നു
-          for block in source_blocks:
-              header = block[0]
-              clean_name = normalize(header)
-              full_text = "\n".join(block)
-
-              # Sports 1 (tvg-id 9624886 അല്ലെങ്കിൽ Unite8 Sports 1)
-              if not us1_block:
-                  if '9624886' in header or "UNITE8SPORTS1" in clean_name or ("UNITE8" in clean_name and "1" in clean_name) or "Unite8_Sports_1_HD.mpd" in full_text:
-                      us1_block = block
-                      print(f"✅ സോഴ്സിൽ Sports 1 കണ്ടെത്തി: {block[0]}")
-                      continue
-
-              # Sports 2 (tvg-id 9624884 അല്ലെങ്കിൽ Unite8 Sports 2)
-              if not us2_block:
-                  if '9624884' in header or "UNITE8SPORTS2" in clean_name or ("UNITE8" in clean_name and "2" in clean_name) or "Unite8_Sports_2_HD.mpd" in full_text:
-                      us2_block = block
-                      print(f"✅ സോഴ്സിൽ Sports 2 കണ്ടെത്തി: {block[0]}")
-                      continue
-
-          if not us1_block or not us2_block:
-              print("ERROR: സോഴ്സ് ഫയലിൽ ആവശ്യമായ ചാനലുകൾ കണ്ടെത്താനായില്ല!")
+          if not found:
+              print("സോഴ്സിൽ ചാനലുകളൊന്നും കണ്ടെത്താനായില്ല.")
               exit(1)
 
-          if not os.path.exists(target_file):
-              print(f"{target_file} നിലവിലില്ല, പുതിയ ഫയൽ നിർമ്മിക്കുന്നു.")
-              with open(target_file, "w", encoding="utf-8") as f:
-                  f.write("#EXTM3U\n\n\n")
-                  if us1_block:
-                      f.write("\n".join(us1_block) + "\n\n\n")
-                  if us2_block:
-                      f.write("\n".join(us2_block) + "\n\n\n")
-              exit(0)
-
-          with open(target_file, "r", encoding="utf-8") as f:
-              target_text = f.read()
-
-          target_blocks = parse_m3u_blocks(target_text)
-          updated_blocks = []
-          sports_inserted = False
-
-          def is_corrupted_or_sports(block):
-              txt = "\n".join(block).upper()
-              if '9624886' in txt or '9624884' in txt:
-                  return True
-              if 'UNITE8' in txt or 'UNITED8' in txt:
-                  return True
-              if 'UNITE8_SPORTS' in txt:
-                  return True
-              return False
+          # നിലവിലുള്ള Zoh.m3u വായിച്ച് പഴയ ബ്ലോക്കുകൾ മാറ്റി പുതിയത് വയ്ക്കുന്നു
+          target_blocks = parse_blocks(open(TARGET_FILE, encoding="utf-8").read()) if os.path.exists(TARGET_FILE) else []
+          new_blocks = []
+          inserted = set()
 
           for block in target_blocks:
-              if is_corrupted_or_sports(block):
-                  if not sports_inserted:
-                      print("🔄 Zoh.m3u-ൽ Sports 1 ഉം Sports 2 ഉം ചേർക്കുന്നു...")
-                      updated_blocks.append(us1_block)
-                      updated_blocks.append(us2_block)
-                      sports_inserted = True
+              c = clean(" ".join(block))
+              matched_key = next((k for k, kw in TARGETS.items() if kw in c), None)
+              if matched_key:
+                  if matched_key not in inserted and matched_key in found:
+                      new_blocks.append(found[matched_key])
+                      inserted.add(matched_key)
+                  elif matched_key not in found:
+                      new_blocks.append(block) # സോഴ്സിൽ കിട്ടിയില്ലെങ്കിൽ പഴയത് നിലനിർത്തും
               else:
-                  updated_blocks.append(block)
+                  new_blocks.append(block)
 
-          if not sports_inserted:
-              print("➕ Zoh.m3u-ൽ മുൻപ് ഇല്ലാതിരുന്നതിനാൽ അവസാനം ചേർക്കുന്നു.")
-              updated_blocks.append(us1_block)
-              updated_blocks.append(us2_block)
+          # ഫയലിൽ മുൻപ് ഇല്ലാത്ത ചാനലുകൾ അവസാനം ചേർക്കുന്നു
+          for key, block in found.items():
+              if key not in inserted:
+                  new_blocks.append(block)
 
-          # ഓരോ ചാനൽ ബ്ലോക്കും കഴിഞ്ഞ് കൃത്യമായി രണ്ട് ബ്ലാങ്ക് ലൈനുകൾ (3 ന്യൂലൈനുകൾ) നൽകി ഫയൽ സേവ് ചെയ്യുന്നു
-          with open(target_file, "w", encoding="utf-8") as f:
-              f.write("#EXTM3U\n\n\n")
-              for i, b in enumerate(updated_blocks):
-                  f.write("\n".join(b))
-                  if i < len(updated_blocks) - 1:
-                      f.write("\n\n\n")
-                  else:
-                      f.write("\n")
+          with open(TARGET_FILE, "w", encoding="utf-8") as f:
+              f.write("#EXTM3U\n\n\n" + "\n\n\n".join("\n".join(b) for b in new_blocks) + "\n")
 
-          print("🎉 Zoh.m3u അലൈൻമെന്റ് കൃത്യമാക്കി അപ്ഡേറ്റ് ചെയ്തു!")
+          print(f"അപ്ഡേറ്റ് ചെയ്തവ: {list(found.keys())}")
           EOF
 
-      - name: Commit and Push Changes
+      - name: Commit and Push
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add Zoh.m3u
-          if git diff --staged --quiet; then
-            echo "ലിങ്കുകളിലോ അലൈൻമെന്റിലോ യാതൊരു മാറ്റവുമില്ല."
-          else
-            git commit -m "Format playlist alignment with proper line spacing and update streams [skip ci]"
-            git pull --rebase origin main
-            git push origin main
-            echo "പുതിയ മാറ്റങ്ങൾ GitHub-ലേക്ക് പുഷ് ചെയ്തു!"
-          fi
+          git diff --staged --quiet || (git commit -m "Update Zoh.m3u [skip ci]" && git push)
