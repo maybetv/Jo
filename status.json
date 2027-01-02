@@ -1,5 +1,5 @@
 {
-  "last_run": "2027-01-02 17:31:11 UTC",
+  "last_run": "2027-01-02 18:01:22 UTC",
   "total_channels": 102,
   "protected_non_jio": 69,
   "live": 87,
@@ -8,6 +8,6 @@
   "dead_urls_removed": 0,
   "dummy_removed": 0,
   "rollback_triggered": false,
-  "epg": "OK (59 ch / 13973 prog)",
+  "epg": "OK (59 ch / 14013 prog)",
   "gh_search_used": false
 }
