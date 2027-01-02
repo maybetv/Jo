@@ -1,4 +1,4 @@
-#EXTM3U
+#EXTM3U url-tvg="https://raw.githubusercontent.com/maybetv/Jo/main/custom_epg.xml.gz"
 
 
 #EXTINF:-1 tvg-id="Surya HD" tvg-logo="https://sund-images.sunnxt.com/194397/640x360_SuryaTVHD_194397_7b54e231-bbb9-48d2-8aae-35a5886deed3.jpg" group-title="Entertainment",Surya HD
@@ -500,44 +500,13 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/duqbirmk0d/out/v1
 https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/wjeweupwyc/out/v1/8197c8e055c94a868623653ac55c10bf/cenc.mpd
 
 
-#EXTINF:-1 group-title="LIVE EVENTS",Last Updated: 29 Dec, 02:21 AM IST
-http://0.0.0.0/updated.m3u8
-
-
-#EXTINF:-1 group-title="LIVE EVENTS",Last Updated: 30 Dec, 04:12 AM IST
-http://0.0.0.0/updated.m3u8
-
-
 #EXTINF:-1 tvg-id="e8a2a594-095b-4d70-abb3-08f7b26a0fb4" tvg-logo="https://images.icc-cricket.com/image/upload/t_ratio16_9-size20/prd/mvvnmzrjzawqpi17eapj" tvg-lang="English" group-title="LIVE - ICC TV",English | Canada v Uganda (2nd Innings)
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=com.clearkey.alpha
-#KODIPROP:inputstream.adaptive.license_key={"keys":[{"kty":"oct","k":"mGn4BLoY1-UIy_94GCkiHA","kid":"Ob0wLN7tNxCon7AE0jKrZw"}],"type":"temporary"}
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0
-#EXTVLCOPT:http-referrer=https://www.icc-cricket.com/
-#EXTVLCOPT:http-origin=https://www.icc-cricket.com
-#EXTHTTP:{"referer":"https://www.icc-cricket.com/","origin":"https://www.icc-cricket.com"}
-https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Live/channel(vcg-01-ch-hd-07)/hdntl=exp=1797865476~acl=*%2fchannel(vcg-01-ch-hd-07)%2f*~id=2ac03f6e-df86-481e-a05f-ec1015c944ac~data=hdntl,QjtJTg%3d%3d~hmac=3a354b56a503b58168d7e901af0fec227bfdd3a57bc687c11695348ee64d81f7/manifest.mpd?vcfilter=e8a2a594-095b-4d70-abb3-08f7b26a0fb4&
-
-
-#EXTINF:-1 group-title="LIVE EVENTS",Last Updated: 30 Dec, 01:00 PM IST
-http://0.0.0.0/updated.m3u8
 
 
 #EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000031487/1798284854700155_SuperSmash_mens_Northern_Brave_vs_Central_Stags_landscape_thumb.jpg" group-title="LIVE - SonyLiv",Northern Brave vs Central Stags - Men's Super Smash 2026/27
-https://sonydaimenew.akamaized.net/hls/live/2120300/Criclive3012/ENG/master.m3u8?hdnea=exp=1798665238~acl=*~id=15567844900197867dbaea76dba5fd9c95a32b2cae~hmac=32feb8996ccaa9c495af07824bd2b2a6d206a08582b5010d902b06154b1939d3
-
-
-#EXTINF:-1 group-title="LIVE EVENTS",Last Updated: 01 Jan, 10:48 AM IST
-http://0.0.0.0/updated.m3u8
 
 
 #EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000031652/1798708025713107_United_Cup_2027_day1_landscape_thumb.jpg" group-title="LIVE - SonyLiv",Day 1 - United Cup 2027
-https://sonydaimenew.akamaized.net/hls/live/2120299/Tennis_U0101/ENG/master.m3u8?hdnea=exp=1798829039~acl=*~id=15567844900197867dbaea76dba5fd9c95a32b2cae~hmac=d214a542e4f780dcb7a8fa7d3ca5522645e79c3a92201937f95fb308b6c462a9
-
-
-#EXTINF:-1 group-title="LIVE EVENTS",Last Updated: 02 Jan, 05:54 AM IST
-http://0.0.0.0/updated.m3u8
 
 
 #EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000031654/1798708831331811_United_Cup_2027_day2_live_landscape_thumb.jpg" group-title="LIVE - SonyLiv",Day 2 - United Cup 2027
