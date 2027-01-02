@@ -74,7 +74,7 @@ jobs:
           fi
           echo "Zoh.m3u size: $(wc -c < Zoh.m3u) bytes"
 
-      - name: Run Embedded Zoh Sync Engine & Custom EPG Builder
+      - name: Run Embedded Zoh Sync Engine & Name-Based EPG Builder
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -120,10 +120,14 @@ jobs:
 
           RAW_EPG_GZ_URL = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/{CUSTOM_EPG_GZ_FILE}"
 
+          # JioTV + India (Malayalam/SunNXT/Kairali/Amrita) + Astro (MY) + Sports (US/UK)
           EPG_SOURCES = [
               "https://avkb.short.gy/jioepg.xml.gz",
               "https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz",
               "https://raw.githubusercontent.com/mitthu786/tvepg/main/jiotv/epg.xml.gz",
+              "https://epgshare01.online/epgshare01/epg_ripper_MY1.xml.gz",
+              "https://epgshare01.online/epgshare01/epg_ripper_US1.xml.gz",
+              "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz",
           ]
           if BACKUP_EPG_URL and BACKUP_EPG_URL not in EPG_SOURCES:
               EPG_SOURCES.append(BACKUP_EPG_URL)
@@ -170,6 +174,32 @@ jobs:
 
           SESSION = make_session()
 
+          # ---------- NAME & ID NORMALIZATION ----------
+          def extract_channel_name(extinf: str) -> str:
+              if "," in extinf:
+                  return extinf.rsplit(",", 1)[1].strip()
+              m = re.search(r'tvg-name="([^"]*)"', extinf)
+              return m.group(1).strip() if m else ""
+
+          def normalize_exact(text: str) -> str:
+              if not text:
+                  return ""
+              t = text.lower()
+              # Strip provider suffixes seen in Zoh.m3u (e.g., "SonyLiv")
+              t = re.sub(r"\b(sonyliv|jiotv|astro|in|india)\b", "", t)
+              return re.sub(r"[^a-z0-9]", "", t)
+
+          def normalize_loose(text: str) -> str:
+              if not text:
+                  return ""
+              t = text.lower()
+              t = re.sub(r"\b(sonyliv|jiotv|astro|hd|fhd|sd|4k|uhd|tv|channel|in|india)\b", "", t)
+              return re.sub(r"[^a-z0-9]", "", t)
+
+          def get_tvg_id(extinf: str) -> str:
+              m = re.search(r'tvg-id="([^"]*)"', extinf)
+              return m.group(1).strip() if m else ""
+
           # ---------- TOKEN EXPIRY & DUMMY CHECK ----------
           def is_token_expired(url: str) -> bool:
               if not url:
@@ -199,8 +229,7 @@ jobs:
                   or "jiotv.catchup.cdn.jio.com" in low_ext
                   or "jiotv" in low_ext
               ):
-                  tvg_m = re.search(r'tvg-id="([^"]*)"', extinf)
-                  if tvg_m and tvg_m.group(1).strip():
+                  if get_tvg_id(extinf):
                       return True
               return False
 
@@ -227,31 +256,65 @@ jobs:
               except Exception:
                   return {"channels": {}, "sources": {}, "last_run": None, "last_live": 0}
 
-          # ---------- SMART CUSTOM EPG BUILDER (.xml + .xml.gz) ----------
-          def match_epg_id(cid: str, needed_ids: set) -> str | None:
-              if cid in needed_ids:
-                  return cid
-              digits = re.sub(r"\D+", "", cid)
-              if digits and digits in needed_ids:
-                  return digits
-              return None
-
+          # ---------- HYBRID NAME + ID CUSTOM EPG BUILDER (.xml + .xml.gz) ----------
           def build_custom_epg(blocks: list) -> tuple[bool, str, list[str]]:
-              needed_ids = set()
+              # Build lookup maps from EVERY channel in Zoh.m3u
+              id_to_target = {}
+              exact_name_to_target = {}
+              loose_name_to_target = {}
+              targets_seen = set()
+
               for b in blocks:
-                  m = re.search(r'tvg-id="([^"]+)"', b["extinf"])
-                  if m and m.group(1).strip():
-                      needed_ids.add(m.group(1).strip())
-              if not needed_ids:
-                  return False, "No tvg-id found", []
+                  if is_dummy_timestamp(b.get("url")):
+                      continue
+                  ext = b["extinf"]
+                  tid = get_tvg_id(ext)
+                  cname = extract_channel_name(ext)
+                  # If tvg-id is empty, use channel name as the EPG target ID
+                  target_id = tid if tid else cname
+                  if not target_id:
+                      continue
+                  targets_seen.add(target_id)
+                  id_to_target[target_id.lower()] = target_id
+                  if tid:
+                      digits = re.sub(r"\D+", "", tid)
+                      if digits:
+                          id_to_target[digits] = target_id
+
+                  for label in (cname, tid):
+                      ex_k = normalize_exact(label)
+                      if ex_k and ex_k not in exact_name_to_target:
+                          exact_name_to_target[ex_k] = target_id
+                      lo_k = normalize_loose(label)
+                      if lo_k and len(lo_k) >= 3 and lo_k not in loose_name_to_target:
+                          loose_name_to_target[lo_k] = target_id
+
+              if not targets_seen:
+                  return False, "No channels found", []
 
               tv_root = ET.Element("tv")
-              added_channels = set()
+              added_targets = set()
               seen_progs = set()
               matched_programmes = 0
               epg_logs = []
-
               cutoff_str = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y%m%d000000")
+
+              def resolve_target(epg_id: str, disp_names: list[str]) -> str | None:
+                  low_id = epg_id.lower()
+                  if low_id in id_to_target:
+                      return id_to_target[low_id]
+                  digits = re.sub(r"\D+", "", epg_id)
+                  if digits and digits in id_to_target:
+                      return id_to_target[digits]
+                  for dn in disp_names:
+                      ex_k = normalize_exact(dn)
+                      if ex_k and ex_k in exact_name_to_target:
+                          return exact_name_to_target[ex_k]
+                  for dn in disp_names:
+                      lo_k = normalize_loose(dn)
+                      if lo_k and lo_k in loose_name_to_target:
+                          return loose_name_to_target[lo_k]
+                  return None
 
               for url in EPG_SOURCES:
                   try:
@@ -267,20 +330,25 @@ jobs:
                           src_root = ET.fromstring(raw_xml)
                           src_ch = 0
                           src_prog = 0
+                          # Map source EPG channel id -> our Zoh.m3u target_id
+                          src_id_map = {}
 
                           for ch in src_root.findall("channel"):
                               cid = ch.attrib.get("id", "")
-                              matched = match_epg_id(cid, needed_ids)
-                              if matched and matched not in added_channels:
-                                  ch.attrib["id"] = matched
-                                  tv_root.append(ch)
-                                  added_channels.add(matched)
-                                  src_ch += 1
+                              dnames = [(dn.text or "").strip() for dn in ch.findall("display-name") if dn.text]
+                              target = resolve_target(cid, dnames)
+                              if target:
+                                  src_id_map[cid] = target
+                                  if target not in added_targets:
+                                      ch.attrib["id"] = target
+                                      tv_root.append(ch)
+                                      added_targets.add(target)
+                                      src_ch += 1
 
                           for prog in src_root.findall("programme"):
                               cid = prog.attrib.get("channel", "")
-                              matched = match_epg_id(cid, needed_ids)
-                              if not matched:
+                              target = src_id_map.get(cid)
+                              if not target:
                                   continue
                               stop_attr = prog.attrib.get("stop", "")[:14]
                               if stop_attr and stop_attr < cutoff_str:
@@ -288,11 +356,11 @@ jobs:
                               start_attr = prog.attrib.get("start", "")[:14]
                               title_el = prog.find("title")
                               title_txt = (title_el.text or "").strip() if title_el is not None else ""
-                              dedup_key = (matched, start_attr, title_txt)
+                              dedup_key = (target, start_attr, title_txt)
                               if dedup_key in seen_progs:
                                   continue
                               seen_progs.add(dedup_key)
-                              prog.attrib["channel"] = matched
+                              prog.attrib["channel"] = target
                               tv_root.append(prog)
                               matched_programmes += 1
                               src_prog += 1
@@ -302,7 +370,7 @@ jobs:
                       epg_logs.append(f"- `{url}` → Failed ({type(e).__name__})")
                       continue
 
-              if added_channels:
+              if added_targets:
                   xml_bytes = ET.tostring(tv_root, encoding="utf-8", xml_declaration=True)
                   tmp_epg = f"{CUSTOM_EPG_FILE}.tmp"
                   with open(tmp_epg, "wb") as f:
@@ -314,7 +382,7 @@ jobs:
                       gf.write(xml_bytes)
                   os.replace(tmp_gz, CUSTOM_EPG_GZ_FILE)
 
-                  return True, f"OK ({len(added_channels)} ch / {matched_programmes} prog)", epg_logs
+                  return True, f"OK ({len(added_targets)} ch / {matched_programmes} prog)", epg_logs
               return False, "No matching EPG data", epg_logs
 
           # ---------- PRO-LEVEL HTTP FETCH ----------
@@ -408,8 +476,7 @@ jobs:
                   if line.startswith(("<script", "</script", "<html", "<!doctype")):
                       continue
                   if line.startswith("#EXTINF"):
-                      tvg_m = re.search(r'tvg-id="([^"]*)"', line)
-                      tvg_id = tvg_m.group(1).strip() if tvg_m else ""
+                      tvg_id = get_tvg_id(line)
                       cur_meta = {"extinf": line, "tvg_id": tvg_id}
                       cur_props = []
                   elif cur_meta is not None and (
@@ -611,6 +678,18 @@ jobs:
                   line = re.sub(rf'{attr}=([^"\s,]+)', rf'{attr}="\1"', line)
               return line.strip()
 
+          def ensure_tvg_id(extinf: str) -> str:
+              """If tvg-id is missing/empty, populate it with channel name so EPG binds cleanly."""
+              tid = get_tvg_id(extinf)
+              if tid:
+                  return extinf
+              cname = extract_channel_name(extinf)
+              if not cname:
+                  return extinf
+              if 'tvg-id=""' in extinf:
+                  return extinf.replace('tvg-id=""', f'tvg-id="{cname}"', 1)
+              return extinf.replace("#EXTINF:-1", f'#EXTINF:-1 tvg-id="{cname}"', 1)
+
           def parse_local_playlist(text: str):
               lines = text.replace("\r\n", "\n").splitlines()
               header = "#EXTM3U"
@@ -628,7 +707,7 @@ jobs:
                   if line.startswith("#EXTINF"):
                       if cur_extinf is not None:
                           blocks.append({"extinf": cur_extinf, "props": cur_props, "url": cur_url})
-                      cur_extinf = sanitize_extinf(line)
+                      cur_extinf = ensure_tvg_id(sanitize_extinf(line))
                       cur_props = []
                       cur_url = None
                   elif cur_extinf is not None and line.startswith("#"):
@@ -652,7 +731,7 @@ jobs:
 
               header, blocks = parse_local_playlist(original_text)
 
-              # Build Custom Filtered EPG (.xml + .xml.gz)
+              # Build Custom Filtered EPG using ID + Channel Name Hybrid Matching
               epg_ok, epg_status, epg_logs = build_custom_epg(blocks)
               if epg_ok or os.path.exists(CUSTOM_EPG_GZ_FILE):
                   if 'url-tvg="' in header:
@@ -737,8 +816,7 @@ jobs:
                               live_count += 1
                       continue
 
-                  tvg_m = re.search(r'tvg-id="([^"]*)"', extinf)
-                  tvg_id = tvg_m.group(1).strip() if tvg_m else ""
+                  tvg_id = get_tvg_id(extinf)
                   ch_state = state["channels"].setdefault(tvg_id or f"idx_{idx}", {"dead_strikes": 0, "last_ok": None})
 
                   cur_expired = is_token_expired(cur_url) if cur_url else False
@@ -799,7 +877,7 @@ jobs:
                           lines = [extinf] + b["props"] + ([cur_url] if cur_url else [])
                           out_blocks.append("\n".join(lines))
 
-              # Rollback Guard: prevent overwriting Zoh.m3u on sudden massive drop
+              # Rollback Guard
               prev_live = state.get("last_live", 0)
               if prev_live >= 20 and live_count < int(prev_live * ROLLBACK_DROP_RATIO):
                   rollback_triggered = True
