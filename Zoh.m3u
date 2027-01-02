@@ -176,19 +176,19 @@ https://vglivessai.https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f
 
 #EXTINF:-1 tvg-id="9624886" tvg-name="Unite8 Sports 1 HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/396cbd0f0e8d492db65b304859af478d/version/0" group-title="Sports",Unite8 Sports 1 HD
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=a5c68111ac5740cfa44ba11d9cfbfd16:c0ce25109a7390ae4f615918f85cf06d
+#KODIPROP:inputstream.adaptive.license_key=10f50c41c23244fba3603ab3fb625d96:daf5d47e44a57ee5972fd49a7c1f0430
 https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_1_HD/dash/Unite8_Sports_1_HD.mpd
 
 
 #EXTINF:-1 tvg-id="9624884" tvg-name="Unite8 Sports 2 HD" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/03fc75c46d9a4b8daff3ef58d77c5bc7/version/0" group-title="Sports",Unite8 Sports 2 HD
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=8ab143366b6c48869c7bcd64217f8745:bd79c0f24eb4c72bed7b054aee9cc263
+#KODIPROP:inputstream.adaptive.license_key=7c73a473fbd04298b96924b99de5db85:753fd8788066756e6c075c9261c88c4b
 https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_2_HD/dash/Unite8_Sports_2_HD.mpd
 
 
 #EXTINF:-1 tvg-id="9650645" tvg-name="Zee Zest" tvg-logo="https://imagesv2.dsp1.ott.kaltura.com/Service.svc/GetImage/p/5093/entry_id/180b6b1cab5e4dd4bd44f50d80045491/version/0" group-title="Entertainment",Zee Zest
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=78b5a93d4e214172afcb8471accd4d1d:2a754d0b5d64f9fdb183044e670911db
+#KODIPROP:inputstream.adaptive.license_key=a495ac6625a04d2ca866771012d52061:2c7acd919ff2885de9391fa527cf2caa
 https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Zest_SD/dash/Zee_Zest_SD.mpd
 
 
