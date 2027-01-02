@@ -37,7 +37,7 @@ permissions:
 jobs:
   sync-zoh:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
 
     steps:
       - name: Checkout Repository (Fast Shallow Clone)
@@ -95,7 +95,7 @@ jobs:
           import re
           import time
           import xml.etree.ElementTree as ET
-          from datetime import datetime, timezone
+          from datetime import datetime, timedelta, timezone
           from urllib.parse import unquote, urlparse
 
           import requests
@@ -105,6 +105,7 @@ jobs:
           PLAYLIST_FILE = "Zoh.m3u"
           TMP_PLAYLIST_FILE = "Zoh.tmp.m3u"
           CUSTOM_EPG_FILE = "custom_epg.xml"
+          CUSTOM_EPG_GZ_FILE = "custom_epg.xml.gz"
           STATE_FILE = "state.json"
           STATUS_FILE = "status.json"
           HTML_STATUS_FILE = "docs/index.html"
@@ -117,16 +118,16 @@ jobs:
           BACKUP_EPG_URL = os.getenv("BACKUP_EPG_URL", "").strip()
           SUMMARY_PATH = os.getenv("GITHUB_STEP_SUMMARY", "")
 
-          RAW_EPG_URL = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/{CUSTOM_EPG_FILE}"
+          RAW_EPG_GZ_URL = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/{CUSTOM_EPG_GZ_FILE}"
 
           EPG_SOURCES = [
-              "https://sflex.fun/content-jiotvplus.media.jio/metadata/v2/livechannels/epg.xml.gz",
+              "https://avkb.short.gy/jioepg.xml.gz",
               "https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz",
+              "https://raw.githubusercontent.com/mitthu786/tvepg/main/jiotv/epg.xml.gz",
           ]
           if BACKUP_EPG_URL and BACKUP_EPG_URL not in EPG_SOURCES:
               EPG_SOURCES.append(BACKUP_EPG_URL)
 
-          # Exact user-defined order preserved
           RAW_SOURCES = [
               os.getenv("SOURCE_1", "http://sflex.live/Sflex-Jio/ZioTvPlus.php").strip(),
               os.getenv("SOURCE_2", "https://premiumplugx.net").strip(),
@@ -157,6 +158,7 @@ jobs:
           REQUEST_TIMEOUT = 4
           MAX_WORKERS = 30
           MAX_REDIRECTS = 5
+          ROLLBACK_DROP_RATIO = 0.70
 
           def make_session():
               s = requests.Session()
@@ -167,6 +169,24 @@ jobs:
               return s
 
           SESSION = make_session()
+
+          # ---------- TOKEN EXPIRY & DUMMY CHECK ----------
+          def is_token_expired(url: str) -> bool:
+              if not url:
+                  return False
+              m = re.search(r'(?:exp|expires)=([0-9]{10,})', url, re.I)
+              if not m:
+                  return False
+              try:
+                  exp_ts = int(m.group(1)[:10])
+                  return int(time.time()) >= exp_ts
+              except Exception:
+                  return False
+
+          def is_dummy_timestamp(url: str | None) -> bool:
+              if not url:
+                  return False
+              return "0.0.0.0/updated.m3u8" in url.lower()
 
           # ---------- STRICT JIOTV DETECTOR ----------
           def is_jiotv_channel(extinf: str, cur_url: str | None) -> bool:
@@ -196,34 +216,48 @@ jobs:
 
           def load_state() -> dict:
               if not os.path.exists(STATE_FILE):
-                  return {"channels": {}, "sources": {}, "last_run": None}
+                  return {"channels": {}, "sources": {}, "last_run": None, "last_live": 0}
               try:
                   with open(STATE_FILE, "r", encoding="utf-8") as f:
                       data = json.load(f)
                   data.setdefault("channels", {})
                   data.setdefault("sources", {})
+                  data.setdefault("last_live", 0)
                   return data
               except Exception:
-                  return {"channels": {}, "sources": {}, "last_run": None}
+                  return {"channels": {}, "sources": {}, "last_run": None, "last_live": 0}
 
-          # ---------- CUSTOM EPG BUILDER ----------
-          def build_custom_epg(blocks: list) -> tuple[bool, str]:
+          # ---------- SMART CUSTOM EPG BUILDER (.xml + .xml.gz) ----------
+          def match_epg_id(cid: str, needed_ids: set) -> str | None:
+              if cid in needed_ids:
+                  return cid
+              digits = re.sub(r"\D+", "", cid)
+              if digits and digits in needed_ids:
+                  return digits
+              return None
+
+          def build_custom_epg(blocks: list) -> tuple[bool, str, list[str]]:
               needed_ids = set()
               for b in blocks:
                   m = re.search(r'tvg-id="([^"]+)"', b["extinf"])
                   if m and m.group(1).strip():
                       needed_ids.add(m.group(1).strip())
               if not needed_ids:
-                  return False, "No tvg-id found"
+                  return False, "No tvg-id found", []
 
               tv_root = ET.Element("tv")
               added_channels = set()
+              seen_progs = set()
               matched_programmes = 0
+              epg_logs = []
+
+              cutoff_str = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y%m%d000000")
 
               for url in EPG_SOURCES:
                   try:
-                      with SESSION.get(url, headers=HEADER_PROFILES[0], timeout=12) as r:
+                      with SESSION.get(url, headers=HEADER_PROFILES[0], timeout=30, allow_redirects=True) as r:
                           if r.status_code != 200 or not r.content:
+                              epg_logs.append(f"- `{url}` → HTTP {r.status_code}")
                               continue
                           raw_xml = (
                               gzip.decompress(r.content)
@@ -231,25 +265,57 @@ jobs:
                               else r.content
                           )
                           src_root = ET.fromstring(raw_xml)
+                          src_ch = 0
+                          src_prog = 0
+
                           for ch in src_root.findall("channel"):
                               cid = ch.attrib.get("id", "")
-                              if cid in needed_ids and cid not in added_channels:
+                              matched = match_epg_id(cid, needed_ids)
+                              if matched and matched not in added_channels:
+                                  ch.attrib["id"] = matched
                                   tv_root.append(ch)
-                                  added_channels.add(cid)
+                                  added_channels.add(matched)
+                                  src_ch += 1
+
                           for prog in src_root.findall("programme"):
                               cid = prog.attrib.get("channel", "")
-                              if cid in needed_ids:
-                                  tv_root.append(prog)
-                                  matched_programmes += 1
-                  except Exception:
+                              matched = match_epg_id(cid, needed_ids)
+                              if not matched:
+                                  continue
+                              stop_attr = prog.attrib.get("stop", "")[:14]
+                              if stop_attr and stop_attr < cutoff_str:
+                                  continue
+                              start_attr = prog.attrib.get("start", "")[:14]
+                              title_el = prog.find("title")
+                              title_txt = (title_el.text or "").strip() if title_el is not None else ""
+                              dedup_key = (matched, start_attr, title_txt)
+                              if dedup_key in seen_progs:
+                                  continue
+                              seen_progs.add(dedup_key)
+                              prog.attrib["channel"] = matched
+                              tv_root.append(prog)
+                              matched_programmes += 1
+                              src_prog += 1
+
+                          epg_logs.append(f"- `{url}` → OK (+{src_ch} ch / +{src_prog} prog)")
+                  except Exception as e:
+                      epg_logs.append(f"- `{url}` → Failed ({type(e).__name__})")
                       continue
 
               if added_channels:
+                  xml_bytes = ET.tostring(tv_root, encoding="utf-8", xml_declaration=True)
                   tmp_epg = f"{CUSTOM_EPG_FILE}.tmp"
-                  ET.ElementTree(tv_root).write(tmp_epg, encoding="utf-8", xml_declaration=True)
+                  with open(tmp_epg, "wb") as f:
+                      f.write(xml_bytes)
                   os.replace(tmp_epg, CUSTOM_EPG_FILE)
-                  return True, f"OK ({len(added_channels)} ch / {matched_programmes} prog)"
-              return False, "No matching EPG data"
+
+                  tmp_gz = f"{CUSTOM_EPG_GZ_FILE}.tmp"
+                  with gzip.open(tmp_gz, "wb", compresslevel=6) as gf:
+                      gf.write(xml_bytes)
+                  os.replace(tmp_gz, CUSTOM_EPG_GZ_FILE)
+
+                  return True, f"OK ({len(added_channels)} ch / {matched_programmes} prog)", epg_logs
+              return False, "No matching EPG data", epg_logs
 
           # ---------- PRO-LEVEL HTTP FETCH ----------
           def is_blocked_redirect(final_url: str) -> bool:
@@ -586,15 +652,15 @@ jobs:
 
               header, blocks = parse_local_playlist(original_text)
 
-              # Build Custom Filtered EPG for Zoh.m3u channels only
-              epg_ok, epg_status = build_custom_epg(blocks)
-              if epg_ok:
+              # Build Custom Filtered EPG (.xml + .xml.gz)
+              epg_ok, epg_status, epg_logs = build_custom_epg(blocks)
+              if epg_ok or os.path.exists(CUSTOM_EPG_GZ_FILE):
                   if 'url-tvg="' in header:
-                      header = re.sub(r'url-tvg="[^"]*"', f'url-tvg="{RAW_EPG_URL}"', header)
+                      header = re.sub(r'url-tvg="[^"]*"', f'url-tvg="{RAW_EPG_GZ_URL}"', header)
                   else:
-                      header = f'{header} url-tvg="{RAW_EPG_URL}"'
+                      header = f'{header} url-tvg="{RAW_EPG_GZ_URL}"'
 
-              # Fetch primary sources strictly in the order provided
+              # Fetch primary sources strictly in order
               source_maps = []
               source_logs = []
               any_primary_ok = False
@@ -624,7 +690,9 @@ jobs:
               jio_urls = {
                   i: b["url"]
                   for i, b in enumerate(blocks)
-                  if b.get("url") and is_jiotv_channel(b["extinf"], b["url"])
+                  if b.get("url")
+                  and not is_dummy_timestamp(b["url"])
+                  and is_jiotv_channel(b["extinf"], b["url"])
               }
               health_results = {}
               with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
@@ -638,35 +706,71 @@ jobs:
               dead_removed_count = 0
               recovered_count = 0
               protected_non_jio = 0
-              report_lines = [f"Zoh Sync Report - {now_iso}", f"EPG: {epg_status}", f"GH Search Used: {used_gh_search}", ""] + source_logs + [""]
+              dummy_removed = 0
+              rollback_triggered = False
+
+              report_lines = (
+                  [f"Zoh Sync Report - {now_iso}", f"EPG: {epg_status}", f"GH Search Used: {used_gh_search}", ""]
+                  + ["### Sources"] + source_logs + [""]
+                  + ["### EPG Sources"] + epg_logs + [""]
+              )
 
               out_blocks = []
               for idx, b in enumerate(blocks):
                   extinf = b["extinf"]
                   cur_url = b.get("url")
 
-                  # Strictly preserve ALL non-JioTV channels untouched!
+                  if is_dummy_timestamp(cur_url):
+                      dummy_removed += 1
+                      continue
+
                   if not is_jiotv_channel(extinf, cur_url):
                       protected_non_jio += 1
-                      lines = [extinf] + b["props"] + ([cur_url] if cur_url else [])
-                      out_blocks.append("\n".join(lines))
-                      if cur_url:
-                          live_count += 1
+                      if cur_url and is_token_expired(cur_url):
+                          dead_removed_count += 1
+                          out_blocks.append(extinf)
+                          report_lines.append(f"[EXPIRED TOKEN REMOVED] {extinf[:60]}")
+                      else:
+                          lines = [extinf] + b["props"] + ([cur_url] if cur_url else [])
+                          out_blocks.append("\n".join(lines))
+                          if cur_url:
+                              live_count += 1
                       continue
 
                   tvg_m = re.search(r'tvg-id="([^"]*)"', extinf)
                   tvg_id = tvg_m.group(1).strip() if tvg_m else ""
                   ch_state = state["channels"].setdefault(tvg_id or f"idx_{idx}", {"dead_strikes": 0, "last_ok": None})
 
+                  cur_expired = is_token_expired(cur_url) if cur_url else False
                   hr = health_results.get(idx, {"alive": False, "status": 0, "latency": 9999})
-                  need_replace = FORCE_REFRESH or (not cur_url) or (not hr.get("alive", False))
+                  need_replace = FORCE_REFRESH or (not cur_url) or cur_expired or (not hr.get("alive", False))
 
                   new_entry = None
+                  chosen_src = ""
                   if need_replace and tvg_id:
+                      best_lat = 999999
+                      fallback_entry = None
+                      fallback_src = ""
                       for src_name, smap in source_maps:
-                          if tvg_id in smap:
-                              new_entry = smap[tvg_id]
-                              break
+                          if tvg_id not in smap:
+                              continue
+                          cand = smap[tvg_id]
+                          if is_token_expired(cand["url"]):
+                              continue
+                          ch = check_stream_health(cand["url"].split("|", 1)[0])
+                          if ch.get("alive") and not ch.get("geo_blocked"):
+                              lat = ch.get("latency", 9999)
+                              if lat < best_lat:
+                                  best_lat = lat
+                                  new_entry = cand
+                                  chosen_src = f"{src_name} ({lat}ms)"
+                          elif fallback_entry is None:
+                              fallback_entry = cand
+                              fallback_src = src_name
+
+                      if new_entry is None and fallback_entry is not None:
+                          new_entry = fallback_entry
+                          chosen_src = f"{fallback_src} (fallback)"
 
                   if new_entry:
                       if not cur_url:
@@ -677,8 +781,8 @@ jobs:
                       ch_state["last_ok"] = now_iso
                       live_count += 1
                       out_blocks.append("\n".join(format_player_block(extinf, new_entry)))
-                      report_lines.append(f"[JIOTV UPDATED] {tvg_id}")
-                  elif cur_url and hr.get("alive", False):
+                      report_lines.append(f"[SOURCE SELECTED] {tvg_id} <- {chosen_src}")
+                  elif cur_url and not cur_expired and hr.get("alive", False):
                       ch_state["dead_strikes"] = 0
                       ch_state["last_ok"] = now_iso
                       live_count += 1
@@ -686,35 +790,47 @@ jobs:
                       out_blocks.append("\n".join(lines))
                   else:
                       ch_state["dead_strikes"] = ch_state.get("dead_strikes", 0) + 1
-                      if cur_url and tvg_id and ch_state["dead_strikes"] >= DEAD_STRIKE_LIMIT:
+                      if cur_url and tvg_id and (cur_expired or ch_state["dead_strikes"] >= DEAD_STRIKE_LIMIT):
                           dead_removed_count += 1
                           out_blocks.append(extinf)
-                          report_lines.append(f"[JIOTV DEAD URL REMOVED - METADATA KEPT] {tvg_id}")
+                          reason_tag = "EXPIRED" if cur_expired else "DEAD"
+                          report_lines.append(f"[JIOTV {reason_tag} URL REMOVED - METADATA KEPT] {tvg_id}")
                       else:
                           lines = [extinf] + b["props"] + ([cur_url] if cur_url else [])
                           out_blocks.append("\n".join(lines))
 
-              final_content = header + "\n\n\n" + "\n\n\n".join(out_blocks) + "\n"
-
-              atomic_write(TMP_PLAYLIST_FILE, final_content)
-              if os.path.getsize(TMP_PLAYLIST_FILE) > 10 and "#EXTM3U" in final_content:
-                  os.replace(TMP_PLAYLIST_FILE, PLAYLIST_FILE)
+              # Rollback Guard: prevent overwriting Zoh.m3u on sudden massive drop
+              prev_live = state.get("last_live", 0)
+              if prev_live >= 20 and live_count < int(prev_live * ROLLBACK_DROP_RATIO):
+                  rollback_triggered = True
+                  updated_count = 0
+                  recovered_count = 0
+                  dead_removed_count = 0
+                  report_lines.append(f"[ROLLBACK GUARD] Live dropped from {prev_live} to {live_count}. Kept existing Zoh.m3u.")
               else:
-                  if os.path.exists(TMP_PLAYLIST_FILE):
-                      os.remove(TMP_PLAYLIST_FILE)
-                  raise RuntimeError("Staging validation failed; kept original Zoh.m3u")
+                  final_content = header + "\n\n\n" + "\n\n\n".join(out_blocks) + "\n"
+                  atomic_write(TMP_PLAYLIST_FILE, final_content)
+                  if os.path.getsize(TMP_PLAYLIST_FILE) > 10 and "#EXTM3U" in final_content:
+                      os.replace(TMP_PLAYLIST_FILE, PLAYLIST_FILE)
+                      state["last_live"] = live_count
+                  else:
+                      if os.path.exists(TMP_PLAYLIST_FILE):
+                          os.remove(TMP_PLAYLIST_FILE)
+                      raise RuntimeError("Staging validation failed; kept original Zoh.m3u")
 
               state["last_run"] = now_iso
               atomic_write(STATE_FILE, json.dumps(state, indent=2))
 
               status_data = {
                   "last_run": now_iso,
-                  "total_channels": len(blocks),
+                  "total_channels": len(out_blocks),
                   "protected_non_jio": protected_non_jio,
-                  "live": live_count,
+                  "live": prev_live if rollback_triggered else live_count,
                   "updated": updated_count,
                   "recovered": recovered_count,
                   "dead_urls_removed": dead_removed_count,
+                  "dummy_removed": dummy_removed,
+                  "rollback_triggered": rollback_triggered,
                   "epg": epg_status,
                   "gh_search_used": used_gh_search,
               }
@@ -730,12 +846,13 @@ jobs:
                   ".row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #334155}</style>"
                   "</head><body><div class='card'><h2>Zoh IPTV Status</h2>"
                   f"<div class='row'><span>Last Run</span><b>{now_iso}</b></div>"
-                  f"<div class='row'><span>Total Channels</span><b>{len(blocks)}</b></div>"
+                  f"<div class='row'><span>Total Channels</span><b>{len(out_blocks)}</b></div>"
                   f"<div class='row'><span>Non-Jio Protected</span><b>{protected_non_jio}</b></div>"
-                  f"<div class='row'><span>Live</span><b>{live_count}</b></div>"
+                  f"<div class='row'><span>Live</span><b>{status_data['live']}</b></div>"
                   f"<div class='row'><span>Updated</span><b>{updated_count}</b></div>"
                   f"<div class='row'><span>Recovered</span><b>{recovered_count}</b></div>"
-                  f"<div class='row'><span>Dead URLs Removed</span><b>{dead_removed_count}</b></div>"
+                  f"<div class='row'><span>Dead/Expired Removed</span><b>{dead_removed_count}</b></div>"
+                  f"<div class='row'><span>Rollback Guard</span><b>{rollback_triggered}</b></div>"
                   f"<div class='row'><span>EPG</span><b>{epg_status}</b></div>"
                   "</div></body></html>"
               )
@@ -750,6 +867,9 @@ jobs:
                       sf.write("\n### Source Diagnostics\n")
                       for sl in source_logs:
                           sf.write(f"{sl}\n")
+                      sf.write("\n### EPG Diagnostics\n")
+                      for el in epg_logs:
+                          sf.write(f"{el}\n")
 
               print(json.dumps(status_data))
 
@@ -772,14 +892,17 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -z "$(git status --porcelain Zoh.m3u custom_epg.xml state.json status.json docs/index.html)" ]; then
+          FILES="Zoh.m3u state.json status.json docs/index.html"
+          [ -f "custom_epg.xml" ] && FILES="$FILES custom_epg.xml"
+          [ -f "custom_epg.xml.gz" ] && FILES="$FILES custom_epg.xml.gz"
+          if [ -z "$(git status --porcelain $FILES)" ]; then
             echo "No meaningful changes detected. Skipping commit."
             exit 0
           fi
           LIVE=$(python -c "import json; print(json.load(open('status.json'))['live'])")
           UPD=$(python -c "import json; print(json.load(open('status.json'))['updated'])")
           REM=$(python -c "import json; print(json.load(open('status.json'))['dead_urls_removed'])")
-          git add Zoh.m3u custom_epg.xml state.json status.json docs/index.html 2>/dev/null || git add Zoh.m3u state.json status.json docs/index.html
+          git add $FILES
           git commit -m "chore(zoh): Live ${LIVE} | Updated ${UPD} | DeadURLRemoved ${REM}"
           for i in 1 2 3; do
             git fetch origin main
@@ -807,10 +930,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           CUTOFF=$(date -u -d "30 days ago" +%Y-%m-%dT%H:%M:%SZ)
-          gh api "repos/${{ github.repository }}/actions/runs?per_page=30" \
+          gh api "repos/${{ github.repository }}/actions/runs?per_page=20" \
             --jq ".workflow_runs[] | select(.created_at < \"$CUTOFF\") | .id" | \
           while read -r id; do
-            gh api -X DELETE "repos/${{ github.repository }}/actions/runs/$id" || true
+            [ -n "$id" ] && gh api -X DELETE "repos/${{ github.repository }}/actions/runs/$id" || true
           done
 
       - name: Cleanup Temporary Files
